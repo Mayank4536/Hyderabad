@@ -31,7 +31,7 @@ const Navbar = () => {
       {/* Animated Shipping Banner */}
       <div className="bg-gray-900 text-white py-3 px-4 overflow-hidden">
         <div className="animate-marquee whitespace-nowrap text-sm font-medium font-mono">
-          ⚠️ We are not responsible for any fraud or scam. We are just a platform to connect you with the right person.  
+           Hyderabad Call Girls | Available In Cash Payment Genuine Profiles  
         </div>
       </div>
 
