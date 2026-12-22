@@ -21,7 +21,7 @@ import SEOManager from "./seo/SEOManager";
 import { Analytics } from "@vercel/analytics/react";
 
 // Import individual location pages
-import JubileeHills from "./pages/locations/jubilee-hills";
+import JubileeHills from "./pages/locations/Jubilee-hills";
 import Amberpet from "./pages/locations/Amberpet";
 import HitechCity from "./pages/locations/hitech-city";
 import Begumpet from "./pages/locations/Begumpet";
