@@ -1,44 +1,417 @@
-.Wrapper{
+/* =========================================
+   PREMIUM GO TO TOP BUTTON
+========================================= */
+
+.Wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    
 }
 
-.top-btn{
-    font-size: 1.4rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    color: #fff;
-    background-color: #c1a01b;
+/* Main Button */
+
+.top-btn {
     position: fixed;
-    bottom: 1rem;
-    right: 1.2rem;
-    z-index: 999;
+    bottom: 24px;
+    right: 24px;
+
+    width: 56px;
+    height: 56px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #101010;
+    color: #ffffff;
+
     cursor: pointer;
+    z-index: 45;
+
+    isolation: isolate;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.55),
+        0 0 20px rgba(212, 175, 55, 0.16);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    animation: topButtonEntry 0.45s ease-out;
+
+    -webkit-tap-highlight-color: transparent;
 }
 
-.top-btn-icon{
-    animation: gototop 1.2s linear infinite alternate-reverse;
-    width: 0.9rem;
-    height: 2rem;
+/* =========================================
+   GOLDEN SCROLL PROGRESS RING
+========================================= */
+
+.top-btn-ring {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #f9e29b 0deg,
+        #d4af37 var(--scroll-progress, 0deg),
+        #343027 var(--scroll-progress, 0deg),
+        #343027 360deg
+    );
+
+    z-index: -1;
+    pointer-events: none;
 }
+
+/* Inner Dark Border */
+
+.top-btn::before {
+    content: "";
+
+    position: absolute;
+    inset: 3px;
+
+    border-radius: 50%;
+    background: #0c0c0c;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* =========================================
+   INNER PREMIUM GOLD BUTTON
+========================================= */
+
+.top-btn-inner {
+    position: relative;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #fff0b3 0%,
+        #e8c76a 30%,
+        #d4af37 65%,
+        #b88a25 100%
+    );
+
+    border: 1px solid rgba(255, 235, 170, 0.6);
+
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 6px rgba(100, 65, 0, 0.2),
+        0 4px 12px rgba(212, 175, 55, 0.2);
+
+    overflow: hidden;
+    z-index: 1;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* =========================================
+   GOLDEN SHINE EFFECT
+========================================= */
+
+.top-btn-inner::before {
+    content: "";
+
+    position: absolute;
+    top: -50%;
+    left: -120%;
+
+    width: 45%;
+    height: 200%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55),
+        transparent
+    );
+
+    transform: rotate(25deg);
+
+    animation: goldenShine 5s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   ARROW ICON
+========================================= */
+
+.top-btn-icon {
+    position: relative;
+
+    width: 17px;
+    height: 17px;
+
+    color: #171208;
+
+    z-index: 2;
+
+    animation: gototop 1.8s ease-in-out infinite;
+
+    transition: color 0.3s ease;
+}
+
+/* =========================================
+   HOVER EFFECTS
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .top-btn:hover {
+        transform: translateY(-5px);
+
+        box-shadow:
+            0 14px 35px rgba(0, 0, 0, 0.65),
+            0 0 25px rgba(212, 175, 55, 0.35),
+            0 0 45px rgba(212, 175, 55, 0.12);
+    }
+
+    .top-btn:hover .top-btn-inner {
+        transform: scale(1.06);
+
+        background: linear-gradient(
+            135deg,
+            #fff4c9,
+            #f8d878,
+            #d4af37
+        );
+
+        box-shadow:
+            inset 0 2px 5px rgba(255, 255, 255, 0.45),
+            0 0 18px rgba(212, 175, 55, 0.4);
+    }
+
+    .top-btn:hover .top-btn-icon {
+        color: #000000;
+    }
+
+    .top-btn:hover .top-btn-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
+/* Click Effect */
+
+.top-btn:active {
+    transform: scale(0.92);
+}
+
+/* Keyboard Accessibility */
+
+.top-btn:focus-visible {
+    outline: 2px solid #f5d67b;
+    outline-offset: 5px;
+}
+
+/* =========================================
+   PREMIUM TOOLTIP
+========================================= */
+
+.top-btn-tooltip {
+    position: absolute;
+
+    right: calc(100% + 14px);
+    top: 50%;
+
+    transform: translateY(-50%) translateX(8px);
+
+    background: linear-gradient(
+        135deg,
+        #1c1912,
+        #0d0d0d
+    );
+
+    color: #f1d58a;
+
+    border: 1px solid rgba(212, 175, 55, 0.3);
+
+    border-radius: 8px;
+
+    padding: 9px 15px;
+
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Tooltip Arrow */
+
+.top-btn-tooltip::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    right: -5px;
+
+    width: 8px;
+    height: 8px;
+
+    background: #10100e;
+
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    border-right: 1px solid rgba(212, 175, 55, 0.3);
+
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* =========================================
+   FLOATING ARROW ANIMATION
+========================================= */
 
 @keyframes gototop {
-    0% {
-        transform: translateY(-0.4rem);
-    }
+    0%,
     100% {
-        transform: translateY(0.2rem);
+        transform: translateY(2px);
+    }
+
+    50% {
+        transform: translateY(-3px);
     }
 }
 
+/* =========================================
+   BUTTON ENTRY ANIMATION
+========================================= */
+
+@keyframes topButtonEntry {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.6);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   GOLD SHINE ANIMATION
+========================================= */
+
+@keyframes goldenShine {
+    0% {
+        left: -120%;
+    }
+
+    18% {
+        left: 160%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .top-btn {
+        width: 52px;
+        height: 52px;
+
+        right: 18px;
+        bottom: 24px;
+    }
+
+    .top-btn-inner {
+        width: 40px;
+        height: 40px;
+    }
+
+    .top-btn-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .top-btn-tooltip {
+        display: none;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 540px) {
-    .top-btn { 
-        bottom: 3rem;
+    .top-btn {
+        width: 48px;
+        height: 48px;
+
+        right: 14px;
+        bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+
+        box-shadow:
+            0 6px 20px rgba(0, 0, 0, 0.5),
+            0 0 15px rgba(212, 175, 55, 0.18);
+    }
+
+    .top-btn-inner {
+        width: 37px;
+        height: 37px;
+    }
+
+    .top-btn-icon {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION SUPPORT
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .top-btn,
+    .top-btn-inner,
+    .top-btn-inner::before,
+    .top-btn-icon,
+    .top-btn-tooltip {
+        animation: none;
+        transition: none;
     }
 }

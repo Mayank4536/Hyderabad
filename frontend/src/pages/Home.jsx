@@ -20,26 +20,136 @@ import { assets } from "../assets/assets";
 import BookingSteps from "../component/BookingSteps";
 import PremiumExperience from "../component/PremiumExperience";
 import Profilea from "../component/Profilea";
-import ProfileZ from "../component/ProfilesZ"
+import ProfileZ from "../component/ProfilesZ";
 import Tags from "../component/Tags";
 
 const Home = () => {
   return (
-    <div>
+    <div className="hy-home">
+      <style>{`
+        .hy-home {
+          background: #070707;
+          display: flow-root;
+        }
 
+        .hy-home > .hy-story {
+          --gold: #ebcd89;
+          width: min(1170px, 94%);
+          margin: clamp(24px, 5vw, 68px) auto;
+          padding: clamp(18px, 5vw, 66px);
+          box-sizing: border-box;
+          border: 1px solid #393326;
+          border-radius: 22px;
+          background: radial-gradient(ellipse 730px 350px at 0 0, #211d15, transparent),
+                      #101011;
+          box-shadow: 0 18px 48px #0004;
+        }
+
+        .hy-story > h2,
+        .hy-story > p {
+          max-width: 850px;
+          margin: 0 auto;
+          padding: 0;
+          overflow-wrap: anywhere;
+        }
+
+        .hy-story > h2,
+        .hy-story > section h1 {
+          font: 500 clamp(1.55rem, 3.2vw, 2.65rem)/1.22 Georgia, serif;
+          color: #fff4dc;
+          text-wrap: balance;
+        }
+
+        .hy-story > h2 {
+          margin-bottom: 1.25rem;
+        }
+
+        .hy-story > h2:not(:first-child) {
+          margin-top: clamp(36px, 5vw, 60px);
+        }
+
+        .hy-story > h2::before {
+          content: "";
+          display: block;
+          width: 64px;
+          height: 2px;
+          margin-bottom: 18px;
+          background: linear-gradient(90deg, var(--gold), #80653433);
+        }
+
+        .hy-story > p,
+        .hy-story > section p {
+          color: #d5d2cc;
+          font-size: clamp(1rem, 1.2vw, 1.125rem);
+          line-height: 1.85;
+          text-wrap: pretty;
+        }
+
+        .hy-story > p + p { margin-top: 1.15em; }
+        .hy-story > p strong { background: transparent; color: #ffdfa0; }
+        .hy-story > p a {
+          color: var(--gold);
+          text-decoration: underline;
+          text-underline-offset: .22em;
+          text-decoration-color: #ac8a52;
+        }
+        .hy-story > p a:hover { color: white; }
+        .hy-story > p a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+        .hy-story > section {
+          padding: clamp(22px, 4vw, 46px) 0;
+          margin: 0;
+          background: transparent;
+          border-bottom: 1px solid #383126;
+        }
+        .hy-story > section .flex.flex-wrap {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: clamp(20px, 4vw, 52px);
+          align-items: center;
+        }
+        .hy-story > section .flex.flex-wrap > div {
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          min-width: 0;
+        }
+        .hy-story > section h1 {
+          font-size: clamp(1.45rem, 2.45vw, 2.15rem);
+          color: var(--gold);
+          margin-bottom: 16px;
+        }
+        .hy-story > section img {
+          width: 100%;
+          height: clamp(260px, 33vw, 420px);
+          object-fit: cover;
+          border: 1px solid #55472f;
+          border-radius: 16px;
+          box-shadow: 0 12px 32px #0005;
+        }
+        @media (min-width: 901px) {
+          .hy-story > section:nth-of-type(even) .flex.flex-wrap > div:last-child {
+            order: -1;
+          }
+        }
+        @media (max-width: 900px) {
+          .hy-story > section .flex.flex-wrap { grid-template-columns: minmax(0, 1fr); }
+          .hy-home > .hy-story { border-radius: 16px; }
+        }
+      `}</style>
       <AutoSlider />
       <Profilea />
-      
-      <div className=" mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
-        <motion.h2
+
+      <div className=" hy-story mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
+        <motion.h1
           className="text-2xl container mx-auto px-1 font-bold text-gray-300 mb-4 "
           initial={{ opacity: 0.2, y: 100 }}
           transition={{ duration: 1 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          Call Girls Hyderabad Escorts ₹2500 Cash Payment Doorstep Delivery
-        </motion.h2>
+          Call Girls Hyderabad Escorts service | No Advance Payment Free Home Delivery 24×7
+        </motion.h1>
         <motion.p
           className="text-white container mx-auto px-2 leading-relaxed "
           initial={{ opacity: 0.2, y: 100 }}
@@ -91,13 +201,15 @@ const Home = () => {
           Hyderabad. So Call us Hyderabad Call Girls Service.
         </p>
       </div>
+      <Areas />
+
       <ProfileZ />
       <TopProfile />
       <PremiumExperience />
       <ImageGallery />
       <BestProfile />
 
-      <div className=" mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div className=" hy-story mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
         <motion.h2
           className="text-3xl font-bold container mx-auto px-2 text-white mb-4 "
           initial={{ opacity: 0.2, y: 100 }}
@@ -149,7 +261,7 @@ const Home = () => {
         </motion.p>
       </div>
 
-      <div className=" mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div className=" hy-story mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
         <motion.h2
           className="text-2xl font-bold container mx-auto px-2 text-white mb-4 "
           initial={{ opacity: 0.2, y: 100 }}
@@ -325,7 +437,7 @@ const Home = () => {
       <BookingSteps />
       <PriceTable />
 
-      <div className=" mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div className=" hy-story mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
         <motion.h2
           className="text-2xl font-bold container mx-auto px-2 text-white mb-4 "
           initial={{ opacity: 0.2, y: 100 }}
@@ -658,7 +770,7 @@ const Home = () => {
 
       <ImageGalleryaa />
 
-      <div className="mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div className="hy-story mx-auto mt-5 mb-5 pl-2 shadow-sm hover:shadow-md transition-shadow duration-300">
         <motion.h2
           className="text-2xl font-bold container mx-auto px-2 text-white mb-4"
           initial={{ opacity: 0.2, y: 100 }}
@@ -1069,8 +1181,8 @@ const Home = () => {
       </div>
 
       <Map />
-      <Areas />
       <Tags />
+      <OurPolicy />
       <FAQ />
       <MotionEffectsSection />
       <GoToTop />

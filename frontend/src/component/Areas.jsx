@@ -1,57 +1,793 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { MapPin, ArrowUpRight, Sparkles } from "lucide-react";
 
 const Areas = () => {
-  // List of Nagpur local areas
+  // List of Hyderabad local areas
   const areas = [
-    { name: "Jubilee Hills", href: "https://www.4uescort.in/" },
-    { name: "Amberpet", href: "https://www.4uescort.in/" },
-    { name: "Hitech City", href: "https://www.4uescort.in/" },
-    { name: "Begumpet", href: "https://www.4uescort.in/" },
-    { name: "Hussain Sagar", href: "https://www.4uescort.in/" },
-    { name: "Kondapur", href: "https://www.4uescort.in/" },
-    { name: "Manikonda", href: "https://www.4uescort.in/" },
-    { name: "Gachibowli", href: "https://www.4uescort.in/" },
-    { name: "Charminar", href: "https://www.4uescort.in/" },
-    { name: "Musheerabad", href: "https://www.4uescort.in/" },
-    { name: "Miyapur", href: "https://www.4uescort.in/" },
-    { name: "Himayantnagar", href: "https://www.4uescort.in/" },
-    { name: "Kukatpally", href: "https://www.4uescort.in/" },
-    { name: "LB Nagar", href: "https://www.4uescort.in/" },
-    { name: "Mallampet", href: "https://www.4uescort.in/" },
-    { name: "Warangal highway", href: "https://www.4uescort.in/" },
-    { name: "Bowrampet", href: "https://www.4uescort.in/" },
-    { name: "Shaikpet", href: "https://www.4uescort.in/" },
-    { name: "Secunderabad", href: "https://www.4uescort.in/" },
-    { name: "Kollur", href: "https://www.4uescort.in/" },
-    { name: "Narsapur", href: "https://www.4uescort.in/" },
-    { name: "	Shahbaad", href: "https://www.4uescort.in/" },
-    { name: "Dhoolpet", href: "https://www.4uescort.in/" },
-    { name: "Jam Bagh", href: "https://www.4uescort.in/" },
+    { name: "Jubilee Hills", slug: "jubilee-hills" },
+    { name: "Amberpet", slug: "amberpet" },
+    { name: "Hitech City", slug: "hitech-city" },
+    { name: "Begumpet", slug: "begumpet" },
+    { name: "Hussain Sagar", slug: "hussain-sagar" },
+    { name: "Kondapur", slug: "kondapur" },
+    { name: "Manikonda", slug: "manikonda" },
+    { name: "Gachibowli", slug: "gachibowli" },
+    { name: "Charminar", slug: "charminar" },
+    { name: "Musheerabad", slug: "musheerabad" },
+    { name: "Miyapur", slug: "miyapur" },
+    { name: "Himayatnagar", slug: "himayatnagar" },
+    { name: "Kukatpally", slug: "kukatpally" },
+    { name: "LB Nagar", slug: "lb-nagar" },
+    { name: "Mallampet", slug: "mallampet" },
+    { name: "Warangal Highway", slug: "warangal-highway" },
+    { name: "Bowrampet", slug: "bowrampet" },
+    { name: "Shaikpet", slug: "shaikpet" },
+    { name: "Secunderabad", slug: "secunderabad" },
+    { name: "Kollur", slug: "kollur" },
+    { name: "Narsapur", slug: "narsapur" },
+    { name: "Shahbaad", slug: "shahbaad" },
+    { name: "Dhoolpet", slug: "dhoolpet" },
+    { name: "Jam Bagh", slug: "jam-bagh" },
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
-      <h2 className="text-2xl font-bold text-gray-300 mb-6 text-center ">
-        Popular Service Areas in Hyderabad
-      </h2>
+    <>
+      {/* Premium Custom CSS */}
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-        {areas.map((item) => (
-          <a
-            key={item.name}
-            href={item.href}
-            className="px-4 py-2  text-white shadow-sm 
-                       hover:bg-gray-100 hover:text-black hover:shadow-md
-                       transition-all duration-200 ease-in-out
-                       border border-gray-100 font-mono
-                       text- md:text-base
-                       focus:outline-none focus:ring-2 focus:ring-blue-100"
-          >
-            {item.name}
-          </a>
-        ))}
-      </div>
-    </div>
+      <style>{`
+        .premium-areas {
+          position: relative;
+          width: 100%;
+          padding: 75px 20px;
+          overflow: hidden;
+          isolation: isolate;
+
+          background: linear-gradient(
+            180deg,
+            #050505 0%,
+            #0d0d0d 50%,
+            #050505 100%
+          );
+        }
+
+        .premium-areas *,
+        .premium-areas *::before,
+        .premium-areas *::after {
+          box-sizing: border-box;
+        }
+
+        /* Golden Background Glow */
+
+        .premium-areas::before {
+          content: "";
+          position: absolute;
+          top: -250px;
+          left: -250px;
+          width: 650px;
+          height: 650px;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: -1;
+
+          background: radial-gradient(
+            circle,
+            rgba(212, 175, 55, 0.09),
+            transparent 70%
+          );
+        }
+
+        .premium-areas::after {
+          content: "";
+          position: absolute;
+          bottom: -250px;
+          right: -250px;
+          width: 650px;
+          height: 650px;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: -1;
+
+          background: radial-gradient(
+            circle,
+            rgba(212, 175, 55, 0.08),
+            transparent 70%
+          );
+        }
+
+        /* Main Container */
+
+        .areas-container {
+          position: relative;
+          max-width: 1200px;
+          width: 100%;
+          margin: 0 auto;
+          z-index: 1;
+        }
+
+        /* Section Header */
+
+        .areas-header {
+          text-align: center;
+          margin-bottom: 48px;
+          animation: areasFadeUp 0.7s ease both;
+        }
+
+        /* Premium Badge */
+
+        .areas-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+
+          padding: 9px 20px;
+          margin-bottom: 20px;
+
+          color: #f5d779;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+
+          border-radius: 50px;
+          border: 1px solid rgba(212, 175, 55, 0.3);
+
+          background: rgba(212, 175, 55, 0.07);
+
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+
+        .areas-badge-icon {
+          color: #f5d779;
+          animation: areasSparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes areasSparkle {
+          0%, 100% {
+            opacity: 0.65;
+            transform: scale(1);
+          }
+
+          50% {
+            opacity: 1;
+            transform: scale(1.15);
+          }
+        }
+
+        /* Premium Heading */
+
+        .areas-heading {
+          margin: 0;
+          color: #ffffff;
+
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(32px, 4vw, 52px);
+          font-weight: 500;
+          line-height: 1.25;
+          letter-spacing: -1px;
+        }
+
+        .areas-heading-gold {
+          display: inline-block;
+
+          background: linear-gradient(
+            110deg,
+            #b98a27,
+            #f5d779,
+            #fff0b3,
+            #d4af37,
+            #f5d779
+          );
+
+          background-size: 200% auto;
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+
+          animation: areasGoldShine 6s linear infinite;
+        }
+
+        @keyframes areasGoldShine {
+          0% {
+            background-position: 0% center;
+          }
+
+          100% {
+            background-position: 200% center;
+          }
+        }
+
+        /* Golden Divider */
+
+        .areas-divider {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin-top: 24px;
+        }
+
+        .areas-divider-left {
+          width: 100px;
+          height: 1px;
+
+          background: linear-gradient(
+            90deg,
+            transparent,
+            #d4af37
+          );
+        }
+
+        .areas-divider-right {
+          width: 100px;
+          height: 1px;
+
+          background: linear-gradient(
+            90deg,
+            #d4af37,
+            transparent
+          );
+        }
+
+        .areas-divider-diamond {
+          width: 8px;
+          height: 8px;
+          background: #f5d779;
+          transform: rotate(45deg);
+
+          box-shadow:
+            0 0 12px rgba(212, 175, 55, 0.65);
+        }
+
+        /* Location Grid */
+
+        .areas-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+        }
+
+        /* Card Entrance Animation */
+
+        .areas-card-wrapper {
+          min-width: 0;
+          animation: areasFadeUp 0.55s ease both;
+        }
+
+        @keyframes areasFadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Premium Location Card */
+
+        .areas-card {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+
+          width: 100%;
+          height: 100%;
+          min-height: 82px;
+
+          padding: 18px 20px;
+          border-radius: 16px;
+
+          text-decoration: none;
+          color: #eeeeee;
+
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.065),
+            rgba(255, 255, 255, 0.018)
+          );
+
+          border: 1px solid rgba(212, 175, 55, 0.17);
+
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+
+          box-shadow:
+            0 5px 18px rgba(0, 0, 0, 0.22),
+            inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+          transition:
+            transform 0.35s ease,
+            border-color 0.35s ease,
+            box-shadow 0.35s ease,
+            background-color 0.35s ease;
+        }
+
+        /* Golden Hover Background */
+
+        .areas-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          opacity: 0;
+          pointer-events: none;
+
+          background: linear-gradient(
+            120deg,
+            rgba(212, 175, 55, 0.16),
+            rgba(212, 175, 55, 0.025)
+          );
+
+          transition: opacity 0.4s ease;
+        }
+
+        /* Shine Effect */
+
+        .areas-card::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -130%;
+          width: 65%;
+          height: 100%;
+          z-index: -1;
+          pointer-events: none;
+
+          transform: skewX(-25deg);
+
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 224, 130, 0.11),
+            transparent
+          );
+
+          transition: left 0.7s ease;
+        }
+
+        .areas-card:hover {
+          transform: translateY(-5px);
+
+          border-color: rgba(212, 175, 55, 0.65);
+
+          box-shadow:
+            0 12px 35px rgba(0, 0, 0, 0.4),
+            0 0 22px rgba(212, 175, 55, 0.09);
+        }
+
+        .areas-card:hover::before {
+          opacity: 1;
+        }
+
+        .areas-card:hover::after {
+          left: 150%;
+        }
+
+        .areas-card:active {
+          transform: scale(0.97);
+        }
+
+        .areas-card:focus-visible {
+          outline: 2px solid #f5d779;
+          outline-offset: 4px;
+        }
+
+        /* Card Content */
+
+        .areas-card-content {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          min-width: 0;
+        }
+
+        /* Location Icon */
+
+        .areas-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          width: 44px;
+          height: 44px;
+          border-radius: 13px;
+
+          color: #f5d779;
+
+          background: linear-gradient(
+            135deg,
+            rgba(212, 175, 55, 0.15),
+            rgba(212, 175, 55, 0.04)
+          );
+
+          border: 1px solid rgba(212, 175, 55, 0.19);
+
+          transition: all 0.35s ease;
+        }
+
+        .areas-card:hover .areas-icon {
+          color: #111111;
+
+          background: linear-gradient(
+            135deg,
+            #f5d779,
+            #d4af37
+          );
+
+          border-color: #f5d779;
+
+          transform: scale(1.08);
+
+          box-shadow:
+            0 4px 18px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Location Name */
+
+        .areas-name {
+          color: #e8e8e8;
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 1.5;
+          letter-spacing: 0.2px;
+          overflow-wrap: anywhere;
+
+          transition: color 0.3s ease;
+        }
+
+        .areas-card:hover .areas-name {
+          color: #f5d779;
+        }
+
+        /* Arrow Icon */
+
+        .areas-arrow {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          color: #888888;
+
+          transition:
+            color 0.3s ease,
+            transform 0.3s ease;
+        }
+
+        .areas-card:hover .areas-arrow {
+          color: #f5d779;
+          transform: translate(3px, -3px);
+        }
+
+        /* Bottom Decorative Border */
+
+        .areas-bottom-border {
+          width: 100%;
+          height: 1px;
+          margin-top: 55px;
+
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(212, 175, 55, 0.15),
+            rgba(212, 175, 55, 0.55),
+            rgba(212, 175, 55, 0.15),
+            transparent
+          );
+        }
+
+        /* Tablet Responsive */
+
+        @media (max-width: 1023px) {
+          .premium-areas {
+            padding: 60px 20px;
+          }
+
+          .areas-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+          }
+
+          .areas-card {
+            padding: 16px;
+            min-height: 76px;
+          }
+
+          .areas-card-content {
+            gap: 12px;
+          }
+
+          .areas-icon {
+            width: 40px;
+            height: 40px;
+          }
+
+          .areas-name {
+            font-size: 14px;
+          }
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 767px) {
+          .premium-areas {
+            padding: 48px 15px;
+          }
+
+          .areas-header {
+            margin-bottom: 32px;
+          }
+
+          .areas-heading {
+            font-size: 32px;
+            line-height: 1.35;
+            letter-spacing: -0.5px;
+          }
+
+          .areas-badge {
+            padding: 8px 15px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            gap: 8px;
+            margin-bottom: 16px;
+          }
+
+          .areas-divider {
+            margin-top: 18px;
+          }
+
+          .areas-divider-left,
+          .areas-divider-right {
+            width: 70px;
+          }
+
+          .areas-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .areas-card {
+            min-height: 70px;
+            padding: 13px 12px;
+            border-radius: 13px;
+            gap: 5px;
+          }
+
+          .areas-card-content {
+            gap: 9px;
+          }
+
+          .areas-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+          }
+
+          .areas-icon svg {
+            width: 17px;
+            height: 17px;
+          }
+
+          .areas-name {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0;
+          }
+
+          .areas-arrow svg {
+            width: 15px;
+            height: 15px;
+          }
+
+          .areas-bottom-border {
+            margin-top: 35px;
+          }
+        }
+
+        /* Small Mobile Devices */
+
+        @media (max-width: 480px) {
+          .premium-areas {
+            padding: 40px 12px;
+          }
+
+          .areas-grid {
+            gap: 10px;
+          }
+
+          .areas-heading {
+            font-size: 28px;
+          }
+
+          .areas-card {
+            padding: 12px 10px;
+            min-height: 64px;
+          }
+
+          .areas-card-content {
+            gap: 8px;
+          }
+
+          .areas-icon {
+            width: 31px;
+            height: 31px;
+            border-radius: 9px;
+          }
+
+          .areas-icon svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          .areas-name {
+            font-size: 12px;
+          }
+
+          .areas-arrow {
+            display: none;
+          }
+        }
+
+        @media (max-width: 350px) {
+          .areas-card {
+            padding: 10px 8px;
+          }
+
+          .areas-heading {
+            font-size: 26px;
+          }
+
+          .areas-icon {
+            width: 28px;
+            height: 28px;
+          }
+
+          .areas-name {
+            font-size: 11px;
+          }
+        }
+
+        /* Reduced Motion Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+          .premium-areas *,
+          .premium-areas *::before,
+          .premium-areas *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
+
+      {/* Main Areas Section */}
+
+      <section
+        className="premium-areas"
+        aria-labelledby="areas-heading"
+      >
+        <div className="areas-container">
+
+          {/* Premium Heading Section */}
+
+          <div className="areas-header">
+
+            {/* Location Badge */}
+
+            <div className="areas-badge">
+              <Sparkles
+                size={15}
+                className="areas-badge-icon"
+                aria-hidden="true"
+              />
+
+              <span>Explore Locations</span>
+
+              <Sparkles
+                size={15}
+                className="areas-badge-icon"
+                aria-hidden="true"
+              />
+            </div>
+
+            {/* Original Heading */}
+
+            <h2
+              id="areas-heading"
+              className="areas-heading"
+            >
+              Popular Service Areas in{" "}
+              <span className="areas-heading-gold">
+                Hyderabad
+              </span>
+            </h2>
+
+            {/* Decorative Golden Divider */}
+
+            <div
+              className="areas-divider"
+              aria-hidden="true"
+            >
+              <div className="areas-divider-left"></div>
+
+              <div className="areas-divider-diamond"></div>
+
+              <div className="areas-divider-right"></div>
+            </div>
+
+          </div>
+
+          {/* Hyderabad Areas Grid */}
+
+          <div className="areas-grid">
+
+            {areas.map((item, index) => (
+              <div
+                key={item.slug}
+                className="areas-card-wrapper"
+                style={{
+                  animationDelay: `${index * 0.035}s`,
+                }}
+              >
+                <Link
+                  to={`/locations/${item.slug}`}
+                  className="areas-card"
+                >
+
+                  {/* Location Icon and Name */}
+
+                  <div className="areas-card-content">
+
+                    <div className="areas-icon">
+                      <MapPin
+                        size={21}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <span className="areas-name">
+                      {item.name}
+                    </span>
+
+                  </div>
+
+                  {/* Animated Arrow */}
+
+                  <div className="areas-arrow">
+                    <ArrowUpRight
+                      size={19}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                </Link>
+              </div>
+            ))}
+
+          </div>
+
+          {/* Bottom Golden Border */}
+
+          <div
+            className="areas-bottom-border"
+            aria-hidden="true"
+          ></div>
+
+        </div>
+      </section>
+    </>
   );
 };
 

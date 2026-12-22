@@ -1,9 +1,125 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-<url>
-  <loc>https://www.4uescort.in/</loc>
-  <priority>1.0</priority>
-</url>
+  <url>
+    <loc>https://www.4uescort.in/</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/all-profile</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/about</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/faqs</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/privacy-policy</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/jubilee-hills</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/amberpet</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/hitech-city</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/begumpet</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/hussain-sagar</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/kondapur</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/manikonda</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/gachibowli</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/charminar</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/musheerabad</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/miyapur</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/himayatnagar</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/kukatpally</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/lb-nagar</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/mallampet</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/warangal-highway</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/bowrampet</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/shaikpet</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/secunderabad</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/dhoolpet</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/jam-bagh</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/kollur</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/narsapur</loc>
+  </url>
+  
+  <url>
+    <loc>https://www.4uescort.in/locations/shahbaad</loc>
+  </url>
 
 </urlset>

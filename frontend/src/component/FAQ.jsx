@@ -71,25 +71,838 @@ const FAQ = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-10 bg-black">
-      <h2 className="text-2xl font-bold text-center mb-6 text-white">Frequently Asked Questions</h2>
-      <div className="max-w-2xl mx-auto">
-        {faqs.map((faq, index) => (
-          <div key={index} className="mb-4 border-b">
-            <button
-              className="w-full flex justify-between text-white items-center py-3 text-left text-lg font-medium focus:outline-none "
-              onClick={() => toggleFAQ(index)}
+    <>
+      {/* Premium Custom CSS */}
+
+      <style>{`
+        .luxury-faq {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          width: 100%;
+          padding: 75px 20px;
+
+          background: linear-gradient(
+            180deg,
+            #050505 0%,
+            #101010 50%,
+            #050505 100%
+          );
+        }
+
+        .luxury-faq *,
+        .luxury-faq *::before,
+        .luxury-faq *::after {
+          box-sizing: border-box;
+        }
+
+        /* Golden Background Glow */
+
+        .luxury-faq::before {
+          content: "";
+          position: absolute;
+          top: -250px;
+          left: -250px;
+          width: 650px;
+          height: 650px;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: -1;
+
+          background: radial-gradient(
+            circle,
+            rgba(212, 175, 55, 0.09),
+            transparent 70%
+          );
+        }
+
+        .luxury-faq::after {
+          content: "";
+          position: absolute;
+          bottom: -250px;
+          right: -250px;
+          width: 650px;
+          height: 650px;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: -1;
+
+          background: radial-gradient(
+            circle,
+            rgba(212, 175, 55, 0.08),
+            transparent 70%
+          );
+        }
+
+        /* Main Container */
+
+        .luxury-faq-container {
+          position: relative;
+          max-width: 1050px;
+          width: 100%;
+          margin: 0 auto;
+          z-index: 1;
+        }
+
+        /* Premium Header */
+
+        .luxury-faq-header {
+          text-align: center;
+          margin-bottom: 50px;
+          animation: faqFadeUp 0.7s ease both;
+        }
+
+        @keyframes faqFadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(25px);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        /* Premium Badge */
+
+        .luxury-faq-badge {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+
+          padding: 10px 22px;
+          margin-bottom: 20px;
+
+          color: #f5d779;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+
+          background: rgba(212, 175, 55, 0.07);
+          border: 1px solid rgba(212, 175, 55, 0.3);
+          border-radius: 50px;
+
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+        }
+
+        /* Premium Heading */
+
+        .luxury-faq-heading {
+          margin: 0;
+          color: #ffffff;
+
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: clamp(32px, 4vw, 52px);
+          font-weight: 500;
+          line-height: 1.3;
+          letter-spacing: -1px;
+          text-wrap: balance;
+        }
+
+        .luxury-faq-gold {
+          background: linear-gradient(
+            110deg,
+            #b98a27,
+            #f5d779,
+            #fff0b3,
+            #d4af37,
+            #f5d779
+          );
+
+          background-size: 200% auto;
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+
+          animation: faqGoldShine 6s linear infinite;
+        }
+
+        @keyframes faqGoldShine {
+          from {
+            background-position: 0% center;
+          }
+
+          to {
+            background-position: 200% center;
+          }
+        }
+
+        /* Golden Divider */
+
+        .luxury-faq-divider {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+          margin-top: 25px;
+        }
+
+        .luxury-faq-line-left {
+          width: 110px;
+          height: 1px;
+
+          background: linear-gradient(
+            90deg,
+            transparent,
+            #d4af37
+          );
+        }
+
+        .luxury-faq-line-right {
+          width: 110px;
+          height: 1px;
+
+          background: linear-gradient(
+            90deg,
+            #d4af37,
+            transparent
+          );
+        }
+
+        .luxury-faq-diamond {
+          width: 8px;
+          height: 8px;
+          background: #f5d779;
+          transform: rotate(45deg);
+
+          box-shadow:
+            0 0 15px rgba(212, 175, 55, 0.65);
+        }
+
+        /* FAQ List */
+
+        .luxury-faq-list {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        /* FAQ Card */
+
+        .luxury-faq-card {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+
+          border-radius: 18px;
+
+          background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.018)
+          );
+
+          border: 1px solid rgba(212, 175, 55, 0.18);
+
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+
+          box-shadow:
+            0 5px 20px rgba(0, 0, 0, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+          transition:
+            border-color 0.35s ease,
+            box-shadow 0.35s ease,
+            background-color 0.35s ease;
+
+          animation: faqFadeUp 0.5s ease both;
+        }
+
+        .luxury-faq-card:hover {
+          border-color: rgba(212, 175, 55, 0.55);
+
+          box-shadow:
+            0 8px 25px rgba(0, 0, 0, 0.4),
+            0 0 20px rgba(212, 175, 55, 0.06);
+        }
+
+        /* Active Card */
+
+        .luxury-faq-card.faq-active {
+          border-color: rgba(212, 175, 55, 0.7);
+
+          background: linear-gradient(
+            135deg,
+            rgba(212, 175, 55, 0.10),
+            rgba(255, 255, 255, 0.02)
+          );
+
+          box-shadow:
+            0 15px 40px rgba(0, 0, 0, 0.4),
+            0 0 25px rgba(212, 175, 55, 0.08);
+        }
+
+        /* Golden Active Border */
+
+        .luxury-faq-card::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 10%;
+
+          width: 3px;
+          height: 80%;
+          border-radius: 0 10px 10px 0;
+
+          background: linear-gradient(
+            180deg,
+            transparent,
+            #f5d779,
+            transparent
+          );
+
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.35s ease;
+        }
+
+        .luxury-faq-card.faq-active::before {
+          opacity: 1;
+        }
+
+        /* Question Button */
+
+        .luxury-faq-button {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 20px;
+
+          width: 100%;
+          padding: 22px 25px;
+
+          background: transparent;
+          border: none;
+          text-align: left;
+
+          color: #eeeeee;
+          cursor: pointer;
+
+          transition: color 0.3s ease;
+        }
+
+        .luxury-faq-button:hover {
+          color: #f5d779;
+        }
+
+        .faq-active .luxury-faq-button {
+          color: #f5d779;
+        }
+
+        .luxury-faq-button:focus-visible {
+          outline: 2px solid #f5d779;
+          outline-offset: -4px;
+          border-radius: 16px;
+        }
+
+        /* Question Content */
+
+        .luxury-faq-question-content {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          flex: 1;
+          min-width: 0;
+        }
+
+        /* Premium Number */
+
+        .luxury-faq-number {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          width: 44px;
+          height: 44px;
+          border-radius: 13px;
+
+          color: #f5d779;
+          font-family: Georgia, serif;
+          font-size: 17px;
+          font-weight: 600;
+
+          background: linear-gradient(
+            135deg,
+            rgba(212, 175, 55, 0.15),
+            rgba(212, 175, 55, 0.04)
+          );
+
+          border: 1px solid rgba(212, 175, 55, 0.22);
+
+          transition: all 0.35s ease;
+        }
+
+        .faq-active .luxury-faq-number {
+          color: #111111;
+
+          background: linear-gradient(
+            135deg,
+            #fff0b3,
+            #d4af37
+          );
+
+          border-color: #f5d779;
+
+          box-shadow:
+            0 4px 18px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Question Text */
+
+        .luxury-faq-question {
+          font-size: 17px;
+          font-weight: 500;
+          line-height: 1.6;
+          letter-spacing: 0.1px;
+          overflow-wrap: anywhere;
+        }
+
+        /* Plus Minus Button */
+
+        .luxury-faq-toggle {
+          position: relative;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+
+          background: rgba(212, 175, 55, 0.08);
+          border: 1px solid rgba(212, 175, 55, 0.3);
+
+          transition: all 0.4s ease;
+        }
+
+        .luxury-faq-toggle::before,
+        .luxury-faq-toggle::after {
+          content: "";
+          position: absolute;
+
+          width: 16px;
+          height: 2px;
+          border-radius: 10px;
+
+          background: #f5d779;
+
+          transition:
+            transform 0.35s ease,
+            background-color 0.35s ease;
+        }
+
+        .luxury-faq-toggle::after {
+          transform: rotate(90deg);
+        }
+
+        .faq-active .luxury-faq-toggle {
+          background: linear-gradient(
+            135deg,
+            #f5d779,
+            #d4af37
+          );
+
+          border-color: #f5d779;
+          transform: rotate(180deg);
+
+          box-shadow:
+            0 0 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .faq-active .luxury-faq-toggle::before,
+        .faq-active .luxury-faq-toggle::after {
+          background: #111111;
+        }
+
+        .faq-active .luxury-faq-toggle::after {
+          transform: rotate(0deg);
+        }
+
+        /* Smooth Accordion Animation */
+
+        .luxury-faq-answer-wrapper {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          visibility: hidden;
+
+          transition:
+            grid-template-rows 0.4s ease,
+            opacity 0.35s ease,
+            visibility 0.4s ease;
+        }
+
+        .luxury-faq-answer-wrapper.answer-open {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .luxury-faq-answer-inner {
+          min-height: 0;
+          overflow: hidden;
+        }
+
+        /* Answer Content */
+
+        .luxury-faq-answer-content {
+          margin: 0 25px 25px 87px;
+          padding-top: 18px;
+
+          border-top:
+            1px solid rgba(212, 175, 55, 0.18);
+        }
+
+        .luxury-faq-answer {
+          margin: 0;
+
+          color: #d4d4d4;
+          font-size: 15px;
+          font-weight: 400;
+          line-height: 1.95;
+          letter-spacing: 0.15px;
+
+          overflow-wrap: anywhere;
+        }
+
+        /* Bottom Golden Border */
+
+        .luxury-faq-bottom {
+          width: 100%;
+          height: 1px;
+          margin-top: 55px;
+
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(212, 175, 55, 0.2),
+            rgba(212, 175, 55, 0.6),
+            rgba(212, 175, 55, 0.2),
+            transparent
+          );
+        }
+
+        /* Tablet Responsive */
+
+        @media (max-width: 1024px) {
+          .luxury-faq {
+            padding: 60px 20px;
+          }
+
+          .luxury-faq-heading {
+            font-size: 40px;
+          }
+
+          .luxury-faq-button {
+            padding: 20px;
+          }
+
+          .luxury-faq-question {
+            font-size: 16px;
+          }
+
+          .luxury-faq-answer-content {
+            margin-left: 82px;
+          }
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 768px) {
+          .luxury-faq {
+            padding: 45px 14px;
+          }
+
+          .luxury-faq-header {
+            margin-bottom: 35px;
+          }
+
+          .luxury-faq-heading {
+            font-size: 31px;
+            line-height: 1.35;
+            letter-spacing: -0.5px;
+          }
+
+          .luxury-faq-badge {
+            font-size: 10px;
+            padding: 8px 16px;
+            letter-spacing: 2px;
+          }
+
+          .luxury-faq-divider {
+            margin-top: 20px;
+          }
+
+          .luxury-faq-line-left,
+          .luxury-faq-line-right {
+            width: 70px;
+          }
+
+          .luxury-faq-list {
+            gap: 12px;
+          }
+
+          .luxury-faq-card {
+            border-radius: 14px;
+          }
+
+          .luxury-faq-button {
+            padding: 17px 15px;
+            gap: 12px;
+          }
+
+          .luxury-faq-question-content {
+            gap: 12px;
+          }
+
+          .luxury-faq-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            font-size: 14px;
+          }
+
+          .luxury-faq-question {
+            font-size: 15px;
+            line-height: 1.55;
+          }
+
+          .luxury-faq-toggle {
+            width: 31px;
+            height: 31px;
+          }
+
+          .luxury-faq-toggle::before,
+          .luxury-faq-toggle::after {
+            width: 13px;
+          }
+
+          .luxury-faq-answer-content {
+            margin: 0 16px 20px;
+            padding-top: 15px;
+          }
+
+          .luxury-faq-answer {
+            font-size: 14px;
+            line-height: 1.85;
+          }
+
+          .luxury-faq-bottom {
+            margin-top: 35px;
+          }
+        }
+
+        /* Small Mobile Devices */
+
+        @media (max-width: 400px) {
+          .luxury-faq {
+            padding: 35px 10px;
+          }
+
+          .luxury-faq-heading {
+            font-size: 27px;
+          }
+
+          .luxury-faq-button {
+            padding: 15px 12px;
+            gap: 9px;
+          }
+
+          .luxury-faq-question-content {
+            gap: 9px;
+          }
+
+          .luxury-faq-number {
+            width: 30px;
+            height: 30px;
+            font-size: 12px;
+          }
+
+          .luxury-faq-question {
+            font-size: 14px;
+          }
+
+          .luxury-faq-toggle {
+            width: 28px;
+            height: 28px;
+          }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+          .luxury-faq *,
+          .luxury-faq *::before,
+          .luxury-faq *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      `}</style>
+
+      {/* Main FAQ Section */}
+
+      <section
+        className="luxury-faq"
+        aria-labelledby="faq-main-heading"
+      >
+        <div className="luxury-faq-container">
+
+          {/* Premium Heading */}
+
+          <div className="luxury-faq-header">
+
+            {/* Premium Badge */}
+
+            <div className="luxury-faq-badge">
+
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+
+                <path
+                  d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"
+                />
+
+                <path d="M12 17h.01" />
+              </svg>
+
+              <span>Help Center</span>
+
+            </div>
+
+            {/* Original Heading */}
+
+            <h2
+              id="faq-main-heading"
+              className="luxury-faq-heading"
             >
-              <span>{faq.question}</span>
-              <span className="text-gray-300">{openIndex === index ? "−" : "+"}</span>
-            </button>
-            {openIndex === index && (
-              <p className="text-red-600 pb-3">{faq.answer}</p>
-            )}
+              Frequently Asked{" "}
+              <span className="luxury-faq-gold">
+                Questions
+              </span>
+            </h2>
+
+            {/* Golden Divider */}
+
+            <div
+              className="luxury-faq-divider"
+              aria-hidden="true"
+            >
+              <div className="luxury-faq-line-left"></div>
+
+              <div className="luxury-faq-diamond"></div>
+
+              <div className="luxury-faq-line-right"></div>
+            </div>
+
           </div>
-        ))}
-      </div>
-    </div>
+
+          {/* FAQ Accordion */}
+
+          <div className="luxury-faq-list">
+
+            {faqs.map((faq, index) => (
+              <div
+                key={index}
+                className={`luxury-faq-card ${
+                  openIndex === index ? "faq-active" : ""
+                }`}
+                style={{
+                  animationDelay: `${index * 0.04}s`,
+                }}
+              >
+
+                {/* Question Button */}
+
+                <button
+                  type="button"
+                  className="luxury-faq-button"
+                  onClick={() => toggleFAQ(index)}
+                  aria-expanded={openIndex === index}
+                  aria-controls={`faq-answer-${index}`}
+                  id={`faq-question-${index}`}
+                >
+
+                  <span className="luxury-faq-question-content">
+
+                    {/* Automatic Numbering */}
+
+                    <span
+                      className="luxury-faq-number"
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    {/* Original Question */}
+
+                    <span className="luxury-faq-question">
+                      {faq.question}
+                    </span>
+
+                  </span>
+
+                  {/* Animated Plus Minus Icon */}
+
+                  <span
+                    className="luxury-faq-toggle"
+                    aria-hidden="true"
+                  ></span>
+
+                </button>
+
+                {/* Answer Section */}
+
+                <div
+                  id={`faq-answer-${index}`}
+                  aria-hidden={openIndex !== index}
+                  className={`luxury-faq-answer-wrapper ${
+                    openIndex === index ? "answer-open" : ""
+                  }`}
+                >
+                  <div className="luxury-faq-answer-inner">
+
+                    <div className="luxury-faq-answer-content">
+
+                      <p className="luxury-faq-answer">
+                        {faq.answer}
+                      </p>
+
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            ))}
+
+          </div>
+
+          {/* Bottom Golden Border */}
+
+          <div className="luxury-faq-bottom"></div>
+
+        </div>
+      </section>
+    </>
   );
 };
 

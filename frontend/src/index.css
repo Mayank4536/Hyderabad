@@ -1,21 +1,813 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap");
+/* ==========================================
+   GOOGLE FONTS
+========================================== */
 
-/* Ensure Tailwind CSS is installed and configured correctly */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Outfit:wght@100..900&family=Prata&display=swap");
+
+/* ==========================================
+   TAILWIND CSS
+========================================== */
+
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
 
-* {
-  font-family: "Nunito", sans-serif;
+/* ==========================================
+   PREMIUM THEME COLORS
+========================================== */
+
+:root {
+  --primary-gold: #d4af37;
+  --light-gold: #f5d98b;
+  --dark-gold: #a67c28;
+  --champagne-gold: #e8c77b;
+
+  --primary-black: #000000;
+  --secondary-black: #080808;
+  --card-background: #111111;
+  --card-hover: #191713;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d6d3d1;
+  --text-muted: #a8a29e;
+
+  --gold-border: rgba(212, 175, 55, 0.2);
+  --gold-glow: rgba(212, 175, 55, 0.12);
+
+  --gold-gradient: linear-gradient(
+    135deg,
+    #fff0b8 0%,
+    #e8c77b 35%,
+    #d4af37 65%,
+    #b8862d 100%
+  );
+
+  --dark-gradient: linear-gradient(
+    145deg,
+    #191713 0%,
+    #101010 50%,
+    #080808 100%
+  );
 }
+
+
+/* ==========================================
+   GLOBAL BASE STYLING
+========================================== */
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    background-color: var(--primary-black);
+    color: var(--text-primary);
+
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100vh;
+    width: 100%;
+  }
+
+
+  /* ========================================
+     PROFESSIONAL TYPOGRAPHY
+  ======================================== */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Outfit", sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    font-family: "Nunito", sans-serif;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+
+  /* ========================================
+     LINKS
+  ======================================== */
+
+  a {
+    text-decoration: none;
+
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+
+  /* ========================================
+     BUTTONS
+  ======================================== */
+
+  button {
+    font-family: "Outfit", sans-serif;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+
+  /* ========================================
+     FORM ELEMENTS
+  ======================================== */
+
+  input,
+  textarea,
+  select {
+    font-family: "Outfit", sans-serif;
+    font-size: 16px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary-gold);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #999999;
+  }
+
+
+  /* ========================================
+     IMAGE AND VIDEO STYLING
+  ======================================== */
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  iframe {
+    max-width: 100%;
+    border: none;
+  }
+
+
+  /* ========================================
+     KEYBOARD ACCESSIBILITY
+  ======================================== */
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--light-gold);
+    outline-offset: 4px;
+  }
+}
+
+
+/* ==========================================
+   PREMIUM FONT CLASSES
+========================================== */
 
 .prata-regular {
   font-family: "Prata", serif;
-  font-weight: 100;
+  font-weight: 400;
   font-style: normal;
 }
 
+.outfit-regular {
+  font-family: "Outfit", sans-serif;
+  font-weight: 400;
+}
+
+.nunito-regular {
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+}
+
+
+/* ==========================================
+   GOLDEN TEXT SELECTION
+========================================== */
+
+::selection {
+  background-color: #e8c77b;
+  color: #111111;
+}
+
+::-moz-selection {
+  background-color: #e8c77b;
+  color: #111111;
+}
+
+
+/* ==========================================
+   PREMIUM GOLDEN SCROLLBAR
+========================================== */
+
 ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #f5d98b,
+    #d4af37,
+    #a67c28
+  );
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f5d98b;
+}
+
+::-webkit-scrollbar-corner {
+  background: #080808;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 #080808;
+  }
+}
+
+
+/* ==========================================
+   HIDE SCROLLBAR WHEN REQUIRED
+========================================== */
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+
+/* ==========================================
+   PREMIUM GOLDEN TEXT
+========================================== */
+
+.gold-text {
+  display: inline-block;
+
+  background: linear-gradient(
+    90deg,
+    #c69b3b,
+    #ffedb0,
+    #e4c16b,
+    #b88a31
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
+}
+
+
+/* ==========================================
+   PREMIUM HEADING
+========================================== */
+
+.premium-heading {
+  font-family: "Prata", serif;
+
+  font-size: clamp(1.7rem, 3.5vw, 3.2rem);
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  background: linear-gradient(
+    90deg,
+    #fff3ce,
+    #e8c77b,
+    #d4af37
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
+}
+
+
+/* ==========================================
+   PREMIUM GOLDEN BUTTON
+========================================== */
+
+.premium-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 14px 30px;
+
+  color: #171208;
+
+  background: var(--gold-gradient);
+
+  border: 1px solid rgba(255, 234, 170, 0.45);
+  border-radius: 50px;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  box-shadow: 0 5px 20px rgba(212, 175, 55, 0.15);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.premium-button::before {
+  content: "";
+
+  position: absolute;
+  top: -50%;
+  left: -100%;
+
+  width: 50%;
+  height: 200%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+
+  transform: rotate(25deg);
+
+  transition: left 0.7s ease;
+
+  pointer-events: none;
+}
+
+.premium-button:hover::before {
+  left: 150%;
+}
+
+.premium-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 30px rgba(212, 175, 55, 0.25),
+    0 0 20px rgba(212, 175, 55, 0.12);
+}
+
+.premium-button:active {
+  transform: scale(0.97);
+}
+
+
+/* ==========================================
+   PREMIUM DARK BUTTON
+========================================== */
+
+.premium-outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 14px 30px;
+
+  color: var(--light-gold);
+  background: #111111;
+
+  border: 1px solid var(--gold-border);
+  border-radius: 50px;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.premium-outline-button:hover {
+  background: #211c11;
+  border-color: #d4af37;
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   PREMIUM CARD DESIGN
+========================================== */
+
+.premium-card {
+  position: relative;
+
+  background: var(--dark-gradient);
+
+  border: 1px solid var(--gold-border);
+  border-radius: 20px;
+
+  padding: 24px;
+
+  overflow: hidden;
+
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(212, 175, 55, 0.5);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.08);
+}
+
+
+/* ==========================================
+   PREMIUM IMAGE FRAME
+========================================== */
+
+.premium-image {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  border: 1px solid var(--gold-border);
+
+  background: #111111;
+}
+
+.premium-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center top;
+
+  transition: transform 0.7s ease;
+}
+
+.premium-image:hover img {
+  transform: scale(1.07);
+}
+
+
+/* ==========================================
+   GOLDEN DIVIDER
+========================================== */
+
+.gold-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 30px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.55),
+    transparent
+  );
+}
+
+
+/* ==========================================
+   PREMIUM BACKGROUND
+========================================== */
+
+.premium-background {
+  position: relative;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(212, 175, 55, 0.08),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #080808,
+      #000000
+    );
+}
+
+
+/* ==========================================
+   PREMIUM GLASS EFFECT
+========================================== */
+
+.premium-glass {
+  background: rgba(18, 18, 18, 0.75);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(212, 175, 55, 0.16);
+
+  border-radius: 20px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ==========================================
+   FADE UP ANIMATION
+========================================== */
+
+@keyframes premiumFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: premiumFadeUp 0.7s ease-out both;
+}
+
+
+/* ==========================================
+   IMAGE ZOOM ANIMATION
+========================================== */
+
+@keyframes premiumZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-zoom-in {
+  animation: premiumZoom 0.6s ease-out both;
+}
+
+
+/* ==========================================
+   GOLDEN MARQUEE ANIMATION
+========================================== */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  white-space: nowrap;
+
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .premium-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .premium-button,
+  .premium-outline-button {
+    padding: 13px 24px;
+    font-size: 14px;
+  }
+
+  .premium-image {
+    border-radius: 15px;
+  }
+
+  .gold-divider {
+    margin: 24px auto;
+  }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 540px) {
+
+  .premium-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .premium-button,
+  .premium-outline-button {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .premium-image {
+    border-radius: 12px;
+  }
+
+  .premium-heading {
+    line-height: 1.4;
+  }
+
+  .animate-marquee {
+    animation-duration: 16s;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-zoom-in,
+  .animate-marquee,
+  .premium-button::before {
+    animation: none;
+    transition: none;
+  }
+
+  .premium-button,
+  .premium-outline-button,
+  .premium-card,
+  .premium-image img {
+    transition: none;
+  }
+
+  .premium-button:hover,
+  .premium-outline-button:hover,
+  .premium-card:hover,
+  .premium-image:hover img {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   WEBSITE SCROLL FIX
+========================================== */
+
+html {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #000000;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: visible;
 }

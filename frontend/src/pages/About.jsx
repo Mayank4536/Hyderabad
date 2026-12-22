@@ -23,7 +23,147 @@ const AboutUs = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-black hy-about">
+      <style>{`
+        .hy-about {
+          --gold: #edcb87;
+          --edge: #493c29;
+          --paper: #fff6e4;
+          background: #090909;
+          color: #d9d6d1;
+          overflow-x: clip;
+        }
+        .hy-about > section {
+          padding-block: clamp(40px, 6vw, 88px);
+          background: transparent;
+        }
+        .hy-about .container {
+          width: 100%;
+          max-width: 1200px;
+          margin-inline: auto;
+          padding-inline: clamp(18px, 4vw, 52px);
+        }
+        .hy-about > section:first-of-type {
+          background: radial-gradient(ellipse at 80% 40%, #382814, transparent 55%), #0e0d0c;
+          border-bottom: 1px solid var(--edge);
+        }
+        .hy-about .flex-wrap {
+          display: grid;
+          grid-template-columns: 0.9fr 1.1fr;
+          gap: clamp(30px, 5vw, 72px);
+          align-items: center;
+        }
+        .hy-about .flex-wrap > div {
+          width: auto;
+          min-width: 0;
+          padding: 0;
+          margin: 0;
+        }
+        .hy-about h1, .hy-about h2, .hy-about h3 {
+          font-family: Georgia, "Times New Roman", serif;
+          font-weight: 500;
+          color: var(--paper);
+          text-wrap: balance;
+          overflow-wrap: anywhere;
+          background: none;
+        }
+        .hy-about h1 {
+          font-size: clamp(38px, 5vw, 70px);
+          line-height: 1.09;
+          letter-spacing: -.035em;
+          margin: 0 0 24px;
+        }
+        .hy-about h1::before, .hy-about h2::before {
+          content: "";
+          display: block;
+          width: 68px;
+          height: 2px;
+          margin-bottom: 20px;
+          background: linear-gradient(90deg, var(--gold), #765937);
+        }
+        .hy-about img {
+          display: block;
+          width: 100%;
+          height: clamp(300px, 33vw, 440px);
+          object-fit: cover;
+          border: 1px solid #9b7a47;
+          padding: 5px;
+          border-radius: 24px 24px 70px 24px;
+          background: #15130f;
+          box-shadow: 0 24px 52px #0008;
+        }
+        .hy-about p, .hy-about ul {
+          color: #d5d1ca;
+          background: none;
+          line-height: 1.85;
+          font-size: clamp(16px, 1.25vw, 18px);
+          overflow-wrap: anywhere;
+        }
+        .hy-about .container > .pl-2 {
+          max-width: 850px;
+          margin: 0 auto clamp(32px, 5vw, 64px);
+          padding: 0;
+          box-shadow: none;
+        }
+        .hy-about h2 {
+          color: var(--gold);
+          font-size: clamp(26px, 3vw, 38px);
+          line-height: 1.25;
+          margin: 1.4em 0 .6em;
+        }
+        .hy-about h2:first-child { margin-top: 0; }
+        .hy-about p + p { margin-top: 1.15em; }
+        .hy-about a {
+          background: none;
+          color: #f7d795;
+          text-decoration: underline;
+          text-underline-offset: .24em;
+        }
+        .hy-about a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+        .hy-about ul { padding: 0; list-style: none; }
+        .hy-about li { padding: 10px 0; border-bottom: 1px solid #332d22; }
+        .hy-about .grid { display: grid; gap: 18px; text-align: center; }
+        .hy-about section:nth-of-type(2) .grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+        .hy-about section:nth-of-type(2) .grid > div {
+          border-radius: 20px;
+          padding: clamp(23px, 3vw, 36px) 18px;
+          border: 1px solid var(--edge);
+          background: linear-gradient(145deg,#211e19,#121212 75%);
+          transition: border-color .25s, box-shadow .25s;
+        }
+        .hy-about section:nth-of-type(2) .grid > div:hover {
+          border-color: #a68750;
+          box-shadow: 0 12px 32px #0006;
+        }
+        .hy-about .grid svg {
+          color: var(--gold);
+          width: 62px;
+          height: 62px;
+          padding: 16px;
+          border-radius: 50%;
+          border: 1px solid #695131;
+          background: #332918;
+          margin: 0 auto 18px;
+        }
+        .hy-about h3 { font-size: 24px; line-height: 1.3; }
+        .hy-about .grid p { font-size: 15px; line-height: 1.65; }
+        .hy-about section:last-of-type {
+          background: linear-gradient(115deg,#13110e,#241d12,#13110e);
+          border-block: 1px solid var(--edge);
+          margin: 0;
+          padding-block: 36px;
+        }
+        .hy-about section:last-of-type .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+        .hy-about .grid .text-4xl { font: 500 clamp(32px,4vw,50px)/1.2 Georgia,serif; color:var(--gold); }
+        .hy-about .grid .text-green-100 { color: #e3dbcd; font-size: 14px; }
+        @media (max-width: 800px) {
+          .hy-about .flex-wrap, .hy-about section:nth-of-type(2) .grid { grid-template-columns: 1fr; }
+          .hy-about section:last-of-type .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+          .hy-about .grid .p-4 { padding: 12px 4px; }
+          .hy-about img { height: auto; border-radius: 16px 16px 40px 16px; }
+        }
+      `}</style>
+
       {/* Hero Section */}
       <section className="relative py-20 bg-black">
         <div className="container mx-auto px-4">
@@ -36,7 +176,7 @@ const AboutUs = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                Hyderabad ESCORTS
+                Find Nearby Russian Call Girls in Hyderabad
               </motion.h1>
               <motion.p
                 className="text-lg text-green-100"
