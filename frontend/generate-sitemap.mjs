@@ -5,6 +5,7 @@ import {
   seoData,
   SITE_URL,
   SITE_NAME,
+  getPageSEO,
 } from "./src/seo/seoData.js";
 
 // ==========================================
@@ -25,7 +26,41 @@ if (!fs.existsSync(indexPath)) {
 }
 
 // ==========================================
-// READ ORIGINAL HTML
+// ESCAPE HTML
+// ==========================================
+
+const escapeHTML = (value) => {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("'", "&#39;");
+};
+
+// ==========================================
+// SAVE GENERATED FILES
+// ==========================================
+
+const saveFile = (fileName, content) => {
+  const outputPath = path.join(
+    distDirectory,
+    fileName
+  );
+
+  fs.mkdirSync(path.dirname(outputPath), {
+    recursive: true,
+  });
+
+  fs.writeFileSync(
+    outputPath,
+    content,
+    "utf8"
+  );
+};
+
+// ==========================================
+// READ ORIGINAL VITE HTML
 // ==========================================
 
 const originalHTML = fs.readFileSync(
@@ -33,7 +68,10 @@ const originalHTML = fs.readFileSync(
   "utf8"
 );
 
-// Remove old SEO metadata
+// ==========================================
+// REMOVE OLD SEO METADATA
+// ==========================================
+
 const cleanHTML = originalHTML
   .replace(
     /<title\b[^>]*>[\s\S]*?<\/title>/gi,
@@ -43,22 +81,44 @@ const cleanHTML = originalHTML
     /<(?:meta|link)\b[^>]*>/gi,
     (tag) => {
       const removeTag =
-        /\b(?:name|property|rel)\s*=\s*["'](?:title|keywords|description|canonical|og:title|og:url|og:description|og:type|og:site_name|twitter:title|twitter:description|twitter:card)["']/i;
+        /\s(?:name|property|rel)\s*=\s*["'](?:title|keywords|description|canonical|og:title|og:url|og:description|og:type|og:site_name|twitter:title|twitter:description|twitter:card)["']/i;
 
       return removeTag.test(tag) ? "" : tag;
     }
+  )
+  .replace(
+    /<script\b[^>]*\bid=["']website-schema["'][^>]*>[\s\S]*?<\/script>/gi,
+    ""
   );
 
 // ==========================================
-// ESCAPE HTML
+// VALIDATE REACT ROOT ELEMENT
 // ==========================================
 
-const escapeHTML = (value) => {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+const rootPattern =
+  /(<div\b[^>]*\sid\s*=\s*["']root["'][^>]*>)\s*<\/div>/i;
+
+if (!rootPattern.test(cleanHTML)) {
+  throw new Error(
+    'Empty <div id="root"></div> not found in index.html.'
+  );
+}
+
+if (!/<\/head>/i.test(cleanHTML)) {
+  throw new Error(
+    "Closing head tag not found in index.html."
+  );
+}
+
+// ==========================================
+// INSERT SEO HEAD CONTENT
+// ==========================================
+
+const insertHead = (content) => {
+  return cleanHTML.replace(
+    /<\/head>/i,
+    () => `${content}\n</head>`
+  );
 };
 
 // ==========================================
@@ -72,39 +132,83 @@ const websiteSchema = {
   url: `${SITE_URL}/`,
 };
 
+const schemaJSON = JSON.stringify(
+  websiteSchema
+).replaceAll("<", "\\u003c");
+
 // ==========================================
 // PROFILE PAGE FALLBACK
 // ==========================================
 
-const profileHTML = cleanHTML.replace(
-  "</head>",
-  `
-    <title>${SITE_NAME} | Profile</title>
-  </head>`
+const profileHTML = insertHead(`
+  <title>${escapeHTML(SITE_NAME)} | Profile</title>
+`);
+
+saveFile(
+  "profile-shell.html",
+  profileHTML
 );
 
-fs.writeFileSync(
-  path.join(distDirectory, "profile-shell.html"),
-  profileHTML,
-  "utf8"
-);
+console.log("Profile shell generated successfully");
+
+// ==========================================
+// GET ALL SEO ROUTES
+// ==========================================
+
+const routes = Object.keys(seoData);
+
+const sitemapURLs = [];
+
+if (routes.length === 0) {
+  throw new Error(
+    "No SEO routes found in seoData.js"
+  );
+}
+
+console.log("--------------------------------");
+console.log("Starting SEO page generation");
+console.log("--------------------------------");
 
 // ==========================================
 // GENERATE INDIVIDUAL HTML PAGES
 // ==========================================
 
-const routes = Object.entries(seoData);
+for (const route of routes) {
+  const page = getPageSEO(route);
 
-for (const [route, seo] of routes) {
-  const canonical = `${SITE_URL}${route}`;
+  if (!page) {
+    throw new Error(
+      `SEO information missing for ${route}`
+    );
+  }
 
-  const title = escapeHTML(seo.title);
+  // ========================================
+  // PAGE SEO INFORMATION
+  // ========================================
+
+  const title = escapeHTML(page.title);
 
   const description = escapeHTML(
-    seo.description
+    page.description
   );
 
+  const canonical = escapeHTML(
+    page.canonical
+  );
+
+  const heading = escapeHTML(
+    page.heading || page.title.split("|")[0].trim()
+  );
+
+  const siteName = escapeHTML(SITE_NAME);
+
+  // ========================================
+  // SEO META TAGS
+  // ========================================
+
   const metaTags = `
+    <!-- Primary SEO -->
+
     <title>${title}</title>
 
     <meta
@@ -116,6 +220,8 @@ for (const [route, seo] of routes) {
       rel="canonical"
       href="${canonical}"
     />
+
+    <!-- Open Graph -->
 
     <meta
       property="og:title"
@@ -139,8 +245,10 @@ for (const [route, seo] of routes) {
 
     <meta
       property="og:site_name"
-      content="${SITE_NAME}"
+      content="${siteName}"
     />
+
+    <!-- Twitter Cards -->
 
     <meta
       name="twitter:card"
@@ -157,71 +265,245 @@ for (const [route, seo] of routes) {
       content="${description}"
     />
 
+    <!-- Website Structured Data -->
+
     ${
       route === "/"
         ? `
           <script
             id="website-schema"
             type="application/ld+json"
-          >
-            ${JSON.stringify(websiteSchema)}
-          </script>
+          >${schemaJSON}</script>
         `
         : ""
     }
   `;
 
-  const pageHTML = cleanHTML.replace(
-    "</head>",
-    `${metaTags}\n</head>`
-  );
+  // ========================================
+  // INTERNAL NAVIGATION LINKS
+  // ========================================
+
+  const defaultLinks = [
+    ["/", "Home"],
+    ["/locations", "All Locations"],
+    ["/all-profile", "Profiles"],
+    ["/about", "About"],
+    ["/faqs", "FAQs"],
+    ["/privacy-policy", "Privacy Policy"],
+  ];
+
+  const pageLinks = Array.isArray(page.links)
+    ? page.links
+    : defaultLinks;
+
+  const internalLinks = pageLinks
+    .filter(([url]) => url !== route)
+    .map(([url, label]) => {
+      if (!Object.hasOwn(seoData, url)) {
+        throw new Error(
+          `Invalid internal link: ${url}`
+        );
+      }
+
+      return `
+        <a
+          href="${escapeHTML(url)}"
+          style="
+            color: #e8c675;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            padding: 6px;
+          "
+        >
+          ${escapeHTML(label)}
+        </a>
+      `;
+    })
+    .join("\n");
+
+  // ========================================
+  // STATIC PUBLIC HTML CONTENT
+  // ========================================
+
+  const publicContent = `
+    <main
+      style="
+        min-height: 100vh;
+        background: #080808;
+        color: #ffffff;
+        padding: 40px 20px;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+        line-height: 1.7;
+      "
+    >
+
+      <section
+        style="
+          max-width: 900px;
+          margin: 0 auto;
+          text-align: center;
+        "
+      >
+
+        <header>
+
+          <div
+            style="
+              color: #d4af37;
+              font-size: 24px;
+              font-weight: bold;
+              margin-bottom: 20px;
+            "
+          >
+            ${siteName}
+          </div>
+
+          <h1
+            style="
+              color: #f5d890;
+              font-size: clamp(24px, 5vw, 42px);
+              font-weight: 700;
+              line-height: 1.3;
+              margin-bottom: 18px;
+            "
+          >
+            ${heading}
+          </h1>
+
+          <p
+            style="
+              color: #dddddd;
+              font-size: 16px;
+              max-width: 750px;
+              margin: 0 auto 24px;
+            "
+          >
+            ${description}
+          </p>
+
+        </header>
+
+        <!-- Age Restriction Notice -->
+
+        <section
+          style="
+            padding: 20px;
+            margin: 24px auto;
+            border: 1px solid #645325;
+            border-radius: 16px;
+            background: #141414;
+          "
+        >
+
+          <h2
+            style="
+              color: #e8c675;
+              font-size: 20px;
+              margin-bottom: 10px;
+            "
+          >
+            Age Verification Required
+          </h2>
+
+          <p
+            style="
+              color: #cccccc;
+              font-size: 14px;
+            "
+          >
+            This website is restricted to adults aged
+            18 years and above. Age confirmation is
+            required to access restricted content.
+          </p>
+
+          <noscript>
+            <p>
+              Please enable JavaScript to complete
+              age verification.
+            </p>
+          </noscript>
+
+        </section>
+
+        <!-- Public Directory Navigation -->
+
+        <nav
+          aria-label="Directory navigation"
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 30px;
+          "
+        >
+          ${internalLinks}
+        </nav>
+
+      </section>
+
+    </main>
+  `;
+
+  // ========================================
+  // INSERT STATIC HTML INTO REACT ROOT
+  // ========================================
+
+  const pageHTML = insertHead(metaTags)
+    .replace(
+      rootPattern,
+      (_, openingTag) => {
+        return `
+          ${openingTag}
+            ${publicContent}
+          </div>
+        `;
+      }
+    );
+
+  // ========================================
+  // GENERATE OUTPUT FILE NAME
+  // ========================================
 
   const fileName =
     route === "/"
       ? "index.html"
       : `${route.slice(1)}.html`;
 
-  const outputPath = path.join(
-    distDirectory,
-    fileName
-  );
+  // ========================================
+  // SAVE INDIVIDUAL HTML PAGE
+  // ========================================
 
-  fs.mkdirSync(path.dirname(outputPath), {
-    recursive: true,
-  });
+  saveFile(fileName, pageHTML);
 
-  fs.writeFileSync(
-    outputPath,
-    pageHTML,
-    "utf8"
-  );
+  // ========================================
+  // ADD URL TO SITEMAP
+  // ========================================
+
+  sitemapURLs.push(`
+  <url>
+    <loc>${canonical}</loc>
+  </url>`);
 
   console.log(`Page generated: ${route}`);
 }
 
 // ==========================================
-// AUTOMATIC SITEMAP GENERATION
+// GENERATE XML SITEMAP
 // ==========================================
-
-const sitemapURLs = routes
-  .map(([route]) => {
-    return `
-  <url>
-    <loc>${escapeHTML(SITE_URL + route)}</loc>
-  </url>`;
-  })
-  .join("\n");
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapURLs}
+${sitemapURLs.join("\n")}
 </urlset>`;
 
-fs.writeFileSync(
-  path.join(distDirectory, "sitemap.xml"),
-  sitemap,
-  "utf8"
-);
+// ==========================================
+// SAVE SITEMAP
+// ==========================================
+
+saveFile("sitemap.xml", sitemap);
 
 // ==========================================
 // SUCCESS MESSAGE
@@ -232,6 +514,12 @@ console.log("--------------------------------");
 console.log("SEO pages generated successfully");
 
 console.log(`Total pages: ${routes.length}`);
+
+console.log("Static HTML generated successfully");
+
+console.log("Canonical URLs generated successfully");
+
+console.log("Internal links generated successfully");
 
 console.log("Sitemap generated successfully");
 

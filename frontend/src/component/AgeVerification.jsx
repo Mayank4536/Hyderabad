@@ -1,6 +1,11 @@
-import React, { useEffect } from "react";
+import React from "react";
+import { useLocation } from "react-router-dom";
+import { getPageSEO } from "../seo/seoData.js";
 
 const AgeVerification = ({ onVerify }) => {
+
+  const { pathname } = useLocation();
+  const page = getPageSEO(pathname);
 
   // Accept Age Verification
   const handleYes = () => {
@@ -695,6 +700,13 @@ const AgeVerification = ({ onVerify }) => {
 
           <div className="age-top-border"></div>
 
+          {page && (
+            <header style={{position:"relative",zIndex:2,marginBottom:16}}>
+              <h1 style={{fontSize:22,lineHeight:1.25,color:"#f6d588",marginBottom:8}}>{page.heading}</h1>
+              <p style={{fontSize:14,lineHeight:1.5,color:"#eee"}}>{page.description}</p>
+            </header>
+          )}
+
           {/* Website Brand */}
 
           <div className="age-brand">4uescort</div>
@@ -817,6 +829,13 @@ const AgeVerification = ({ onVerify }) => {
             </button>
           </div>
 
+          {page && (
+            <nav aria-label="Directory" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"10px 16px",marginTop:22,position:"relative",zIndex:2}}>
+              {page.links.map(([url,label]) => (
+                <a key={url} href={url} style={{color:"#f6d588",fontSize:14,textDecoration:"underline",padding:"4px 0"}}>{label}</a>
+              ))}
+            </nav>
+          )}
           {/* Bottom Information */}
 
           <div className="age-footer">

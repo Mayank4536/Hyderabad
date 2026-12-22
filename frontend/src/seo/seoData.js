@@ -1,197 +1,103 @@
 export const SITE_URL = "https://www.4uescort.in";
-
 export const SITE_NAME = "4uescort";
 
-// ==========================================
-// HYDERABAD LOCATIONS
-// ==========================================
-
 export const locations = [
-  {
-    name: "Jubilee Hills",
-    slug: "jubilee-hills",
-  },
-  {
-    name: "Amberpet",
-    slug: "amberpet",
-  },
-  {
-    name: "Hitech City",
-    slug: "hitech-city",
-  },
-  {
-    name: "Begumpet",
-    slug: "begumpet",
-  },
-  {
-    name: "Hussain Sagar",
-    slug: "hussain-sagar",
-  },
-  {
-    name: "Kondapur",
-    slug: "kondapur",
-  },
-  {
-    name: "Manikonda",
-    slug: "manikonda",
-  },
-  {
-    name: "Gachibowli",
-    slug: "gachibowli",
-  },
-  {
-    name: "Charminar",
-    slug: "charminar",
-  },
-  {
-    name: "Musheerabad",
-    slug: "musheerabad",
-  },
-  {
-    name: "Miyapur",
-    slug: "miyapur",
-  },
-  {
-    name: "Himayatnagar",
-    slug: "himayatnagar",
-  },
-  {
-    name: "Kukatpally",
-    slug: "kukatpally",
-  },
-  {
-    name: "LB Nagar",
-    slug: "lb-nagar",
-  },
-  {
-    name: "Mallampet",
-    slug: "mallampet",
-  },
-  {
-    name: "Warangal Highway",
-    slug: "warangal-highway",
-  },
-  {
-    name: "Bowrampet",
-    slug: "bowrampet",
-  },
-  {
-    name: "Shaikpet",
-    slug: "shaikpet",
-  },
-  {
-    name: "Secunderabad",
-    slug: "secunderabad",
-  },
+  "Jubilee Hills",
+  "Amberpet",
+  "Hitech City",
+  "Begumpet",
+  "Hussain Sagar",
+  "Kondapur",
+  "Manikonda",
+  "Gachibowli",
+  "Charminar",
+  "Musheerabad",
+  "Miyapur",
+  "Himayatnagar",
+  "Kukatpally",
+  "LB Nagar",
+  "Mallampet",
+  "Warangal Highway",
+  "Bowrampet",
+  "Shaikpet",
+  "Secunderabad",
+  "Kollur",
+  "Narsapur",
+  "Shahbaad",
+  "Dhoolpet",
+  "Jam Bagh",
+].map((name) => ({ name, slug: name.toLowerCase().replaceAll(" ", "-") }));
 
-  // ========================================
-  // NEW LOCATION PAGES
-  // ========================================
-
-  {
-    name: "Kollur",
-    slug: "kollur",
-  },
-  {
-    name: "Narsapur",
-    slug: "narsapur",
-  },
-  {
-    name: "Shahbaad",
-    slug: "shahbaad",
-  },
-  {
-    name: "Dhoolpet",
-    slug: "dhoolpet",
-  },
-  {
-    name: "Jam Bagh",
-    slug: "jam-bagh",
-  },
-];
-
-// ==========================================
-// MAIN WEBSITE SEO
-// ==========================================
-
-export const seoData = {
-  "/": {
-    title: "Hyderabad Directory | 4uescort",
-
-    description:
-      "Explore the 4uescort Hyderabad directory, browse location information, read profile descriptions and find answers to frequently asked questions.",
-  },
-
-  "/all-profile": {
-    title: "All Profiles in Hyderabad | 4uescort",
-
-    description:
-      "Browse the Hyderabad profile directory on 4uescort. Explore available categories and individual profile information.",
-  },
-
-  "/locations": {
-    title: "Hyderabad Locations & Area Directory | 4uescort",
-
-    description:
-      "Explore Hyderabad neighbourhoods including Jubilee Hills, Gachibowli, Kondapur, Kukatpally, Begumpet and other local areas.",
-  },
-
-  "/about": {
-    title: "About Us | 4uescort Hyderabad",
-
-    description:
-      "Learn about 4uescort, our website, platform information and approach to user privacy.",
-  },
-
-  "/faqs": {
-    title: "Frequently Asked Questions | 4uescort",
-
-    description:
-      "Find answers to frequently asked questions about the 4uescort website, profile listings, privacy and general information.",
-  },
-
-  "/privacy-policy": {
-    title: "Privacy Policy | 4uescort",
-
-    description:
-      "Read the 4uescort privacy policy, including information about cookies, personal data, confidentiality and user rights.",
-  },
-};
-
-// ==========================================
-// AUTOMATIC LOCATION SEO
-// ==========================================
-
-locations.forEach((location) => {
-  const path = `/locations/${location.slug}`;
-
-  seoData[path] = {
-    title: `${location.name}, Hyderabad | Area Directory | 4uescort`,
-
-    description:
-      `Explore the ${location.name} area page on 4uescort. ` +
-      `Find local information, directory listings and related ` +
-      `Hyderabad neighbourhoods.`,
-  };
+const page = (heading, description, title = heading + " | " + SITE_NAME) => ({
+  heading,
+  description,
+  title,
 });
 
-// ==========================================
-// GET PAGE SEO INFORMATION
-// ==========================================
-
-export const getPageSEO = (pathname) => {
-  const cleanPath = pathname.replace(/\/+$/, "") || "/";
-
-  const page = seoData[cleanPath];
-
-  if (!page) {
-    return null;
-  }
-
-  return {
-    ...page,
-    canonical: `${SITE_URL}${cleanPath}`,
-  };
+export const seoData = {
+  "/": page(
+    "Hyderabad Escorts Service",
+    "Browse the 4uescort directory by area or explore all profiles after age verification. The area index covers 24 locations, including Jubilee Hills and Kukatpally.",
+  ),
+  "/locations": page(
+    "Hyderabad Escorts Service Locations & Area Directory",
+    "Choose an area from the Hyderabad Call girls directory. Each link opens the corresponding area page. Profiles require age confirmation.",
+  ),
+  "/all-profile": page(
+    "All Escorts Service Profiles in Hyderabad",
+    "This is the citywide profile directory. To narrow your search to one area, use the Hyderabad locations index.",
+  ),
+  "/about": page(
+    "About 4uescort",
+    "Learn how the Hyderabad call girls directory is organised and where to find information about listings and privacy.",
+    "About Us | 4uescort Hyderabad",
+  ),
+  "/faqs": page(
+    "Frequently Asked Questions",
+    "Find answers about the Escorts services directory, profile listings and privacy. For information about data handling, see the privacy policy.",
+  ),
+  "/privacy-policy": page(
+    "Privacy Policy",
+    "Read how 4uescort handles cookies and personal data. The age check stores today's date in your browser session when storage is available.",
+  ),
 };
 
+for (const { name, slug } of locations) {
+  seoData["/locations/" + slug] = page(
+    name + " · Hyderabad Escorts Service",
+    "You’re viewing the " +
+      name +
+      " section of the Hyderabad call girls escorts directory. Confirm your age to open this section or choose another area from the locations index.",
+    name + ", Hyderabad | Area Directory | " + SITE_NAME,
+  );
+}
+
+export function getPageSEO(pathname) {
+  const route = pathname.replace(/\/+$/, "") || "/";
+  if (!Object.hasOwn(seoData, route)) return null;
+  const links =
+    route === "/locations"
+      ? [...locations]
+          .sort((a, b) => a.name.localeCompare(b.name, "en"))
+          .map(({ name, slug }) => ["/locations/" + slug, name])
+      : route === "/"
+        ? [
+            ["/locations/jubilee-hills", "Jubilee Hills"],
+            ["/locations/kukatpally", "Kukatpally"],
+          ]
+        : [];
+  links.push(
+    ["/", "Home"],
+    ["/locations", "All areas"],
+    ["/all-profile", "Profiles"],
+    ["/about", "About"],
+    ["/faqs", "FAQs"],
+    ["/privacy-policy", "Privacy"],
+  );
+  return {
+    ...seoData[route],
+    canonical: SITE_URL + route,
+    links: links.filter(([url]) => url !== route),
+  };
+}
 export default seoData;
