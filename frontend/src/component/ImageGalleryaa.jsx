@@ -1,6 +1,5 @@
 import React from "react";
 import { assets } from "../assets/assets";
-import { motion } from "framer-motion";
 
 const ImageGalleryaa = () => {
   return (
@@ -585,19 +584,15 @@ const ImageGalleryaa = () => {
 
         {/* Original Main Heading */}
 
-        <motion.h2
+        <h2
           className="gallery-aa-main-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Hire the Best{" "}
           <span className="gallery-aa-gold-text">
             Hyderabad Escorts
           </span>{" "}
           💞 Exclusive Call Girls Services!
-        </motion.h2>
+        </h2>
 
         {/* Premium Golden Divider */}
 
@@ -614,12 +609,8 @@ const ImageGalleryaa = () => {
 
         {/* Original First Paragraph */}
 
-        <motion.p
+        <p
           className="gallery-aa-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Hiring{" "}
           <a
@@ -634,16 +625,12 @@ const ImageGalleryaa = () => {
           are eager to help you escape boredom and enjoy unmatched fun. They bring
           you endless happiness and sexual pleasure, making your experience in
           this area the most memorable.
-        </motion.p>
+        </p>
 
         {/* Original Second Paragraph */}
 
-        <motion.p
+        <p
           className="gallery-aa-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Once you hire our escorts in Hyderabad, they guarantee you a more
           exciting, energetic, and satisfying life. Our sexy ladies will make you
@@ -651,28 +638,20 @@ const ImageGalleryaa = () => {
           without limitations. You have no reason to spend time in this beautiful
           place bored when our babes are eager to go on an excellent romantic
           getaway with you.
-        </motion.p>
+        </p>
 
         {/* Original Second Heading */}
 
-        <motion.h2
+        <h2
           className="gallery-aa-secondary-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           DREAM YOUR GIRLS AT Hyderabad ESCORTS SERVICE
-        </motion.h2>
+        </h2>
 
         {/* Original Third Paragraph */}
 
-        <motion.p
+        <p
           className="gallery-aa-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           These seductresses have the personalities, skills, and experience to
           help you forget your unpleasant life and frustrating routines. They can
@@ -680,16 +659,12 @@ const ImageGalleryaa = () => {
           they can help you relax and boost your physical, sexual, and mental
           wellness. If you've been holding your sensual fantasies back, our female
           entertainers will let you get wild without fearing being judged.
-        </motion.p>
+        </p>
 
         {/* Original Fourth Paragraph */}
 
-        <motion.p
+        <p
           className="gallery-aa-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           We bring you the best independent escort girls with all the traits you
           needs from your dream woman. They know how to seduce, impress, please,
@@ -697,16 +672,12 @@ const ImageGalleryaa = () => {
           providing long-lasting romantic fun. Their sensual services will fulfill
           your desires and make you yearn for more. Please book our companions to
           enjoy sensual pleasure like never before.
-        </motion.p>
+        </p>
 
         {/* Premium Image Gallery */}
 
-        <motion.div
+        <div
           className="gallery-aa-grid"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
 
           {/* Original Gallery Image 1 */}
@@ -745,7 +716,7 @@ const ImageGalleryaa = () => {
             </div>
           </div>
 
-        </motion.div>
+        </div>
 
         {/* Bottom Golden Border */}
 

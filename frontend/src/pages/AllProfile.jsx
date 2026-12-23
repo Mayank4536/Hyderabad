@@ -1,33 +1,89 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, {
+  useContext,
+  useMemo,
+  useState,
+} from "react";
+
 import { AppContext } from "../context/AppContext";
-import { assets } from "../assets/assets";
+
+import { locations } from "../seo/seoData.js";
 import ProfileItem from "../component/ProfileItem";
-import { motion } from "framer-motion";
+
+import {
+  FaCrown,
+  FaSlidersH,
+  FaChevronDown,
+  FaUndoAlt,
+  FaSearch,
+} from "react-icons/fa";
+
+// ==========================================
+// ORIGINAL PROFILE CATEGORIES
+// ==========================================
+
+// Repeat selected area labels in the original list order.
+const areaLabels = locations.flatMap(({ name }, i) =>
+  i % 5 === 0 || i % 5 === 3 ? [name, name] : [name]
+);
+
+const categories = [
+  {
+    value: "TopProfile",
+    label: "TOP PROFILES",
+  },
+  {
+    value: "BestProfile",
+    label: "BEST PROFILES",
+  },
+  {
+    value: "IndependentProfile",
+    label: "INDEPENDENT PROFILES",
+  },
+];
+
+// ==========================================
+// ALL PROFILE COMPONENT
+// ==========================================
 
 const AllProfile = () => {
   const { profiles } = useContext(AppContext);
 
   const [showFilter, setShowFilter] = useState(false);
-  const [filterProfiles, setFilterProfiles] = useState([]);
+
   const [category, setCategory] = useState([]);
+
   const [sortType, setSortType] = useState("relevent");
 
-  // Original Category Filter Function
+  // ========================================
+  // CATEGORY FILTER FUNCTION
+  // ========================================
 
-  const toggleCategory = (e) => {
-    const value = e.target.value;
+  const toggleCategory = (event) => {
+    const { value } = event.target;
 
-    if (category.includes(value)) {
-      setCategory((prev) => prev.filter((item) => item !== value));
-    } else {
-      setCategory((prev) => [...prev, value]);
-    }
+    setCategory((previous) =>
+      previous.includes(value)
+        ? previous.filter((item) => item !== value)
+        : [...previous, value]
+    );
   };
 
-  // Filter and Sort Profiles
+  // ========================================
+  // FILTER AND SORT PROFILES
+  // ========================================
 
-  useEffect(() => {
-    let profilesCopy = profiles.slice();
+  const filterProfiles = useMemo(() => {
+    if (!Array.isArray(profiles)) {
+      return [];
+    }
+
+    // Assign display labels before filtering or sorting.
+    let profilesCopy = profiles.filter(Boolean).map((item, index) => ({
+      ...item,
+      displayArea: areaLabels[index % areaLabels.length] ?? "Hyderabad",
+    }));
+
+    // Category Filter
 
     if (category.length > 0) {
       profilesCopy = profilesCopy.filter((item) =>
@@ -35,23 +91,44 @@ const AllProfile = () => {
       );
     }
 
-    switch (sortType) {
-      case "low-high":
-        profilesCopy.sort((a, b) => a.price - b.price);
-        break;
+    // Price Sorting
 
-      case "high-low":
-        profilesCopy.sort((a, b) => b.price - a.price);
-        break;
+    if (
+      sortType === "low-high" ||
+      sortType === "high-low"
+    ) {
+      profilesCopy.sort((a, b) => {
+        const priceA = Number(a.price);
+        const priceB = Number(b.price);
 
-      default:
-        break;
+        const validA =
+          a.price != null &&
+          a.price !== "" &&
+          Number.isFinite(priceA);
+
+        const validB =
+          b.price != null &&
+          b.price !== "" &&
+          Number.isFinite(priceB);
+
+        if (!validA && !validB) return 0;
+
+        if (!validA) return 1;
+
+        if (!validB) return -1;
+
+        return sortType === "low-high"
+          ? priceA - priceB
+          : priceB - priceA;
+      });
     }
 
-    setFilterProfiles(profilesCopy);
-  }, [category, sortType, profiles]);
+    return profilesCopy;
+  }, [profiles, category, sortType]);
 
-  // Clear Filters
+  // ========================================
+  // CLEAR ALL FILTERS
+  // ========================================
 
   const clearFilters = () => {
     setCategory([]);
@@ -60,27 +137,44 @@ const AllProfile = () => {
 
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN ALL PROFILES PAGE
+        ====================================== */
+
         .premium-all-profiles {
           position: relative;
-          isolation: isolate;
-          overflow-x: clip;
 
           width: 100%;
+          max-width: 100%;
+
           min-height: 100vh;
 
-          padding: 65px 24px;
+          margin: 0;
+          padding: 65px 20px;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #101010 45%,
-            #080808 100%
-          );
+          isolation: isolate;
 
           color: #ffffff;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.075),
+              transparent 48%
+            ),
+            radial-gradient(
+              ellipse at 50% 100%,
+              rgba(212,175,55,0.035),
+              transparent 45%
+            ),
+            linear-gradient(
+              180deg,
+              #050505 0%,
+              #101010 45%,
+              #080808 100%
+            );
         }
 
         .premium-all-profiles,
@@ -90,47 +184,9 @@ const AllProfile = () => {
           box-sizing: border-box;
         }
 
-        /* Golden Ambient Background */
-
-        .premium-all-profiles::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-
-          width: 100%;
-          height: 750px;
-
-          background: radial-gradient(
-            ellipse at top left,
-            rgba(212, 175, 55, 0.1),
-            transparent 65%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-all-profiles::after {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          right: 0;
-
-          width: 100%;
-          height: 750px;
-
-          background: radial-gradient(
-            ellipse at bottom right,
-            rgba(212, 175, 55, 0.07),
-            transparent 65%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .all-profiles-container {
           position: relative;
@@ -139,117 +195,177 @@ const AllProfile = () => {
           max-width: 1450px;
 
           margin: 0 auto;
+          padding: 0;
         }
 
-        /* Premium Page Header */
+        /* ======================================
+           PREMIUM PAGE HEADER
+        ====================================== */
 
         .all-profiles-header {
-          margin-bottom: 50px;
+          display: flex;
+
+          flex-direction: column;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 100%;
+
+          margin: 0 auto 48px;
+
           text-align: center;
         }
 
-        .all-profiles-badge {
+        /* ======================================
+           PREMIUM CROWN
+        ====================================== */
+
+        .all-profiles-crown {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
-          gap: 10px;
 
-          padding: 10px 22px;
+          width: 54px;
+          height: 54px;
+
           margin-bottom: 22px;
 
+          border-radius: 16px;
+
+          border: 1px solid
+            rgba(212,175,55,0.32);
+
+          background: linear-gradient(
+            135deg,
+            rgba(212,175,55,0.17),
+            rgba(212,175,55,0.035)
+          );
+
           color: #f5d779;
 
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 3px;
-          text-transform: uppercase;
-
-          background: rgba(212, 175, 55, 0.075);
-
-          border: 1px solid rgba(212, 175, 55, 0.3);
-          border-radius: 50px;
-
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
+          box-shadow:
+            0 8px 24px rgba(0,0,0,0.3),
+            inset 0 1px 0
+            rgba(255,255,255,0.06);
         }
 
-        .all-profiles-badge svg {
-          color: #f5d779;
-          animation: allProfilesSparkle 3s ease-in-out infinite;
+        .all-profiles-crown svg {
+          display: block;
+
+          width: 24px;
+          height: 24px;
         }
 
-        @keyframes allProfilesSparkle {
-          0%, 100% {
-            opacity: 0.65;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-
-        /* Main Heading */
+        /* ======================================
+           ORIGINAL MAIN HEADING
+        ====================================== */
 
         .all-profiles-heading {
-          margin: 0;
+          display: block;
 
-          color: #ffffff;
+          width: 100%;
+          max-width: 1050px;
 
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(35px, 4.5vw, 58px);
+          margin: 0 auto;
+          padding: 0;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: clamp(34px, 4vw, 54px);
+
           font-weight: 500;
+
           line-height: 1.3;
-          letter-spacing: 1px;
+
+          letter-spacing: -0.8px;
+
+          text-align: center;
+
+          text-wrap: balance;
+
+          overflow-wrap: break-word;
+
+          color: #f6f2e9;
         }
 
         .all-profiles-gold {
+          color: #efd17a;
+
           background: linear-gradient(
-            110deg,
-            #b98a27,
-            #f5d779,
-            #fff0b3,
-            #d4af37,
-            #f5d779
+            120deg,
+            #fff1b8 0%,
+            #f5d779 28%,
+            #d4af37 55%,
+            #f8df91 85%,
+            #fff0ad 100%
           );
 
-          background-size: 200% auto;
-
-          background-clip: text;
           -webkit-background-clip: text;
+          background-clip: text;
+
           -webkit-text-fill-color: transparent;
-
-          animation: allProfilesGold 7s linear infinite;
         }
 
-        @keyframes allProfilesGold {
-          from {
-            background-position: 0% center;
-          }
+        /* ======================================
+           SEO DESCRIPTION
+        ====================================== */
 
-          to {
-            background-position: 200% center;
-          }
+        .all-profiles-description {
+          width: 100%;
+          max-width: 800px;
+
+          margin: 20px auto 0;
+          padding: 0;
+
+          font-size: 17px;
+          font-weight: 400;
+
+          line-height: 1.85;
+
+          letter-spacing: 0.1px;
+
+          color: #d0d0d0;
+
+          text-align: center;
+
+          overflow-wrap: break-word;
         }
 
-        /* Golden Divider */
+        /* ======================================
+           PREMIUM GOLDEN DIVIDER
+        ====================================== */
 
         .all-profiles-divider {
           display: flex;
+
           align-items: center;
           justify-content: center;
+
+          width: 100%;
+
           gap: 14px;
 
-          margin-top: 25px;
+          margin: 25px auto 0;
+
+          pointer-events: none;
         }
 
         .all-profiles-divider::before,
         .all-profiles-divider::after {
           content: "";
-          width: 130px;
-          height: 1px;
 
+          width: 110px;
+          max-width: 35%;
+
+          height: 1px;
+        }
+
+        .all-profiles-divider::before {
           background: linear-gradient(
             90deg,
             transparent,
@@ -258,642 +374,977 @@ const AllProfile = () => {
         }
 
         .all-profiles-divider::after {
-          transform: rotate(180deg);
+          background: linear-gradient(
+            90deg,
+            #d4af37,
+            transparent
+          );
         }
 
         .all-profiles-diamond {
           width: 9px;
           height: 9px;
 
-          background: #f5d779;
+          flex-shrink: 0;
+
           transform: rotate(45deg);
 
+          background: #f5d779;
+
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.65);
+            0 0 14px rgba(212,175,55,0.45);
         }
 
-        /* Main Page Layout */
+        /* ======================================
+           MAIN PAGE LAYOUT
+        ====================================== */
 
         .all-profiles-layout {
           display: grid;
-          grid-template-columns: 280px minmax(0, 1fr);
+
+          grid-template-columns:
+            280px minmax(0, 1fr);
+
+          gap: 28px;
+
           align-items: start;
-          gap: 32px;
+
+          width: 100%;
+
+          margin: 0;
+          padding: 0;
         }
 
-        /* Filter Sidebar */
+        /* ======================================
+           FILTER SIDEBAR
+        ====================================== */
 
-        .profiles-filter-sidebar {
+        .all-profiles-sidebar {
           position: sticky;
-          top: 25px;
+
+          top: 110px;
 
           width: 100%;
           min-width: 0;
-        }
 
-        /* Filter Card */
+          border: 1px solid
+            rgba(212,175,55,0.23);
 
-        .profiles-filter-card {
-          position: relative;
-          isolation: isolate;
-          overflow: hidden;
+          border-radius: 19px;
 
-          width: 100%;
-          border-radius: 22px;
-
-          background: linear-gradient(
-            145deg,
-            #1a1a1a,
-            #0c0c0c
-          );
-
-          border: 1px solid rgba(212, 175, 55, 0.3);
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.07),
+              transparent 65%
+            ),
+            linear-gradient(
+              145deg,
+              #181818,
+              #0d0d0d
+            );
 
           box-shadow:
-            0 15px 40px rgba(0, 0, 0, 0.4),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            0 15px 35px rgba(0,0,0,0.35);
+
+          overflow: hidden;
         }
 
-        /* Golden Top Border */
+        /* ======================================
+           FILTER HEADER
+        ====================================== */
 
-        .profiles-filter-card::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 10%;
-
-          width: 80%;
-          height: 2px;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            #b8860b,
-            #f5d779,
-            #b8860b,
-            transparent
-          );
-
-          pointer-events: none;
-          z-index: 2;
-        }
-
-        /* Filter Header */
-
-        .profiles-filter-header {
+        .profiles-filter-heading,
+        .profiles-filter-toggle {
           display: flex;
+
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
 
           width: 100%;
-          padding: 22px 20px;
 
-          background: linear-gradient(
-            110deg,
-            rgba(212, 175, 55, 0.12),
-            rgba(212, 175, 55, 0.03)
-          );
+          margin: 0;
+          padding: 21px 20px;
 
           border: none;
-          border-bottom: 1px solid rgba(212, 175, 55, 0.18);
 
-          color: #f5d779;
+          border-bottom: 1px solid
+            rgba(212,175,55,0.17);
 
-          font-size: 16px;
+          background: transparent;
+
+          color: #efd17a;
+
+          font-size: 14px;
           font-weight: 600;
-          letter-spacing: 1.5px;
 
-          text-align: left;
+          letter-spacing: 1.6px;
+        }
+
+        .profiles-filter-toggle {
+          display: none;
+
+          cursor: pointer;
+
+          -webkit-tap-highlight-color:
+            transparent;
+
+          touch-action: manipulation;
         }
 
         .profiles-filter-title {
-          display: flex;
+          display: inline-flex;
+
           align-items: center;
+
           gap: 12px;
         }
 
-        /* Filter Icon */
+        .profiles-filter-title svg {
+          width: 18px;
+          height: 18px;
 
-        .profiles-filter-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
           flex-shrink: 0;
-
-          width: 40px;
-          height: 40px;
-          border-radius: 12px;
-
-          background: rgba(212, 175, 55, 0.10);
-
-          border: 1px solid rgba(212, 175, 55, 0.28);
-
-          color: #f5d779;
         }
 
-        /* Mobile Filter Arrow */
-
         .profiles-filter-arrow {
-          display: none;
+          width: 14px;
+          height: 14px;
 
-          width: 16px;
-          height: 16px;
+          flex-shrink: 0;
 
-          object-fit: contain;
-
-          filter: brightness(0) invert(1);
-
-          transition: transform 0.35s ease;
+          transition: transform 0.25s ease;
         }
 
         .profiles-filter-arrow.arrow-open {
-          transform: rotate(90deg);
+          transform: rotate(180deg);
         }
 
-        /* Category Panel */
+        /* ======================================
+           FILTER CONTENT
+        ====================================== */
 
-        .profiles-category-panel {
-          padding: 23px 18px;
+        .profiles-filter-panel {
+          display: block;
+
+          width: 100%;
+
+          padding: 22px 16px;
         }
 
         .profiles-category-heading {
-          margin: 0 0 20px;
+          margin: 0 0 16px;
 
-          color: #f5d779;
+          padding: 0 4px;
+
           font-size: 12px;
           font-weight: 600;
-          letter-spacing: 2px;
+
+          letter-spacing: 1.6px;
+
+          color: #bababa;
         }
 
         .profiles-category-list {
           display: flex;
+
           flex-direction: column;
-          gap: 12px;
-        }
 
-        /* Category Options */
-
-        .profiles-category-option {
-          position: relative;
-
-          display: flex;
-          align-items: center;
-          gap: 12px;
+          gap: 10px;
 
           width: 100%;
-          min-height: 50px;
+        }
+
+        /* ======================================
+           CATEGORY CHECKBOX
+        ====================================== */
+
+        .profiles-category-item {
+          display: flex;
+
+          align-items: center;
+
+          gap: 11px;
+
+          width: 100%;
+
+          min-height: 49px;
+
+          margin: 0;
 
           padding: 13px 12px;
 
-          border-radius: 12px;
+          border: 1px solid
+            rgba(255,255,255,0.09);
 
-          background: rgba(255, 255, 255, 0.025);
-          border: 1px solid rgba(255, 255, 255, 0.07);
+          border-radius: 11px;
 
-          color: #d4d4d4;
+          background: rgba(255,255,255,0.025);
+
+          color: #d5d5d5;
 
           font-size: 12px;
           font-weight: 500;
+
           line-height: 1.5;
-          letter-spacing: 0.3px;
+
+          letter-spacing: 0.25px;
 
           cursor: pointer;
+
+          user-select: none;
+
+          -webkit-tap-highlight-color:
+            transparent;
 
           transition:
-            background-color 0.35s ease,
-            border-color 0.35s ease,
-            color 0.35s ease;
+            background 0.25s ease,
+            border-color 0.25s ease,
+            color 0.25s ease;
         }
 
-        .profiles-category-option:hover {
-          color: #f5d779;
+        .profiles-category-item input {
+          width: 17px;
+          height: 17px;
 
-          background: rgba(212, 175, 55, 0.07);
-
-          border-color: rgba(212, 175, 55, 0.35);
-        }
-
-        .profiles-category-option.category-active {
-          color: #f5d779;
-
-          background: linear-gradient(
-            90deg,
-            rgba(212, 175, 55, 0.15),
-            rgba(212, 175, 55, 0.035)
-          );
-
-          border-color: rgba(212, 175, 55, 0.5);
-        }
-
-        /* Custom Golden Checkbox */
-
-        .profiles-checkbox {
-          appearance: none;
-          -webkit-appearance: none;
-
-          position: relative;
-          flex-shrink: 0;
-
-          width: 19px;
-          height: 19px;
           margin: 0;
 
-          border-radius: 5px;
+          flex-shrink: 0;
 
-          border: 1.5px solid rgba(212, 175, 55, 0.5);
-
-          background: rgba(0, 0, 0, 0.25);
+          accent-color: #d4af37;
 
           cursor: pointer;
-          transition: all 0.3s ease;
         }
 
-        .profiles-checkbox:checked {
+        .profiles-category-item span {
+          min-width: 0;
+
+          overflow-wrap: anywhere;
+        }
+
+        .profiles-category-item.category-active {
+          color: #f5d779;
+
+          border-color:
+            rgba(212,175,55,0.5);
+
           background: linear-gradient(
             135deg,
-            #fff0b3,
-            #d4af37
+            rgba(212,175,55,0.15),
+            rgba(212,175,55,0.045)
           );
-
-          border-color: #f5d779;
-
-          box-shadow:
-            0 0 12px rgba(212, 175, 55, 0.22);
         }
 
-        .profiles-checkbox:checked::after {
-          content: "";
-          position: absolute;
-
-          left: 5px;
-          top: 2px;
-
-          width: 5px;
-          height: 10px;
-
-          border: solid #111111;
-          border-width: 0 2px 2px 0;
-
-          transform: rotate(45deg);
-        }
-
-        .profiles-checkbox:focus-visible {
-          outline: 2px solid #f5d779;
-          outline-offset: 4px;
-        }
-
-        /* Clear Filters Button */
+        /* ======================================
+           CLEAR FILTER BUTTON
+        ====================================== */
 
         .profiles-clear-button {
-          position: relative;
-          isolation: isolate;
-          overflow: hidden;
+          display: inline-flex;
 
-          display: flex;
           align-items: center;
           justify-content: center;
+
           gap: 9px;
 
           width: 100%;
-          margin-top: 24px;
 
-          padding: 13px 16px;
-          border-radius: 12px;
+          min-height: 46px;
+
+          margin: 20px 0 0;
+
+          padding: 12px 16px;
+
+          border: 1px solid
+            rgba(212,175,55,0.35);
+
+          border-radius: 11px;
 
           background: linear-gradient(
-            120deg,
-            #c99b32,
-            #f5d779,
-            #d4af37
+            135deg,
+            rgba(212,175,55,0.12),
+            rgba(212,175,55,0.035)
           );
 
-          border: 1px solid rgba(255, 230, 152, 0.65);
-
-          color: #111111;
+          color: #efd17a;
 
           font-size: 14px;
-          font-weight: 700;
+          font-weight: 600;
 
           cursor: pointer;
 
-          box-shadow:
-            0 5px 18px rgba(212, 175, 55, 0.16);
+          touch-action: manipulation;
 
           transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease;
+            color 0.25s ease,
+            background 0.25s ease,
+            border-color 0.25s ease;
         }
 
-        .profiles-clear-button:hover {
-          transform: translateY(-3px);
-
-          box-shadow:
-            0 8px 25px rgba(212, 175, 55, 0.3);
+        .profiles-clear-button svg {
+          flex-shrink: 0;
         }
 
-        .profiles-clear-button::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -130%;
+        /* ======================================
+           PROFILE RESULTS CONTAINER
+        ====================================== */
 
-          width: 65%;
-          height: 100%;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.45),
-            transparent
-          );
-
-          transform: skewX(-25deg);
-          transition: left 0.7s ease;
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .profiles-clear-button:hover::before {
-          left: 150%;
-        }
-
-        /* Right Content */
-
-        .profiles-main-content {
+        .all-profiles-results {
           width: 100%;
           min-width: 0;
         }
 
-        /* Premium Sorting Bar */
+        /* ======================================
+           RESULT COUNT AND SORTING
+        ====================================== */
 
-        .profiles-sort-bar {
+        .all-profiles-toolbar {
           display: flex;
+
           align-items: center;
           justify-content: space-between;
-          gap: 18px;
 
-          margin-bottom: 28px;
-          padding: 16px 20px;
+          gap: 16px;
+
+          width: 100%;
+
+          margin-bottom: 22px;
+
+          padding: 14px 17px;
+
+          border: 1px solid
+            rgba(212,175,55,0.18);
+
+          border-radius: 15px;
 
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.055),
-            rgba(255, 255, 255, 0.015)
+            #171717,
+            #101010
           );
-
-          border: 1px solid rgba(212, 175, 55, 0.22);
-          border-radius: 17px;
-
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-
-          box-shadow:
-            0 8px 25px rgba(0, 0, 0, 0.25);
         }
 
-        /* Profile Count */
-
-        .profiles-result-count {
+        .all-profiles-count {
           display: flex;
+
           align-items: center;
-          gap: 10px;
 
-          color: #d4d4d4;
+          gap: 8px;
 
-          font-size: 14px;
+          color: #d5d5d5;
+
+          font-size: 15px;
+
           font-weight: 500;
+
+          line-height: 1.5;
         }
 
-        .profiles-count-badge {
+        .all-profiles-count-number {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
 
-          min-width: 38px;
-          min-height: 35px;
+          min-width: 36px;
+          min-height: 32px;
 
-          padding: 7px 12px;
-          border-radius: 10px;
+          padding: 5px 10px;
+
+          border-radius: 9px;
+
+          border: 1px solid
+            rgba(212,175,55,0.25);
+
+          background:
+            rgba(212,175,55,0.11);
 
           color: #f5d779;
 
-          background: rgba(212, 175, 55, 0.1);
-          border: 1px solid rgba(212, 175, 55, 0.28);
+          font-size: 15px;
 
-          font-size: 16px;
-          font-weight: 700;
+          font-weight: 600;
         }
 
-        /* Dropdown Wrapper */
+        /* ======================================
+           SORT DROPDOWN
+        ====================================== */
 
         .profiles-sort-wrapper {
           position: relative;
 
-          display: flex;
-          align-items: center;
-
-          width: 220px;
+          width: 205px;
           max-width: 100%;
-        }
 
-        /* Premium Select */
+          min-width: 0;
+        }
 
         .profiles-sort-select {
-          appearance: none;
-          -webkit-appearance: none;
-          -moz-appearance: none;
+          display: block;
 
           width: 100%;
-          min-height: 46px;
 
-          padding: 12px 42px 12px 16px;
+          min-height: 44px;
 
-          color: #f5d779;
+          padding: 11px 40px 11px 14px;
 
-          background: #151515;
+          border: 1px solid
+            rgba(212,175,55,0.28);
 
-          border: 1px solid rgba(212, 175, 55, 0.35);
-          border-radius: 12px;
+          border-radius: 10px;
+
+          background: #0c0c0c;
+
+          color: #efd17a;
 
           font-size: 14px;
+
           font-weight: 500;
 
+          line-height: 1.5;
+
           cursor: pointer;
+
+          appearance: none;
+          -webkit-appearance: none;
+
           color-scheme: dark;
-
-          transition:
-            border-color 0.35s ease,
-            box-shadow 0.35s ease;
-        }
-
-        .profiles-sort-select:hover {
-          border-color: #d4af37;
-        }
-
-        .profiles-sort-select:focus {
-          outline: none;
-          border-color: #f5d779;
-
-          box-shadow:
-            0 0 0 3px rgba(212, 175, 55, 0.15);
         }
 
         .profiles-sort-select option {
-          background: #151515;
+          background: #121212;
+
           color: #ffffff;
         }
 
         .profiles-sort-arrow {
           position: absolute;
-          right: 15px;
+
           top: 50%;
+          right: 14px;
 
           transform: translateY(-50%);
 
-          color: #f5d779;
+          width: 13px;
+          height: 13px;
+
+          color: #d4af37;
+
           pointer-events: none;
         }
 
-        /* Premium Profile Grid */
+        /* ======================================
+           DESKTOP FOUR COLUMN PROFILE GRID
+        ====================================== */
 
         .all-profiles-grid {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
 
-          column-gap: 18px;
-          row-gap: 26px;
+          grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+          column-gap: 17px;
+          row-gap: 24px;
+
+          align-items: stretch;
 
           width: 100%;
 
-          align-items: stretch;
+          margin: 0;
+          padding: 0;
+
+          list-style: none;
         }
 
-        /* Individual Profile Wrapper */
+        /* ======================================
+           PROFILE CARD WRAPPER
+        ====================================== */
 
         .all-profile-item {
           position: relative;
 
+          display: flex;
+
+          flex-direction: column;
+
           width: 100%;
+
           min-width: 0;
+
           height: 100%;
+
+          margin: 0;
+          padding: 0;
         }
 
-        .all-profile-item:hover {
-          z-index: 2;
+        .all-profile-item > a {
+          display: flex;
+
+          flex-direction: column;
+
+          width: 100%;
+          min-width: 0;
+
+          height: 100%;
+
+          flex: 1;
+
+          text-decoration: none;
+        }
+
+        .all-profile-item .luxury-profile-item {
+          width: 100%;
+
+          height: 100%;
+
+          min-width: 0;
+
+          flex: 1;
+
+          border-radius: 17px;
+        }
+
+        .all-profile-item img {
+          display: block;
+
+          max-width: 100%;
+
+          object-fit: cover;
+          object-position: center top;
+        }
+
+        .all-profile-item .profile-item-details {
+          min-width: 0;
+
+          padding: 15px 12px;
+
+          gap: 8px;
+        }
+
+        .all-profile-item .profile-item-name {
+          min-width: 0;
+
+          font-size: 18px;
+
+          line-height: 1.4;
+
+          overflow-wrap: anywhere;
+        }
+
+        .all-profile-item .profile-item-arrow {
+          width: 29px;
+          height: 29px;
+
+          flex-shrink: 0;
+        }
+
+        /* ======================================
+           EMPTY RESULTS
+        ====================================== */
+
+        .profiles-empty {
+          display: flex;
+
+          flex-direction: column;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 100%;
+
+          min-height: 340px;
+
+          padding: 45px 20px;
+
+          border: 1px solid
+            rgba(212,175,55,0.2);
+
+          border-radius: 20px;
+
+          background: linear-gradient(
+            145deg,
+            #161616,
+            #0c0c0c
+          );
+
+          text-align: center;
+        }
+
+        .profiles-empty > svg {
+          color: #d4af37;
+
+          margin-bottom: 22px;
+        }
+
+        .profiles-empty h3 {
+          margin: 0 0 12px;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: 29px;
+
+          font-weight: 500;
+
+          color: #efd17a;
+        }
+
+        .profiles-empty p {
+          margin: 0;
+
+          color: #bdbdbd;
+
+          font-size: 15px;
+
+          line-height: 1.75;
+        }
+
+        .profiles-empty .profiles-clear-button {
+          max-width: 200px;
+        }
+
+        /* ======================================
+           BOTTOM GOLDEN BORDER
+        ====================================== */
+
+        .all-profiles-bottom {
+          width: 100%;
+          height: 1px;
+
+          margin: 48px auto 0;
+
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(212,175,55,0.15),
+            rgba(245,215,121,0.65),
+            rgba(212,175,55,0.15),
+            transparent
+          );
+
+          pointer-events: none;
+        }
+
+        /* ======================================
+           HOVER EFFECTS
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .profiles-category-item:hover {
+            border-color:
+              rgba(212,175,55,0.4);
+
+            color: #efd17a;
+
+            background:
+              rgba(212,175,55,0.075);
+          }
+
+          .profiles-clear-button:hover {
+            background: linear-gradient(
+              135deg,
+              #fff0b3,
+              #e8c76a,
+              #d4af37
+            );
+
+            color: #171208;
+
+            border-color: #efd17a;
+          }
+
+          .all-profile-item:hover {
+            z-index: 2;
+          }
+        }
+
+        /* ======================================
+           KEYBOARD ACCESSIBILITY
+        ====================================== */
+
+        .profiles-filter-toggle:focus-visible,
+        .profiles-clear-button:focus-visible,
+        .profiles-sort-select:focus-visible,
+        .profiles-category-item:focus-within {
+          outline: 2px solid #f5d779;
+
+          outline-offset: 3px;
         }
 
         .all-profile-item:focus-within {
           z-index: 2;
         }
 
-        /* Existing ProfileItem Compatibility */
-
-        .all-profile-item > a {
-          display: flex;
-          flex-direction: column;
-
-          width: 100%;
-          height: 100%;
-          min-width: 0;
-
-          text-decoration: none;
-        }
-
-        .all-profile-item .luxury-profile-item {
-          height: 100%;
-          border-radius: 18px;
-        }
-
-        .all-profile-item .profile-item-details {
-          padding: 16px 14px;
-          gap: 9px;
-        }
-
-        .all-profile-item .profile-item-name {
-          font-size: 19px;
-        }
-
-        .all-profile-item .profile-item-arrow {
-          width: 31px;
-          height: 31px;
-        }
-
-        /* Empty Results */
-
-        .profiles-empty-state {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 15px;
-
-          min-height: 300px;
-          padding: 40px 20px;
-
-          text-align: center;
-
-          background: rgba(255, 255, 255, 0.025);
-
-          border: 1px dashed rgba(212, 175, 55, 0.35);
-          border-radius: 20px;
-        }
-
-        .profiles-empty-state h3 {
-          color: #f5d779;
-          font-family: Georgia, serif;
-          font-size: 26px;
-          font-weight: 500;
-          margin: 0;
-        }
-
-        .profiles-empty-state p {
-          margin: 0;
-          color: #b5b5b5;
-          font-size: 14px;
-        }
-
-        .profiles-empty-state button {
-          max-width: 180px;
-          margin-top: 10px;
-        }
-
-        /* Golden Bottom Border */
-
-        .all-profiles-bottom {
-          width: 100%;
-          height: 1px;
-          margin-top: 55px;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.65),
-            rgba(212, 175, 55, 0.2),
-            transparent
-          );
-        }
-
-        /* Keyboard Accessibility */
-
-        .premium-all-profiles button:focus-visible {
-          outline: 2px solid #f5d779;
-          outline-offset: 3px;
-        }
-
-        /* Laptop Responsive */
+        /* ======================================
+           LAPTOP RESPONSIVE
+        ====================================== */
 
         @media (max-width: 1200px) {
+
+          .premium-all-profiles {
+            padding: 55px 18px;
+          }
+
           .all-profiles-layout {
-            grid-template-columns: 250px minmax(0, 1fr);
-            gap: 24px;
+            grid-template-columns:
+              250px minmax(0, 1fr);
+
+            gap: 20px;
           }
 
           .all-profiles-grid {
-            column-gap: 15px;
-            row-gap: 22px;
+            column-gap: 13px;
+            row-gap: 20px;
+          }
+
+          .all-profile-item .profile-item-name {
+            font-size: 16px;
+          }
+
+          .all-profile-item .profile-item-details {
+            padding: 13px 10px;
+          }
+
+          .all-profiles-heading {
+            font-size: 43px;
+          }
+
+          .all-profiles-header {
+            margin-bottom: 40px;
+          }
+        }
+
+        /* ======================================
+           TABLET THREE COLUMN LAYOUT
+        ====================================== */
+
+        @media (max-width: 1023px) {
+
+          .premium-all-profiles {
+            padding: 48px 15px;
+          }
+
+          .all-profiles-layout {
+            grid-template-columns:
+              225px minmax(0, 1fr);
+
+            gap: 16px;
+          }
+
+          .all-profiles-grid {
+            grid-template-columns:
+              repeat(3, minmax(0, 1fr));
+
+            column-gap: 12px;
+            row-gap: 18px;
+          }
+
+          .all-profiles-heading {
+            font-size: 38px;
+          }
+
+          .all-profiles-description {
+            font-size: 16px;
+          }
+
+          .profiles-filter-panel {
+            padding: 17px 12px;
+          }
+
+          .profiles-category-item {
+            font-size: 11px;
+
+            padding: 12px 9px;
+          }
+
+          .all-profiles-toolbar {
+            padding: 12px;
+          }
+
+          .profiles-sort-wrapper {
+            width: 185px;
+          }
+
+          .all-profiles-count {
+            font-size: 14px;
+          }
+
+          .all-profile-item .profile-item-arrow {
+            width: 26px;
+            height: 26px;
+          }
+        }
+
+        /* ======================================
+           MOBILE TWO COLUMN LAYOUT
+        ====================================== */
+
+        @media (max-width: 767px) {
+
+          .premium-all-profiles {
+            padding: 36px 12px;
+          }
+
+          .all-profiles-header {
+            margin-bottom: 28px;
+          }
+
+          .all-profiles-crown {
+            width: 46px;
+            height: 46px;
+
+            margin-bottom: 17px;
+
+            border-radius: 14px;
+          }
+
+          .all-profiles-crown svg {
+            width: 21px;
+            height: 21px;
+          }
+
+          .all-profiles-heading {
+            font-size: 32px;
+
+            line-height: 1.4;
+
+            letter-spacing: -0.4px;
+          }
+
+          .all-profiles-description {
+            margin-top: 16px;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+          }
+
+          .all-profiles-divider {
+            margin-top: 20px;
+
+            gap: 11px;
+          }
+
+          .all-profiles-divider::before,
+          .all-profiles-divider::after {
+            width: 75px;
+          }
+
+          .all-profiles-diamond {
+            width: 8px;
+            height: 8px;
+          }
+
+          .all-profiles-layout {
+            grid-template-columns: 1fr;
+
+            gap: 15px;
+          }
+
+          .all-profiles-sidebar {
+            position: relative;
+
+            top: auto;
+
+            border-radius: 14px;
+          }
+
+          .profiles-filter-heading {
+            display: none;
+          }
+
+          .profiles-filter-toggle {
+            display: flex;
+
+            padding: 16px;
+
+            font-size: 13px;
+
+            border-bottom: none;
+          }
+
+          .profiles-filter-panel {
+            display: none;
+
+            padding: 17px 14px;
+
+            border-top: 1px solid
+              rgba(212,175,55,0.16);
+          }
+
+          .profiles-filter-panel.filter-open {
+            display: block;
+          }
+
+          .profiles-category-item {
+            min-height: 48px;
+
+            font-size: 13px;
+
+            padding: 13px;
+          }
+
+          .profiles-clear-button {
+            margin-top: 16px;
+          }
+
+          .all-profiles-toolbar {
+            margin-bottom: 16px;
+
+            padding: 12px;
+
+            gap: 10px;
+
+            border-radius: 13px;
+          }
+
+          .all-profiles-count {
+            font-size: 13px;
+
+            gap: 6px;
+          }
+
+          .all-profiles-count-number {
+            min-width: 30px;
+            min-height: 29px;
+
+            padding: 5px 8px;
+
+            font-size: 13px;
+          }
+
+          .profiles-sort-wrapper {
+            width: 180px;
+          }
+
+          .profiles-sort-select {
+            font-size: 13px;
+
+            min-height: 42px;
+
+            padding: 10px 31px 10px 11px;
+          }
+
+          .profiles-sort-arrow {
+            right: 10px;
+
+            width: 12px;
+            height: 12px;
+          }
+
+          .all-profiles-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
+            column-gap: 12px;
+            row-gap: 18px;
+          }
+
+          .all-profile-item .luxury-profile-item {
+            border-radius: 15px;
           }
 
           .all-profile-item .profile-item-name {
@@ -902,200 +1353,64 @@ const AllProfile = () => {
 
           .all-profile-item .profile-item-details {
             padding: 14px 11px;
-          }
-        }
 
-        /* Tablet Responsive */
-
-        @media (max-width: 1023px) {
-          .premium-all-profiles {
-            padding: 50px 18px;
-          }
-
-          .all-profiles-heading {
-            font-size: 44px;
-          }
-
-          .all-profiles-layout {
-            grid-template-columns: 225px minmax(0, 1fr);
-            gap: 20px;
-          }
-
-          .all-profiles-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-
-            column-gap: 12px;
-            row-gap: 20px;
-          }
-
-          .profiles-category-panel {
-            padding: 18px 13px;
-          }
-
-          .profiles-category-option {
-            font-size: 11px;
-            gap: 8px;
-            padding: 12px 10px;
-          }
-
-          .profiles-sort-bar {
-            padding: 14px;
-          }
-
-          .profiles-sort-wrapper {
-            width: 190px;
-          }
-
-          .profiles-sort-select {
-            font-size: 13px;
-          }
-
-          .all-profile-item .profile-item-arrow {
-            width: 27px;
-            height: 27px;
-          }
-        }
-
-        /* Mobile Responsive */
-
-        @media (max-width: 767px) {
-          .premium-all-profiles {
-            padding: 38px 14px;
-          }
-
-          .all-profiles-header {
-            margin-bottom: 32px;
-          }
-
-          .all-profiles-heading {
-            font-size: 34px;
-          }
-
-          .all-profiles-badge {
-            padding: 9px 17px;
-            margin-bottom: 18px;
-            font-size: 10px;
-            letter-spacing: 2px;
-          }
-
-          .all-profiles-divider {
-            margin-top: 20px;
-          }
-
-          .all-profiles-divider::before,
-          .all-profiles-divider::after {
-            width: 80px;
-          }
-
-          .all-profiles-layout {
-            grid-template-columns: 1fr;
-            gap: 20px;
-          }
-
-          .profiles-filter-sidebar {
-            position: relative;
-            top: 0;
-          }
-
-          .profiles-filter-card {
-            border-radius: 16px;
-          }
-
-          .profiles-filter-header {
-            padding: 15px 17px;
-            font-size: 14px;
-            cursor: pointer;
-          }
-
-          .profiles-filter-icon {
-            width: 36px;
-            height: 36px;
-          }
-
-          .profiles-filter-arrow {
-            display: block;
-          }
-
-          .profiles-category-panel {
-            display: none;
-            padding: 18px 16px;
-          }
-
-          .profiles-category-panel.filter-open {
-            display: block;
-          }
-
-          .profiles-category-option {
-            font-size: 13px;
-            padding: 13px;
-            gap: 12px;
-          }
-
-          .profiles-sort-bar {
-            padding: 13px;
-            margin-bottom: 20px;
-            gap: 12px;
-            border-radius: 14px;
-          }
-
-          .profiles-result-count {
-            font-size: 13px;
             gap: 7px;
           }
 
-          .profiles-count-badge {
-            font-size: 14px;
-            padding: 6px 10px;
+          .all-profiles-bottom {
+            margin-top: 32px;
+          }
+        }
+
+        /* ======================================
+           SMALL MOBILE
+        ====================================== */
+
+        @media (max-width: 480px) {
+
+          .premium-all-profiles {
+            padding: 30px 10px;
+          }
+
+          .all-profiles-heading {
+            font-size: 28px;
+          }
+
+          .all-profiles-header {
+            margin-bottom: 24px;
+          }
+
+          .all-profiles-description {
+            font-size: 15px;
+
+            padding: 0 4px;
+          }
+
+          .all-profiles-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
+            column-gap: 10px;
+            row-gap: 15px;
+          }
+
+          .all-profiles-toolbar {
+            padding: 10px;
+
+            gap: 8px;
           }
 
           .profiles-sort-wrapper {
-            width: 180px;
+            width: 166px;
           }
 
           .profiles-sort-select {
             font-size: 12px;
-            min-height: 42px;
-            padding: 11px 32px 11px 12px;
-          }
-
-          .all-profiles-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-
-            column-gap: 14px;
-            row-gap: 20px;
-          }
-
-          .all-profile-item .profile-item-name {
-            font-size: 17px;
-          }
-
-          .all-profile-item .luxury-profile-item {
-            border-radius: 15px;
-          }
-
-          .all-profiles-bottom {
-            margin-top: 35px;
-          }
-        }
-
-        /* Small Mobile */
-
-        @media (max-width: 480px) {
-          .premium-all-profiles {
-            padding: 32px 10px;
-          }
-
-          .all-profiles-heading {
-            font-size: 30px;
-          }
-
-          .all-profiles-grid {
-            column-gap: 10px;
-            row-gap: 16px;
           }
 
           .all-profile-item .profile-item-details {
             padding: 12px 9px;
+
             gap: 6px;
           }
 
@@ -1108,49 +1423,83 @@ const AllProfile = () => {
             height: 25px;
           }
 
-          .all-profile-item .profile-item-arrow svg {
-            width: 13px;
-            height: 13px;
+          .all-profile-item .luxury-profile-item {
+            border-radius: 13px;
           }
 
-          .profiles-sort-wrapper {
-            width: 165px;
+          .profiles-empty {
+            min-height: 270px;
+
+            padding: 35px 15px;
+          }
+
+          .profiles-empty h3 {
+            font-size: 25px;
           }
         }
 
-        /* Extra Small Mobile */
+        /* ======================================
+           EXTRA SMALL MOBILE
+        ====================================== */
 
-        @media (max-width: 360px) {
+        @media (max-width: 380px) {
+
           .premium-all-profiles {
-            padding: 28px 8px;
+            padding: 26px 8px;
           }
 
           .all-profiles-heading {
-            font-size: 26px;
+            font-size: 25px;
           }
 
-          .profiles-sort-bar {
-            flex-direction: column;
-            align-items: stretch;
+          .all-profiles-description {
+            font-size: 14px;
+          }
+
+          .all-profiles-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
+            column-gap: 8px;
+            row-gap: 13px;
+          }
+
+          .all-profiles-toolbar {
+            flex-wrap: wrap;
+
+            padding: 11px;
           }
 
           .profiles-sort-wrapper {
             width: 100%;
           }
 
-          .all-profiles-grid {
-            column-gap: 8px;
-            row-gap: 14px;
+          .profiles-sort-select {
+            font-size: 14px;
           }
 
           .all-profile-item .profile-item-name {
-            font-size: 14px;
+            font-size: 15px;
+          }
+
+          .all-profile-item .profile-item-details {
+            padding: 10px 8px;
+
+            gap: 5px;
+          }
+
+          .all-profile-item .profile-item-arrow {
+            width: 23px;
+            height: 23px;
           }
         }
 
-        /* Reduced Motion */
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-all-profiles *,
           .premium-all-profiles *::before,
           .premium-all-profiles *::after {
@@ -1158,58 +1507,79 @@ const AllProfile = () => {
             transition: none !important;
           }
         }
+
+        .premium-all-profiles .all-profile-item .profile-item-name {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          min-width: 0;
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 1.35;
+          letter-spacing: 0;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
+        .premium-all-profiles .all-profile-item .profile-item-name::before {
+          content: "";
+          flex: 0 0 0.9em;
+          height: 1.1em;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edc969' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        @media (max-width: 1023px) {
+          .premium-all-profiles .all-profile-item .profile-item-name { font-size: 14px; }
+        }
+        @media (max-width: 480px) {
+          .premium-all-profiles .all-profile-item .profile-item-name { font-size: 13px; }
+        }
+        @media (max-width: 380px) {
+          .premium-all-profiles .all-profile-item .profile-item-name { font-size: 12px; }
+        }
       `}</style>
 
-      {/* Main All Profiles Page */}
+      {/* ====================================
+          MAIN PROFILES PAGE
+      ==================================== */}
 
       <div className="premium-all-profiles">
 
         <div className="all-profiles-container">
 
-          {/* Premium Page Header */}
+          {/* Premium Header */}
 
-          <motion.div
-            className="all-profiles-header"
-            initial={{ opacity: 0.2, y: 50 }}
-            transition={{ duration: 1 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <header className="all-profiles-header">
 
-            {/* Premium Crown Badge */}
-
-            <div className="all-profiles-badge">
-
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 4l5 6 5-7 5 7 5-6-2 13H4L2 4z"
-                />
-
-                <path d="M5 21h14" />
-              </svg>
-
-              <span data-seo-description>Sexy & hot independent call girls services available in hyderabad. see our 500+ profiles in our 4uescort website.</span>
-
+            <div
+              className="all-profiles-crown"
+              aria-hidden="true"
+            >
+              <FaCrown />
             </div>
 
-            {/* Original Heading */}
+            {/* Original SEO Heading */}
 
-            <h1 data-seo-title className="all-profiles-heading">
+            <h1
+              data-seo-title
+              className="all-profiles-heading"
+            >
               Hyderabad Escorts call girls service{" "}
+
               <span className="all-profiles-gold">
                 Verified Profiles
               </span>
             </h1>
+
+            {/* Original SEO Description */}
+
+            <p
+              data-seo-description
+              className="all-profiles-description"
+            >
+              Sexy & hot independent call girls services available in
+              hyderabad. see our 500+ profiles in our 4uescort website.
+            </p>
 
             {/* Golden Divider */}
 
@@ -1217,230 +1587,161 @@ const AllProfile = () => {
               className="all-profiles-divider"
               aria-hidden="true"
             >
-              <div className="all-profiles-diamond"></div>
+              <span className="all-profiles-diamond" />
             </div>
 
-          </motion.div>
+          </header>
 
-          {/* Main Page Layout */}
+          {/* ==================================
+              MAIN LAYOUT
+          ================================== */}
 
           <div className="all-profiles-layout">
 
-            {/* Left Sidebar Filters */}
+            {/* Filter Sidebar */}
 
-            <motion.div
-              className="profiles-filter-sidebar"
-              initial={{ opacity: 0.2, y: 100 }}
-              transition={{ duration: 1 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <aside className="all-profiles-sidebar">
 
-              <div className="profiles-filter-card">
+              {/* Desktop Filter Header */}
 
-                {/* Filter Header */}
+              <div className="profiles-filter-heading">
 
-                <button
-                  type="button"
-                  onClick={() => setShowFilter(!showFilter)}
-                  className="profiles-filter-header"
-                  aria-expanded={showFilter}
-                  aria-controls="profile-category-panel"
-                >
+                <span className="profiles-filter-title">
 
-                  <span className="profiles-filter-title">
+                  <FaSlidersH aria-hidden="true" />
 
-                    <span className="profiles-filter-icon">
+                  FILTERS
 
-                      <svg
-                        width="21"
-                        height="21"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M4 6h16" />
-                        <path d="M4 12h16" />
-                        <path d="M4 18h16" />
-
-                        <circle cx="8" cy="6" r="2" />
-                        <circle cx="16" cy="12" r="2" />
-                        <circle cx="10" cy="18" r="2" />
-                      </svg>
-
-                    </span>
-
-                    FILTERS
-
-                  </span>
-
-                  <img
-                    className={`profiles-filter-arrow ${
-                      showFilter ? "arrow-open" : ""
-                    }`}
-                    src={assets.dropdown_icon}
-                    alt=""
-                  />
-
-                </button>
-
-                {/* Original Category Filter */}
-
-                <motion.div
-                  id="profile-category-panel"
-                  className={`profiles-category-panel ${
-                    showFilter ? "filter-open" : ""
-                  }`}
-                  initial={{ opacity: 0.2, y: 20 }}
-                  transition={{ duration: 0.5 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                >
-
-                  <p className="profiles-category-heading">
-                    CATEGORIES
-                  </p>
-
-                  <div className="profiles-category-list">
-
-                    {/* Top Profiles */}
-
-                    <label
-                      className={`profiles-category-option ${
-                        category.includes("TopProfile")
-                          ? "category-active"
-                          : ""
-                      }`}
-                    >
-                      <input
-                        className="profiles-checkbox"
-                        type="checkbox"
-                        name="category"
-                        value="TopProfile"
-                        checked={category.includes("TopProfile")}
-                        onChange={toggleCategory}
-                      />
-
-                      <span>TOP PROFILES</span>
-                    </label>
-
-                    {/* Best Profiles */}
-
-                    <label
-                      className={`profiles-category-option ${
-                        category.includes("BestProfile")
-                          ? "category-active"
-                          : ""
-                      }`}
-                    >
-                      <input
-                        className="profiles-checkbox"
-                        type="checkbox"
-                        name="category"
-                        value="BestProfile"
-                        checked={category.includes("BestProfile")}
-                        onChange={toggleCategory}
-                      />
-
-                      <span>BEST PROFILES</span>
-                    </label>
-
-                    {/* Independent Profiles */}
-
-                    <label
-                      className={`profiles-category-option ${
-                        category.includes("IndependentProfile")
-                          ? "category-active"
-                          : ""
-                      }`}
-                    >
-                      <input
-                        className="profiles-checkbox"
-                        type="checkbox"
-                        name="category"
-                        value="IndependentProfile"
-                        checked={category.includes("IndependentProfile")}
-                        onChange={toggleCategory}
-                      />
-
-                      <span>INDEPENDENT PROFILES</span>
-                    </label>
-
-                  </div>
-
-                  {/* Clear Filters Button */}
-
-                  <button
-                    type="button"
-                    className="profiles-clear-button"
-                    onClick={clearFilters}
-                  >
-                    <svg
-                      width="17"
-                      height="17"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                      <path d="M3 3v5h5" />
-                    </svg>
-
-                    Clear Filters
-                  </button>
-
-                </motion.div>
+                </span>
 
               </div>
 
-            </motion.div>
+              {/* Mobile Filter Toggle */}
 
-            {/* Right Side Content */}
+              <button
+                type="button"
+                className="profiles-filter-toggle"
+                onClick={() =>
+                  setShowFilter((previous) => !previous)
+                }
+                aria-expanded={showFilter}
+                aria-controls="profile-category-panel"
+              >
+                <span className="profiles-filter-title">
 
-            <motion.div
-              className="profiles-main-content"
-              initial={{ opacity: 0.2, y: 100 }}
-              transition={{ duration: 1 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+                  <FaSlidersH aria-hidden="true" />
 
-              {/* Premium Sorting Bar */}
+                  FILTERS
 
-              <div className="profiles-sort-bar">
+                </span>
 
-                {/* Dynamic Profile Count */}
+                <FaChevronDown
+                  className={`profiles-filter-arrow ${
+                    showFilter ? "arrow-open" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+
+              </button>
+
+              {/* Category Panel */}
+
+              <div
+                id="profile-category-panel"
+                className={`profiles-filter-panel ${
+                  showFilter ? "filter-open" : ""
+                }`}
+              >
+                <p className="profiles-category-heading">
+                  CATEGORIES
+                </p>
+
+                <div className="profiles-category-list">
+
+                  {categories.map((item) => (
+                    <label
+                      key={item.value}
+                      className={`profiles-category-item ${
+                        category.includes(item.value)
+                          ? "category-active"
+                          : ""
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        name="category"
+                        value={item.value}
+                        checked={category.includes(
+                          item.value
+                        )}
+                        onChange={toggleCategory}
+                      />
+
+                      <span>{item.label}</span>
+
+                    </label>
+                  ))}
+
+                </div>
+
+                {/* Clear Filters */}
+
+                <button
+                  type="button"
+                  className="profiles-clear-button"
+                  onClick={clearFilters}
+                >
+                  <FaUndoAlt
+                    size={14}
+                    aria-hidden="true"
+                  />
+
+                  Clear Filters
+
+                </button>
+
+              </div>
+
+            </aside>
+
+            {/* ==================================
+                PROFILE RESULTS
+            ================================== */}
+
+            <div className="all-profiles-results">
+
+              {/* Toolbar */}
+
+              <div className="all-profiles-toolbar">
+
+                {/* Automatic Profile Count */}
 
                 <div
-                  className="profiles-result-count"
+                  className="all-profiles-count"
                   aria-live="polite"
+                  aria-atomic="true"
                 >
-                  <span className="profiles-count-badge">
+                  <span className="all-profiles-count-number">
                     {filterProfiles.length}
                   </span>
 
                   <span>Profiles Found</span>
+
                 </div>
 
-                {/* Original Product Sort */}
+                {/* Original Sorting Options */}
 
                 <div className="profiles-sort-wrapper">
 
                   <select
                     id="profile-sort"
                     name="profileSort"
+                    className="profiles-sort-select"
                     aria-label="Sort profiles"
                     value={sortType}
-                    onChange={(e) => setSortType(e.target.value)}
-                    className="profiles-sort-select"
+                    onChange={(event) =>
+                      setSortType(event.target.value)
+                    }
                   >
                     <option value="relevent">
                       Sort by: Relevant
@@ -1453,93 +1754,61 @@ const AllProfile = () => {
                     <option value="high-low">
                       Sort by: High to Low
                     </option>
+
                   </select>
 
-                  {/* Golden Dropdown Arrow */}
-
-                  <svg
+                  <FaChevronDown
                     className="profiles-sort-arrow"
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
                     aria-hidden="true"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                  />
 
                 </div>
 
               </div>
 
-              {/* Original Profile Mapping */}
+              {/* ==================================
+                  ORIGINAL PROFILE CARDS
+              ================================== */}
 
               {filterProfiles.length > 0 ? (
 
-                <div
-                  onClick={() => window.scrollTo(0, 0)}
-                  className="all-profiles-grid"
-                >
-                  {filterProfiles.map((item, index) => (
-                    <motion.div
-                      key={item._Id ?? index}
-                      className="all-profile-item"
-                      initial={{
-                        opacity: 0,
-                        y: 35,
-                      }}
-                      whileInView={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      transition={{
-                        duration: 0.6,
-                        delay: (index % 4) * 0.08,
-                        ease: "easeOut",
-                      }}
-                      viewport={{
-                        once: true,
-                        amount: 0.1,
-                      }}
-                    >
+                <ul className="all-profiles-grid">
 
+                  {filterProfiles.map((item, index) => (
+                    <li
+                      key={
+                        item._Id ??
+                        item._id ??
+                        item.id ??
+                        index
+                      }
+                      className="all-profile-item"
+                    >
                       <ProfileItem
-                        Id={item._Id}
+                        Id={
+                          item._Id ??
+                          item._id ??
+                          item.id
+                        }
                         image={item.image}
-                        name={item.name}
+                        name={item.displayArea}
                       />
 
-                    </motion.div>
+                    </li>
                   ))}
-                </div>
+
+                </ul>
 
               ) : (
 
-                /* Empty Results */
+                /* Original Empty Results */
 
-                <div className="profiles-empty-state">
+                <div className="profiles-empty">
 
-                  <svg
-                    width="50"
-                    height="50"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#d4af37"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                  <FaSearch
+                    size={44}
                     aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="8" />
-
-                    <path d="M21 21l-4.35-4.35" />
-
-                    <path d="M8 11h6" />
-                  </svg>
+                  />
 
                   <h3>No Profiles Found</h3>
 
@@ -1552,14 +1821,20 @@ const AllProfile = () => {
                     className="profiles-clear-button"
                     onClick={clearFilters}
                   >
+                    <FaUndoAlt
+                      size={14}
+                      aria-hidden="true"
+                    />
+
                     Reset Filters
+
                   </button>
 
                 </div>
 
               )}
 
-            </motion.div>
+            </div>
 
           </div>
 
@@ -1568,7 +1843,7 @@ const AllProfile = () => {
           <div
             className="all-profiles-bottom"
             aria-hidden="true"
-          ></div>
+          />
 
         </div>
 

@@ -18,542 +18,688 @@ const TagsSection = () => {
     { text: "female escorts in hyderabad", href: "https://www.4uescort.in/" },
     { text: "hyderabad escorts agency", href: "https://www.4uescort.in/" },
     { text: "hyderabad sex girl number", href: "https://www.4uescort.in/" },
-    { text: "college girl escorts hyderabad", href: "https://www.4uescort.in/" },
-    { text: "housewife Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "college girl escorts hyderabad",
+      href: "https://www.4uescort.in/",
+    },
+    {
+      text: "housewife Call Girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "paid sex in hyderabad", href: "https://www.4uescort.in/" },
-    { text: "call girls and escorts services in hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "call girls and escorts services in hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "sex workers in hyd", href: "https://www.4uescort.in/" },
     { text: "model Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
     { text: "Hyderabad call Girls services", href: "https://www.4uescort.in/" },
     { text: "sex service hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Russian Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "Russian Call Girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "call girls near me", href: "https://www.4uescort.in/" },
     { text: "Hyderabad Call Girls", href: "https://www.4uescort.in/" },
     { text: "royal Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Hyderabadindependent Call Girls", href: "https://www.4uescort.in/" },
+    {
+      text: "Hyderabadindependent Call Girls",
+      href: "https://www.4uescort.in/",
+    },
     { text: "cheap Hyderabad Call Girls", href: "https://www.4uescort.in/" },
-    { text: "independent Hyderabad Call Girls", href: "https://www.4uescort.in/" },
-    { text: "foreign Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "cheap female Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "independent Hyderabad Call Girls",
+      href: "https://www.4uescort.in/",
+    },
+    {
+      text: "foreign Call Girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
+    {
+      text: "cheap female Call Girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "royal call Girls Hyderabad", href: "https://www.4uescort.in/" },
     { text: "hotel Call girls in Hyderabad", href: "https://www.4uescort.in/" },
     { text: "female Call girl Hyderabad", href: "https://www.4uescort.in/" },
     { text: "sex Call girls in Hyderabad", href: "https://www.4uescort.in/" },
     { text: "Call Girl service near me", href: "https://www.4uescort.in/" },
     { text: "call girls", href: "https://www.4uescort.in/" },
-    { text: "russian call girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "independednt Call girls in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "russian call girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
+    {
+      text: "independednt Call girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "cheap Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
     { text: "model Call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Call Girls service in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "Call Girls service in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "Call Girls Hyderabad", href: "https://www.4uescort.in/" },
     { text: "female Call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Call Girls services in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "Call Girls services in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "hyderabadVIP Call Girls", href: "https://www.4uescort.in/" },
     { text: "call girl near me", href: "https://www.4uescort.in/" },
     { text: "Hyderabadsex", href: "https://www.4uescort.in/" },
     { text: "Hyderabadcall girl number", href: "https://www.4uescort.in/" },
-    { text: "independent Call Girls Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "independent Call Girls Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "cheap Call Girls Hyderabad", href: "https://www.4uescort.in/" },
     { text: "girls Call Girl Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "call girls Call Girls service in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Call Girls service in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "call girls Call Girls service in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
+    {
+      text: "Call Girls service in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "independent call girls", href: "https://www.4uescort.in/" },
-    { text: "call girls service in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "call girls service in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "VIP Call girls in Hyderabad", href: "https://www.4uescort.in/" },
     { text: "Hyderabadmodel Call Girls", href: "https://www.4uescort.in/" },
-    { text: "female Call Girls of Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "female Call Girls of Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "Hyderabad Call Girl agency", href: "https://www.4uescort.in/" },
     { text: "Hyderabad Call Girl service", href: "https://www.4uescort.in/" },
-    { text: "call girls Call Girl service in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "call girls Call Girl service in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "HyderabadRussian Call Girls", href: "https://www.4uescort.in/" },
     { text: "Hyderabadi sex video", href: "https://www.4uescort.in/" },
     { text: "call girl number", href: "https://www.4uescort.in/" },
     { text: "call girls Hyderabad", href: "https://www.4uescort.in/" },
     { text: "Hyderabad Call Girls agency", href: "https://www.4uescort.in/" },
-    { text: "call girls Call Girl service in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "call girls Call Girl service in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "Hyderabad sex", href: "https://www.4uescort.in/" },
     { text: "call girl contact number", href: "https://www.4uescort.in/" },
-    { text: "sexy Call girls call girls in Hyderabad", href: "https://www.4uescort.in/" },
+    {
+      text: "sexy Call girls call girls in Hyderabad",
+      href: "https://www.4uescort.in/",
+    },
     { text: "hyderabad Call girls", href: "https://www.4uescort.in/" },
     { text: "Call girl list Hyderabad", href: "https://www.4uescort.in/" },
     { text: "best Call girls in Hyderabad", href: "https://www.4uescort.in/" },
   ];
 
-  // Original Slug Function
+  // ==========================================
+  // ORIGINAL SLUG FUNCTION
+  // ==========================================
 
   const createSlug = (text) => {
-    return text.toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, "");
+    return text
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^\w-]/g, "");
   };
 
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN TAGS SECTION
+        ====================================== */
+
         .premium-tags-section {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
+
+          display: block;
 
           width: 100%;
-          padding: 65px 20px;
+          max-width: 100%;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #0e0e0e 50%,
-            #050505 100%
-          );
+          margin: 0;
+
+          padding: 55px 20px;
+
+          isolation: isolate;
+
+          box-sizing: border-box;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.055),
+              transparent 65%
+            ),
+            linear-gradient(
+              180deg,
+              #050505,
+              #101010,
+              #050505
+            );
+
+          color: #ffffff;
         }
 
-        .premium-tags-section,
         .premium-tags-section *,
         .premium-tags-section *::before,
         .premium-tags-section *::after {
           box-sizing: border-box;
         }
 
-        /* Golden Background Glow */
-
-        .premium-tags-section::before {
-          content: "";
-          position: absolute;
-          top: -250px;
-          left: -250px;
-
-          width: 650px;
-          height: 650px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.09),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-tags-section::after {
-          content: "";
-          position: absolute;
-          bottom: -250px;
-          right: -250px;
-
-          width: 650px;
-          height: 650px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.08),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Main Premium Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .premium-tags-container {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
 
           width: 100%;
-          max-width: 1250px;
+          max-width: 1280px;
 
           margin: 0 auto;
-          padding: 45px 40px;
 
-          border-radius: 24px;
+          padding: 32px;
 
-          background: linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.055),
-            rgba(255, 255, 255, 0.015)
-          );
+          border-radius: 22px;
 
-          border: 1px solid rgba(212, 175, 55, 0.22);
+          border: 1px solid
+            rgba(212,175,55,0.18);
 
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
+          background:
+            radial-gradient(
+              ellipse at top left,
+              rgba(212,175,55,0.045),
+              transparent 55%
+            ),
+            linear-gradient(
+              145deg,
+              #171717,
+              #101010,
+              #0b0b0b
+            );
 
           box-shadow:
-            0 18px 50px rgba(0, 0, 0, 0.4),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            0 12px 35px rgba(0,0,0,0.25),
+            inset 0 1px 0
+            rgba(255,255,255,0.035);
         }
 
-        /* Golden Top Border */
+        /* ======================================
+           GOLDEN TOP BORDER
+        ====================================== */
 
         .premium-tags-container::before {
           content: "";
+
           position: absolute;
+
           top: 0;
-          left: 50%;
+          left: 15%;
+          right: 15%;
 
-          transform: translateX(-50%);
-
-          width: 80%;
-          height: 2px;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            #b8860b,
-            #f5d779,
-            #b8860b,
-            transparent
-          );
-
-          box-shadow:
-            0 0 20px rgba(212, 175, 55, 0.25);
-
-          pointer-events: none;
-        }
-
-        /* Premium Heading */
-
-        .premium-tags-header {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-
-          margin-bottom: 35px;
-        }
-
-        .premium-tags-heading {
-          display: inline-flex;
-          align-items: center;
-          gap: 14px;
-
-          margin: 0;
-          flex-shrink: 0;
-
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 38px;
-          font-weight: 500;
-          line-height: 1.3;
-
-          color: #ffffff;
-        }
-
-        /* Golden Heading Icon */
-
-        .premium-tags-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          width: 48px;
-          height: 48px;
-
-          border-radius: 14px;
-
-          color: #f5d779;
-          font-size: 25px;
-
-          background: linear-gradient(
-            135deg,
-            rgba(212, 175, 55, 0.18),
-            rgba(212, 175, 55, 0.04)
-          );
-
-          border: 1px solid rgba(212, 175, 55, 0.3);
-
-          box-shadow:
-            0 4px 15px rgba(212, 175, 55, 0.08);
-        }
-
-        /* Gradient Heading Text */
-
-        .premium-tags-title {
-          background: linear-gradient(
-            110deg,
-            #ffffff,
-            #f5d779,
-            #fff0b3,
-            #d4af37,
-            #ffffff
-          );
-
-          background-size: 200% auto;
-
-          background-clip: text;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-
-          animation: premiumTagsShine 7s linear infinite;
-        }
-
-        @keyframes premiumTagsShine {
-          from {
-            background-position: 0% center;
-          }
-
-          to {
-            background-position: 200% center;
-          }
-        }
-
-        /* Decorative Heading Divider */
-
-        .premium-tags-heading-line {
-          flex: 1;
           height: 1px;
 
           background: linear-gradient(
             90deg,
-            rgba(212, 175, 55, 0.65),
-            rgba(212, 175, 55, 0.2),
+            transparent,
+            rgba(245,215,121,0.7),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Tags Layout */
+        /* ======================================
+           ORIGINAL TAGS HEADER
+        ====================================== */
 
-        .premium-tags-list {
+        .premium-tags-header {
+          position: relative;
+
           display: flex;
+
           align-items: center;
-          justify-content: flex-start;
-          flex-wrap: wrap;
+
+          width: 100%;
+
+          gap: 20px;
+
+          margin: 0 0 28px;
+
+          padding: 0;
+        }
+
+        .premium-tags-heading {
+          display: inline-flex;
+
+          align-items: center;
+
+          flex-shrink: 0;
 
           gap: 12px;
-          width: 100%;
+
+          margin: 0;
+          padding: 0;
+
+          color: #f5d779;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: 32px;
+
+          font-weight: 500;
+
+          line-height: 1.3;
+
+          letter-spacing: 0.2px;
         }
 
-        /* Individual Premium Tag */
+        /* ======================================
+           ORIGINAL HEADING ICON
+        ====================================== */
 
-        .premium-tag-item {
-          position: relative;
-          isolation: isolate;
-          overflow: hidden;
-
+        .premium-tags-icon {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
-          gap: 9px;
 
-          max-width: 100%;
-          min-height: 44px;
+          width: 45px;
+          height: 45px;
 
-          padding: 11px 18px;
-          border-radius: 50px;
+          flex-shrink: 0;
 
-          color: #e5d5ae;
+          border-radius: 13px;
 
-          font-size: 14px;
-          font-weight: 500;
-          line-height: 1.5;
-          letter-spacing: 0.15px;
-
-          text-decoration: none;
-          overflow-wrap: anywhere;
+          border: 1px solid
+            rgba(212,175,55,0.25);
 
           background: linear-gradient(
             135deg,
-            rgba(212, 175, 55, 0.09),
-            rgba(255, 255, 255, 0.025)
+            rgba(212,175,55,0.15),
+            rgba(212,175,55,0.035)
           );
 
-          border: 1px solid rgba(212, 175, 55, 0.25);
+          color: #f5d779;
 
-          box-shadow:
-            0 4px 12px rgba(0, 0, 0, 0.15),
-            inset 0 1px 0 rgba(255, 255, 255, 0.025);
+          font-size: 25px;
 
-          transition:
-            transform 0.35s ease,
-            color 0.35s ease,
-            border-color 0.35s ease,
-            box-shadow 0.35s ease,
-            background-color 0.35s ease;
+          line-height: 1;
+
+          pointer-events: none;
         }
 
-        /* Premium Tag Hover */
+        /* ======================================
+           GOLDEN HEADING TEXT
+        ====================================== */
 
-        .premium-tag-item:hover {
-          transform: translateY(-3px);
-
-          color: #111111;
-
+        .premium-tags-title {
           background: linear-gradient(
             120deg,
-            #d4af37,
+            #fff1b8,
             #f5d779,
-            #c99b32
+            #d4af37,
+            #f8df91
           );
 
-          border-color: #f5d779;
+          color: #e8c76a;
 
-          box-shadow:
-            0 8px 22px rgba(212, 175, 55, 0.22),
-            0 0 15px rgba(212, 175, 55, 0.09);
+          -webkit-background-clip: text;
+          background-clip: text;
+
+          -webkit-text-fill-color: transparent;
         }
 
-        .premium-tag-item:active {
-          transform: scale(0.97);
-        }
+        /* ======================================
+           HEADER GOLDEN LINE
+        ====================================== */
 
-        .premium-tag-item:focus-visible {
-          outline: 2px solid #f5d779;
-          outline-offset: 4px;
-        }
+        .premium-tags-heading-line {
+          position: relative;
 
-        /* Golden Shine Animation */
+          flex: 1;
 
-        .premium-tag-item::before {
-          content: "";
-          position: absolute;
-
-          top: 0;
-          left: -140%;
-
-          width: 65%;
-          height: 100%;
+          height: 1px;
 
           background: linear-gradient(
             90deg,
-            transparent,
-            rgba(255, 255, 255, 0.35),
+            rgba(212,175,55,0.55),
+            rgba(212,175,55,0.15),
             transparent
           );
 
-          transform: skewX(-25deg);
-
-          transition: left 0.75s ease;
-
           pointer-events: none;
-          z-index: -1;
         }
 
-        .premium-tag-item:hover::before {
-          left: 150%;
+        .premium-tags-heading-line::before {
+          content: "";
+
+          position: absolute;
+
+          top: 50%;
+          left: 0;
+
+          width: 7px;
+          height: 7px;
+
+          transform:
+            translateY(-50%)
+            rotate(45deg);
+
+          background: #e8c76a;
+
+          box-shadow:
+            0 0 10px rgba(212,175,55,0.3);
         }
 
-        /* Hashtag Icon */
+        /* ======================================
+           RESPONSIVE TAGS LIST
+        ====================================== */
+
+        .premium-tags-list {
+          position: relative;
+
+          display: flex;
+
+          flex-wrap: wrap;
+
+          align-items: center;
+          justify-content: flex-start;
+
+          width: 100%;
+
+          min-width: 0;
+
+          gap: 11px;
+
+          margin: 0;
+          padding: 0;
+
+          list-style: none;
+        }
+
+        .premium-tag-wrapper {
+          display: flex;
+
+          min-width: 0;
+          max-width: 100%;
+
+          margin: 0;
+          padding: 0;
+        }
+
+        /* ======================================
+           INDIVIDUAL TAG
+        ====================================== */
+
+        .premium-tag-item {
+          position: relative;
+
+          display: inline-flex;
+
+          align-items: center;
+
+          gap: 7px;
+
+          min-width: 0;
+          max-width: 100%;
+
+          min-height: 42px;
+
+          margin: 0;
+
+          padding: 10px 16px;
+
+          border-radius: 10px;
+
+          border: 1px solid
+            rgba(212,175,55,0.18);
+
+          background: linear-gradient(
+            135deg,
+            #1d1c18,
+            #151515
+          );
+
+          color: #d8d8d8;
+
+          font-family: inherit;
+
+          font-size: 14px;
+
+          font-weight: 400;
+
+          line-height: 1.6;
+
+          letter-spacing: 0.1px;
+
+          text-align: left;
+
+          text-decoration: none;
+
+          white-space: normal;
+
+          overflow-wrap: anywhere;
+
+          cursor: pointer;
+
+          touch-action: manipulation;
+
+          -webkit-tap-highlight-color:
+            transparent;
+
+          transition:
+            color 0.25s ease,
+            border-color 0.25s ease,
+            background-color 0.25s ease;
+        }
+
+        /* ======================================
+           GOLDEN HASHTAG
+        ====================================== */
 
         .premium-tag-hash {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
+          display: inline-block;
 
           flex-shrink: 0;
 
           color: #d4af37;
-          font-size: 16px;
+
+          font-size: 15px;
+
           font-weight: 600;
 
-          transition:
-            color 0.3s ease,
-            transform 0.3s ease;
+          line-height: 1.5;
+
+          pointer-events: none;
         }
 
-        .premium-tag-item:hover .premium-tag-hash {
-          color: #111111;
-          transform: scale(1.12);
-        }
-
-        /* Tag Text */
+        /* ======================================
+           ORIGINAL TAG TEXT
+        ====================================== */
 
         .premium-tag-text {
+          display: block;
+
           min-width: 0;
+
+          color: inherit;
+
+          line-height: 1.6;
+
           overflow-wrap: anywhere;
         }
 
-        /* Bottom Decorative Border */
+        /* ======================================
+           DESKTOP HOVER EFFECT
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .premium-tag-item:hover {
+            color: #f5d779;
+
+            border-color:
+              rgba(212,175,55,0.5);
+
+            background: linear-gradient(
+              135deg,
+              #292316,
+              #1b1810
+            );
+          }
+
+          .premium-tag-item:hover
+          .premium-tag-hash {
+            color: #fff0b0;
+          }
+        }
+
+        /* ======================================
+           MOBILE TOUCH FEEDBACK
+        ====================================== */
+
+        .premium-tag-item:active {
+          background: #2a2314;
+
+          border-color:
+            rgba(245,215,121,0.6);
+
+          color: #f5d779;
+        }
+
+        /* ======================================
+           KEYBOARD ACCESSIBILITY
+        ====================================== */
+
+        .premium-tag-item:focus-visible {
+          outline: 2px solid #f5d779;
+
+          outline-offset: 3px;
+        }
+
+        /* ======================================
+           BOTTOM GOLDEN BORDER
+        ====================================== */
 
         .premium-tags-bottom {
           width: 100%;
           height: 1px;
 
-          margin-top: 40px;
+          margin: 32px auto 0;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.6),
-            rgba(212, 175, 55, 0.2),
+            rgba(212,175,55,0.12),
+            rgba(212,175,55,0.6),
+            rgba(212,175,55,0.12),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Tablet Responsive */
+        /* ======================================
+           TABLET RESPONSIVE
+        ====================================== */
 
         @media (max-width: 1024px) {
+
           .premium-tags-section {
-            padding: 50px 18px;
+            padding: 45px 18px;
           }
 
           .premium-tags-container {
-            padding: 35px 28px;
+            padding: 26px;
+
+            border-radius: 19px;
           }
 
           .premium-tags-heading {
-            font-size: 34px;
-          }
-
-          .premium-tags-list {
-            gap: 11px;
-          }
-
-          .premium-tag-item {
-            padding: 10px 16px;
-            font-size: 14px;
-          }
-        }
-
-        /* Mobile Responsive */
-
-        @media (max-width: 767px) {
-          .premium-tags-section {
-            padding: 38px 12px;
-          }
-
-          .premium-tags-container {
-            padding: 26px 16px;
-            border-radius: 18px;
+            font-size: 29px;
           }
 
           .premium-tags-header {
-            justify-content: center;
-            margin-bottom: 28px;
-          }
-
-          .premium-tags-heading {
-            font-size: 30px;
-            gap: 12px;
-          }
-
-          .premium-tags-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            font-size: 22px;
-          }
-
-          .premium-tags-heading-line {
-            display: none;
+            margin-bottom: 24px;
           }
 
           .premium-tags-list {
-            justify-content: center;
             gap: 10px;
           }
 
           .premium-tag-item {
-            padding: 10px 14px;
+            padding: 9px 14px;
+
+            font-size: 14px;
+          }
+        }
+
+        /* ======================================
+           MOBILE RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 767px) {
+
+          .premium-tags-section {
+            padding: 35px 12px;
+          }
+
+          .premium-tags-container {
+            padding: 21px 16px;
+
+            border-radius: 17px;
+          }
+
+          .premium-tags-header {
+            gap: 15px;
+
+            margin-bottom: 21px;
+          }
+
+          .premium-tags-heading {
+            font-size: 27px;
+
+            gap: 10px;
+          }
+
+          .premium-tags-icon {
+            width: 39px;
+            height: 39px;
+
+            border-radius: 11px;
+
+            font-size: 22px;
+          }
+
+          .premium-tags-list {
+            gap: 9px;
+          }
+
+          .premium-tag-item {
+            padding: 9px 12px;
+
+            min-height: 40px;
 
             font-size: 13px;
-            line-height: 1.5;
-            letter-spacing: 0;
 
-            gap: 7px;
-            text-align: center;
+            border-radius: 9px;
+
+            gap: 6px;
           }
 
           .premium-tag-hash {
@@ -561,24 +707,35 @@ const TagsSection = () => {
           }
 
           .premium-tags-bottom {
-            margin-top: 30px;
+            margin-top: 25px;
           }
         }
 
-        /* Small Mobile Devices */
+        /* ======================================
+           SMALL MOBILE RESPONSIVE
+        ====================================== */
 
         @media (max-width: 400px) {
+
           .premium-tags-section {
-            padding: 30px 8px;
+            padding: 30px 9px;
           }
 
           .premium-tags-container {
-            padding: 22px 12px;
+            padding: 18px 12px;
+
             border-radius: 15px;
           }
 
           .premium-tags-heading {
-            font-size: 27px;
+            font-size: 25px;
+          }
+
+          .premium-tags-icon {
+            width: 36px;
+            height: 36px;
+
+            font-size: 20px;
           }
 
           .premium-tags-list {
@@ -586,101 +743,84 @@ const TagsSection = () => {
           }
 
           .premium-tag-item {
-            padding: 9px 12px;
+            padding: 8px 10px;
+
             font-size: 12px;
-            gap: 6px;
+
+            gap: 5px;
+
+            border-radius: 8px;
+          }
+
+          .premium-tag-hash {
+            font-size: 13px;
           }
         }
 
-        /* Reduced Motion Accessibility */
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-tags-section *,
           .premium-tags-section *::before,
           .premium-tags-section *::after {
             animation: none !important;
             transition: none !important;
           }
-
-          .premium-tag-item:hover,
-          .premium-tag-item:active {
-            transform: none;
-          }
         }
+
       `}</style>
 
-      {/* Main Tags Section */}
+      {/* ======================================
+          MAIN TAGS SECTION
+      ====================================== */}
 
       <section
         className="premium-tags-section"
         aria-labelledby="premium-tags-heading"
       >
         <div className="premium-tags-container">
-
           {/* Original Heading */}
 
           <div className="premium-tags-header">
-
-            <h3
-              id="premium-tags-heading"
-              className="premium-tags-heading"
-            >
-              <span
-                className="premium-tags-icon"
-                aria-hidden="true"
-              >
+            <h3 id="premium-tags-heading" className="premium-tags-heading">
+              <span className="premium-tags-icon" aria-hidden="true">
                 ⇛
               </span>
 
-              <span className="premium-tags-title">
-                Tags
-              </span>
+              <span className="premium-tags-title">Tags</span>
             </h3>
 
-            <div
-              className="premium-tags-heading-line"
-              aria-hidden="true"
-            ></div>
-
+            <div className="premium-tags-heading-line" aria-hidden="true" />
           </div>
 
           {/* Original Tags Mapping */}
 
-          <div className="premium-tags-list">
-
+          <ul className="premium-tags-list">
             {tags.map((tag, index) => (
-              <a
-                key={index}
-                href={tag.href || `/${createSlug(tag.text)}`}
-                className="premium-tag-item"
-                rel="nofollow"
-              >
-                {/* Decorative Hashtag */}
-
-                <span
-                  className="premium-tag-hash"
-                  aria-hidden="true"
+              <li key={`${tag.text}-${index}`} className="premium-tag-wrapper">
+                <a
+                  href={tag.href || `/${createSlug(tag.text)}`}
+                  className="premium-tag-item"
+                  rel="nofollow"
                 >
-                  #
-                </span>
+                  <span className="premium-tag-hash" aria-hidden="true">
+                    #
+                  </span>
 
-                {/* Original Tag Text */}
-
-                <span className="premium-tag-text">
-                  {tag.text.charAt(0).toUpperCase() + tag.text.slice(1)}
-                </span>
-              </a>
+                  <span className="premium-tag-text">
+                    {tag.text.charAt(0).toUpperCase() + tag.text.slice(1)}
+                  </span>
+                </a>
+              </li>
             ))}
+          </ul>
 
-          </div>
+          {/* Bottom Golden Border */}
 
-          {/* Premium Bottom Border */}
-
-          <div
-            className="premium-tags-bottom"
-            aria-hidden="true"
-          ></div>
-
+          <div className="premium-tags-bottom" aria-hidden="true" />
         </div>
       </section>
     </>

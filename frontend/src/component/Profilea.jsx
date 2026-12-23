@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+
+import { Link } from "react-router-dom";
+
 import {
   FaHome,
   FaMapMarkerAlt,
@@ -6,502 +9,803 @@ import {
   FaChevronRight,
 } from "react-icons/fa";
 
+// ==========================================
+// ORIGINAL CITIES AND WEBSITE URLS
+// ==========================================
+
+const cities = [
+  {
+    name: "Bangalore",
+    url: "https://bangalore.4uescort.in/",
+  },
+  {
+    name: "Chennai",
+    url: "https://chennai.4uescort.in/",
+  },
+  {
+    name: "Delhi",
+    url: "https://delhi.4uescort.in/",
+  },
+  {
+    name: "Bhubaneshwar",
+    url: "https://bhubaneshwar.4uescort.in/",
+  },
+  {
+    name: "Kolkata",
+    url: "https://kolkata.4uescort.in/",
+  },
+  {
+    name: "Gurgaon",
+    url: "https://gurgaon.4uescort.in/",
+  },
+  {
+    name: "Ranchi",
+    url: "https://ranchi.4uescort.in/",
+  },
+  {
+    name: "Bhopal",
+    url: "https://bhopal.4uescort.in/",
+  },
+  {
+    name: "Raipur",
+    url: "https://raipur.4uescort.in/",
+  },
+  {
+    name: "Noida",
+    url: "https://noida.4uescort.in/",
+  },
+  {
+    name: "Greater Noida",
+    url: "https://greater-noida.4uescort.in/",
+  },
+  {
+    name: "Lucknow",
+    url: "https://lucknow.4uescort.in/",
+  },
+  {
+    name: "patna",
+    url: "https://patna.4uescort.in/",
+  },
+  {
+    name: "Jaipur",
+    url: "https://jaipur.4uescort.in/",
+  },
+  {
+    name: "Chandigarh",
+    url: "https://chandigarh.4uescort.in/",
+  },
+  {
+    name: "Vapi",
+    url: "https://vapi.4uescort.in/",
+  },
+  {
+    name: "Vadodara",
+    url: "https://vadodara.4uescort.in/",
+  },
+  {
+    name: "Mumbai",
+    url: "https://mumbai.4uescort.in/",
+  },
+  {
+    name: "Andheri",
+    url: "https://andheri.4uescort.in/",
+  },
+  {
+    name: "Dadar",
+    url: "https://dadar.4uescort.in/",
+  },
+  {
+    name: "Dheradun",
+    url: "https://dheradun.4uescort.in/",
+  },
+  {
+    name: "Gandhinagar",
+    url: "https://gandhinagar.4uescort.in/",
+  },
+  {
+    name: "Surat",
+    url: "https://surat.4uescort.in/",
+  },
+  {
+    name: "Jaislamer",
+    url: "https://jaislamer.4uescort.in/",
+  },
+  {
+    name: "Rajkot",
+    url: "https://rajkot.4uescort.in/",
+  },
+  {
+    name: "Kota",
+    url: "https://kota.4uescort.in/",
+  },
+  {
+    name: "Mayasore",
+    url: "https://mayasore.4uescort.in/",
+  },
+  {
+    name: "Thiruvnathampuram",
+    url: "https://thiruvnathampuram.4uescort.in/",
+  },
+  {
+    name: "Sikkim",
+    url: "https://sikkim.4uescort.in/",
+  },
+  {
+    name: "Guwahati",
+    url: "https://guwahati.4uescort.in/",
+  },
+  {
+    name: "Shimla",
+    url: "https://shimla.4uescort.in/",
+  },
+  {
+    name: "Amravati",
+    url: "https://amravati.4uescort.in/",
+  },
+  {
+    name: "Assam",
+    url: "https://assam.4uescort.in/",
+  },
+  {
+    name: "Varanasi",
+    url: "https://varanasi.4uescort.in/",
+  },
+];
+
+// ==========================================
+// MAIN LOCATION SELECTOR
+// ==========================================
+
 const LocationSelector = () => {
-  // List of cities with their corresponding URLs
-  const cities = [
-    { name: "Bangalore", url: "https://bangalore.4uescort.in/" },
-    { name: "Chennai", url: "https://chennai.4uescort.in/" },
-    { name: "Delhi", url: "https://delhi.4uescort.in/" },
-    { name: "Bhubaneshwar", url: "https://bhubaneshwar.4uescort.in/" },
-    { name: "Kolkata", url: "https://kolkata.4uescort.in/" },
-    { name: "Gurgaon", url: "https://gurgaon.4uescort.in/" },
-    { name: "Ranchi", url: "https://ranchi.4uescort.in/" },
-    { name: "Bhopal", url: "https://bhopal.4uescort.in/" },
-    { name: "Raipur", url: "https://raipur.4uescort.in/" },
-    { name: "Noida", url: "https://noida.4uescort.in/" },
-    { name: "Greater Noida", url: "https://greater-noida.4uescort.in/" },
-    { name: "Lucknow", url: "https://lucknow.4uescort.in/" },
-    { name: "patna", url: "https://patna.4uescort.in/" },
-    { name: "Jaipur", url: "https://jaipur.4uescort.in/" },
-    { name: "Chandigarh", url: "https://chandigarh.4uescort.in/" },
-    { name: "Vapi", url: "https://vapi.4uescort.in/" },
-    { name: "Vadodara", url: "https://vadodara.4uescort.in/" },
-    { name: "Mumbai", url: "https://mumbai.4uescort.in/" },
-    { name: "Andheri", url: "https://andheri.4uescort.in/" },
-    { name: "Dadar", url: "https://dadar.4uescort.in/" },
-    { name: "Dheradun", url: "https://dheradun.4uescort.in/" },
-    { name: "Gandhinagar", url: "https://gandhinagar.4uescort.in/" },
-    { name: "Surat", url: "https://surat.4uescort.in/" },
-    { name: "Jaislamer", url: "https://jaislamer.4uescort.in/" },
-    { name: "Rajkot", url: "https://rajkot.4uescort.in/" },
-    { name: "Kota", url: "https://kota.4uescort.in/" },
-    { name: "Mayasore", url: "https://mayasore.4uescort.in/" },
-    {
-      name: "Thiruvnathampuram",
-      url: "https://thiruvnathampuram.4uescort.in/",
-    },
-    { name: "Sikkim", url: "https://sikkim.4uescort.in/" },
-    { name: "Guwahati", url: "https://guwahati.4uescort.in/" },
-    { name: "Shimla", url: "https://shimla.4uescort.in/" },
-    { name: "Amravati", url: "https://amravati.4uescort.in/" },
-    { name: "Assam", url: "https://assam.4uescort.in/" },
-    { name: "Varanasi", url: "https://varanasi.4uescort.in/" },
-  ];
+  const [selectedLocation, setSelectedLocation] =
+    useState("");
 
-  // State to manage the selected location name
+  // ========================================
+  // LOCATION CHANGE FUNCTION
+  // ========================================
 
-  const [selectedLocation, setSelectedLocation] = useState("Hyderabad");
+  const handleLocationChange = (event) => {
+    const locationName = event.target.value;
 
-  // Function to handle location click
+    if (!locationName) {
+      setSelectedLocation("");
+      return;
+    }
 
-  const handleLocationClick = (url, locationName) => {
-    setSelectedLocation(locationName);
-    window.location.href = url;
+    const selectedCity = cities.find(
+      (city) => city.name === locationName
+    );
+
+    if (!selectedCity) {
+      return;
+    }
+
+    setSelectedLocation(selectedCity.name);
+
+    window.location.assign(selectedCity.url);
+  };
+
+  // ========================================
+  // HOME CLICK
+  // ========================================
+
+  const handleHomeClick = (event) => {
+    if (
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    setSelectedLocation("");
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
   };
 
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN PREMIUM LOCATION BAR
+        ====================================== */
+
         .premium-location-bar {
           position: relative;
-          isolation: isolate;
+
+          display: block;
+
           width: 100%;
-          margin-bottom: 8px;
+          max-width: 100%;
+
+          margin: 0;
+
           padding: 17px 24px;
 
-          background: linear-gradient(
-            110deg,
-            #080808 0%,
-            #171717 50%,
-            #080808 100%
-          );
+          isolation: isolate;
 
-          border-top: 1px solid rgba(212, 175, 55, 0.18);
-          border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+          box-sizing: border-box;
+
+          background:
+            radial-gradient(
+              ellipse at 15% 50%,
+              rgba(212,175,55,0.055),
+              transparent 50%
+            ),
+            linear-gradient(
+              110deg,
+              #080808 0%,
+              #171717 50%,
+              #080808 100%
+            );
+
+          border-top: 1px solid
+            rgba(212,175,55,0.18);
+
+          border-bottom: 1px solid
+            rgba(212,175,55,0.22);
 
           box-shadow:
-            0 8px 30px rgba(0, 0, 0, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.025);
+            0 5px 20px
+            rgba(0,0,0,0.22),
+            inset 0 1px 0
+            rgba(255,255,255,0.025);
+
+          color: #ffffff;
         }
 
-        .premium-location-bar,
         .premium-location-bar *,
         .premium-location-bar *::before,
         .premium-location-bar *::after {
           box-sizing: border-box;
         }
 
-        /* Golden Background Glow */
+        /* ======================================
+           PREMIUM TOP GOLDEN LINE
+        ====================================== */
 
         .premium-location-bar::before {
           content: "";
+
           position: absolute;
-          inset: 0;
 
-          background: radial-gradient(
-            ellipse at left center,
-            rgba(212, 175, 55, 0.07),
-            transparent 55%
-          );
+          top: 0;
+          left: 15%;
+          right: 15%;
 
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Golden Bottom Border */
-
-        .premium-location-bar::after {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          left: 50%;
-          transform: translateX(-50%);
-
-          width: 85%;
           height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.25),
-            #d4af37,
-            rgba(212, 175, 55, 0.25),
+            rgba(245,215,121,0.4),
             transparent
           );
 
           pointer-events: none;
         }
 
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .location-premium-container {
           position: relative;
+
           width: 100%;
           max-width: 1280px;
+
           margin: 0 auto;
+          padding: 0;
+
+          z-index: 1;
         }
 
         .location-premium-content {
           display: flex;
+
           align-items: center;
           justify-content: space-between;
-          gap: 24px;
+
+          width: 100%;
+
+          gap: 20px;
+
+          margin: 0;
+          padding: 0;
         }
 
-        /* Breadcrumb */
+        /* ======================================
+           LEFT BREADCRUMB
+        ====================================== */
 
         .location-breadcrumb {
           display: flex;
+
           align-items: center;
+
           gap: 14px;
+
           min-width: 0;
+
+          margin: 0;
+          padding: 0;
         }
 
-        /* Premium Home Icon */
+        /* ======================================
+           CLICKABLE HOME LINK
+        ====================================== */
+
+        .location-home-link {
+          display: inline-flex;
+
+          align-items: center;
+
+          gap: 13px;
+
+          flex-shrink: 0;
+
+          margin: 0;
+          padding: 0;
+
+          color: #e5e5e5;
+
+          text-decoration: none;
+
+          cursor: pointer;
+
+          touch-action: manipulation;
+
+          -webkit-tap-highlight-color:
+            transparent;
+        }
+
+        /* ======================================
+           GOLDEN HOME ICON
+        ====================================== */
 
         .location-home-icon {
           position: relative;
 
           display: flex;
+
           align-items: center;
           justify-content: center;
-          flex-shrink: 0;
 
           width: 48px;
           height: 48px;
+
+          flex-shrink: 0;
+
           border-radius: 14px;
 
-          color: #f5d779;
+          border: 1px solid
+            rgba(212,175,55,0.28);
 
           background: linear-gradient(
             135deg,
-            rgba(212, 175, 55, 0.18),
-            rgba(212, 175, 55, 0.04)
+            rgba(212,175,55,0.17),
+            rgba(212,175,55,0.045)
           );
 
-          border: 1px solid rgba(212, 175, 55, 0.3);
+          color: #f5d779;
 
           box-shadow:
-            0 4px 15px rgba(212, 175, 55, 0.06),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            inset 0 1px 0
+            rgba(255,255,255,0.05),
+            0 4px 12px
+            rgba(0,0,0,0.2);
 
-          transition: all 0.35s ease;
+          transition:
+            background-color 0.25s ease,
+            border-color 0.25s ease,
+            color 0.25s ease;
         }
 
         .location-home-icon svg {
-          width: 23px;
-          height: 23px;
-          transition: transform 0.35s ease;
+          display: block;
+
+          width: 22px;
+          height: 22px;
+
+          flex-shrink: 0;
+
+          pointer-events: none;
         }
 
-        .location-home-icon:hover {
-          color: #111111;
-
-          background: linear-gradient(
-            135deg,
-            #fff0b3,
-            #d4af37
-          );
-
-          border-color: #f5d779;
-
-          transform: translateY(-3px);
-
-          box-shadow:
-            0 6px 22px rgba(212, 175, 55, 0.25);
-        }
-
-        .location-home-icon:hover svg {
-          transform: scale(1.08);
-        }
-
-        /* Breadcrumb Text */
-
-        .location-breadcrumb-text {
-          display: flex;
-          align-items: center;
-          gap: 13px;
-          min-width: 0;
-        }
+        /* ======================================
+           ORIGINAL HOME TEXT
+        ====================================== */
 
         .location-home-text {
+          display: inline-block;
+
           color: #e5e5e5;
+
           font-size: 15px;
+
           font-weight: 500;
-          letter-spacing: 0.3px;
 
-          transition: color 0.3s ease;
+          line-height: 1.5;
+
+          letter-spacing: 0.15px;
+
+          white-space: nowrap;
+
+          transition: color 0.25s ease;
         }
 
-        .location-home-text:hover {
-          color: #f5d779;
-        }
-
-        /* Breadcrumb Arrow */
+        /* ======================================
+           BREADCRUMB ARROW
+        ====================================== */
 
         .location-breadcrumb-arrow {
-          display: flex;
+          display: inline-flex;
+
           align-items: center;
           justify-content: center;
 
-          color: #888888;
-          font-size: 10px;
           flex-shrink: 0;
+
+          color: #8d805d;
+
+          pointer-events: none;
         }
 
-        /* Selected Location */
+        .location-breadcrumb-arrow svg {
+          display: block;
+
+          width: 11px;
+          height: 11px;
+        }
+
+        /* ======================================
+           CURRENT LOCATION BADGE
+        ====================================== */
 
         .location-current-city {
+          position: relative;
+
           display: inline-flex;
+
           align-items: center;
+          justify-content: center;
+
           gap: 8px;
 
-          padding: 8px 16px;
+          min-width: 0;
+
+          padding: 10px 16px;
+
           border-radius: 50px;
 
+          border: 1px solid
+            rgba(212,175,55,0.22);
+
+          background: linear-gradient(
+            135deg,
+            rgba(212,175,55,0.13),
+            rgba(212,175,55,0.035)
+          );
+
           color: #f5d779;
-          font-size: 14px;
-          font-weight: 600;
-          letter-spacing: 0.4px;
-
-          background: rgba(212, 175, 55, 0.08);
-
-          border: 1px solid rgba(212, 175, 55, 0.24);
-
-          transition:
-            background-color 0.35s ease,
-            border-color 0.35s ease,
-            box-shadow 0.35s ease;
-        }
-
-        .location-current-city:hover {
-          background: rgba(212, 175, 55, 0.15);
-          border-color: rgba(212, 175, 55, 0.5);
 
           box-shadow:
-            0 4px 18px rgba(212, 175, 55, 0.08);
+            inset 0 1px 0
+            rgba(255,255,255,0.025);
         }
 
         .location-current-city svg {
-          color: #d4af37;
-          font-size: 13px;
+          display: block;
+
+          width: 15px;
+          height: 15px;
+
           flex-shrink: 0;
+
+          color: #e8c76a;
+
+          pointer-events: none;
         }
 
         .location-current-name {
-          overflow-wrap: anywhere;
+          display: block;
+
+          min-width: 0;
+
+          color: #f5d779;
+
+          font-size: 15px;
+
+          font-weight: 600;
+
+          line-height: 1.5;
+
+          letter-spacing: 0.2px;
+
+          white-space: nowrap;
         }
 
-        /* Premium Dropdown Wrapper */
+        /* ======================================
+           LOCATION SELECT WRAPPER
+        ====================================== */
 
         .location-select-wrapper {
           position: relative;
 
           display: flex;
+
           align-items: center;
 
-          width: 255px;
+          width: 245px;
+
           max-width: 100%;
+
+          min-width: 0;
+
           flex-shrink: 0;
+
+          margin: 0;
+          padding: 0;
 
           border-radius: 14px;
 
+          border: 1px solid
+            rgba(212,175,55,0.36);
+
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.07),
-            rgba(255, 255, 255, 0.025)
+            #201c12,
+            #161510,
+            #111111
           );
 
-          border: 1px solid rgba(212, 175, 55, 0.38);
-
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-
           box-shadow:
-            0 5px 20px rgba(0, 0, 0, 0.25),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            0 5px 18px
+            rgba(0,0,0,0.25),
+            inset 0 1px 0
+            rgba(255,255,255,0.045);
 
           transition:
-            border-color 0.35s ease,
-            box-shadow 0.35s ease,
-            background-color 0.35s ease;
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
         }
 
-        .location-select-wrapper:hover {
-          border-color: #d4af37;
-
-          box-shadow:
-            0 8px 25px rgba(0, 0, 0, 0.35),
-            0 0 18px rgba(212, 175, 55, 0.1);
-        }
-
-        .location-select-wrapper:focus-within {
-          border-color: #f5d779;
-
-          box-shadow:
-            0 0 0 3px rgba(212, 175, 55, 0.15),
-            0 8px 25px rgba(0, 0, 0, 0.35);
-        }
-
-        /* Dropdown Location Icon */
+        /* ======================================
+           DROPDOWN LOCATION PIN
+        ====================================== */
 
         .location-select-pin {
           position: absolute;
-          left: 17px;
+
           top: 50%;
+          left: 17px;
+
           transform: translateY(-50%);
 
           display: flex;
+
           align-items: center;
           justify-content: center;
 
-          color: #f5d779;
-          font-size: 17px;
+          color: #e8c76a;
 
           pointer-events: none;
 
-          transition: color 0.3s ease;
+          z-index: 2;
         }
 
-        /* Native Select */
+        .location-select-pin svg {
+          display: block;
+
+          width: 17px;
+          height: 17px;
+        }
+
+        /* ======================================
+           NATIVE LOCATION DROPDOWN
+        ====================================== */
 
         .location-premium-select {
-          appearance: none;
-          -webkit-appearance: none;
-          -moz-appearance: none;
+          position: relative;
 
           display: block;
 
           width: 100%;
+
           min-width: 0;
-          min-height: 50px;
 
-          padding: 14px 45px 14px 45px;
+          height: 52px;
 
-          color: #f5d779;
-          background: transparent;
+          margin: 0;
+
+          padding: 0 44px 0 45px;
+
+          appearance: none;
+
+          -webkit-appearance: none;
+          -moz-appearance: none;
 
           border: none;
+
           border-radius: 14px;
+
           outline: none;
 
+          background: transparent;
+
+          color: #f5d779;
+
           font-family: inherit;
-          font-size: 14px;
-          font-weight: 500;
-          line-height: 1.5;
-          letter-spacing: 0.3px;
+
+          font-size: 15px;
+
+          font-weight: 600;
+
+          line-height: normal;
+
+          letter-spacing: 0.1px;
 
           cursor: pointer;
 
-          text-overflow: ellipsis;
-          white-space: nowrap;
+          touch-action: manipulation;
 
           color-scheme: dark;
 
-          transition: color 0.3s ease;
+          text-overflow: ellipsis;
+
+          -webkit-tap-highlight-color:
+            transparent;
         }
 
-        .location-premium-select:hover {
-          color: #fff0b3;
-        }
-
-        /* Dropdown Options */
+        /* ======================================
+           DROPDOWN OPTIONS
+        ====================================== */
 
         .location-premium-select option {
-          background-color: #151515;
+          background: #111111;
+
           color: #eeeeee;
 
-          font-size: 14px;
-          font-weight: 500;
+          font-family: inherit;
+
+          font-size: 15px;
+
+          font-weight: 400;
 
           padding: 12px;
         }
 
         .location-premium-select option:checked {
-          background-color: #d4af37;
-          color: #111111;
+          background: #302713;
+
+          color: #f5d779;
         }
 
-        /* Dropdown Arrow */
+        /* ======================================
+           PREMIUM DROPDOWN ARROW
+        ====================================== */
 
         .location-select-arrow {
           position: absolute;
+
           top: 50%;
           right: 16px;
 
           transform: translateY(-50%);
 
           display: flex;
+
           align-items: center;
           justify-content: center;
 
-          color: #f5d779;
-          font-size: 13px;
+          color: #e8c76a;
 
           pointer-events: none;
+
+          z-index: 2;
         }
 
         .location-select-arrow svg {
-          transition: transform 0.35s ease;
+          display: block;
+
+          width: 13px;
+          height: 13px;
         }
 
-        .location-select-wrapper:hover
-        .location-select-arrow svg {
-          transform: translateY(2px);
+        /* ======================================
+           DROPDOWN FOCUS
+        ====================================== */
+
+        .location-select-wrapper:focus-within {
+          border-color:
+            rgba(245,215,121,0.8);
+
+          box-shadow:
+            0 0 0 3px
+            rgba(212,175,55,0.1),
+            0 5px 20px
+            rgba(0,0,0,0.3);
         }
 
-        /* Tablet Responsive */
+        /* ======================================
+           KEYBOARD ACCESSIBILITY
+        ====================================== */
+
+        .location-home-link:focus-visible {
+          outline: 2px solid #f5d779;
+
+          outline-offset: 5px;
+
+          border-radius: 12px;
+        }
+
+        /* ======================================
+           DESKTOP HOVER EFFECT
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .location-home-link:hover
+          .location-home-icon {
+            background: rgba(212,175,55,0.2);
+
+            border-color:
+              rgba(212,175,55,0.5);
+
+            color: #fff0b5;
+          }
+
+          .location-home-link:hover
+          .location-home-text {
+            color: #f5d779;
+          }
+
+          .location-select-wrapper:hover {
+            border-color:
+              rgba(245,215,121,0.65);
+
+            box-shadow:
+              0 6px 22px
+              rgba(0,0,0,0.32),
+              0 0 15px
+              rgba(212,175,55,0.06);
+          }
+        }
+
+        /* ======================================
+           TABLET RESPONSIVE
+        ====================================== */
 
         @media (max-width: 1024px) {
+
           .premium-location-bar {
             padding: 15px 20px;
+          }
+
+          .location-premium-content {
+            gap: 16px;
+          }
+
+          .location-breadcrumb {
+            gap: 12px;
+          }
+
+          .location-home-link {
+            gap: 11px;
           }
 
           .location-home-icon {
             width: 44px;
             height: 44px;
+
             border-radius: 12px;
-          }
-
-          .location-home-icon svg {
-            width: 21px;
-            height: 21px;
-          }
-
-          .location-select-wrapper {
-            width: 230px;
-          }
-
-          .location-premium-select {
-            min-height: 47px;
-          }
-        }
-
-        /* Mobile Responsive */
-
-        @media (max-width: 768px) {
-          .premium-location-bar {
-            padding: 14px 15px;
-          }
-
-          .location-premium-content {
-            gap: 14px;
-          }
-
-          .location-breadcrumb {
-            gap: 10px;
-          }
-
-          .location-breadcrumb-text {
-            gap: 9px;
-          }
-
-          .location-home-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
           }
 
           .location-home-icon svg {
@@ -510,67 +814,55 @@ const LocationSelector = () => {
           }
 
           .location-home-text {
-            font-size: 13px;
-          }
-
-          .location-breadcrumb-arrow {
-            font-size: 9px;
-          }
-
-          .location-current-city {
-            padding: 7px 11px;
-            font-size: 13px;
-            gap: 6px;
-          }
-
-          .location-current-city svg {
-            font-size: 11px;
-          }
-
-          .location-select-wrapper {
-            width: 190px;
-            border-radius: 12px;
-          }
-
-          .location-premium-select {
-            min-height: 44px;
-            padding: 12px 33px 12px 36px;
-
-            font-size: 13px;
-            border-radius: 12px;
-            letter-spacing: 0;
-          }
-
-          .location-select-pin {
-            left: 12px;
             font-size: 14px;
           }
 
-          .location-select-arrow {
-            right: 12px;
-            font-size: 11px;
+          .location-current-name {
+            font-size: 14px;
+          }
+
+          .location-current-city {
+            padding: 9px 14px;
+          }
+
+          .location-select-wrapper {
+            width: 220px;
+          }
+
+          .location-premium-select {
+            height: 48px;
+
+            font-size: 14px;
           }
         }
 
-        /* Small Mobile Responsive */
+        /* ======================================
+           MOBILE RESPONSIVE
+        ====================================== */
 
-        @media (max-width: 500px) {
+        @media (max-width: 768px) {
+
           .premium-location-bar {
-            padding: 12px;
+            padding: 13px 15px;
           }
 
           .location-premium-content {
-            gap: 10px;
+            gap: 12px;
           }
 
           .location-breadcrumb {
+            gap: 9px;
+          }
+
+          .location-home-link {
             gap: 8px;
           }
 
           .location-home-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 39px;
+            height: 39px;
+
+            border-radius: 11px;
           }
 
           .location-home-icon svg {
@@ -578,56 +870,179 @@ const LocationSelector = () => {
             height: 18px;
           }
 
-          .location-breadcrumb-text {
+          .location-home-text {
+            font-size: 13px;
+          }
+
+          .location-breadcrumb-arrow svg {
+            width: 9px;
+            height: 9px;
+          }
+
+          .location-current-city {
+            gap: 6px;
+
+            padding: 8px 11px;
+          }
+
+          .location-current-city svg {
+            width: 13px;
+            height: 13px;
+          }
+
+          .location-current-name {
+            font-size: 13px;
+          }
+
+          .location-select-wrapper {
+            width: 190px;
+
+            border-radius: 12px;
+          }
+
+          .location-premium-select {
+            height: 45px;
+
+            padding: 0 33px 0 36px;
+
+            font-size: 13px;
+
+            border-radius: 12px;
+          }
+
+          .location-select-pin {
+            left: 13px;
+          }
+
+          .location-select-pin svg {
+            width: 15px;
+            height: 15px;
+          }
+
+          .location-select-arrow {
+            right: 12px;
+          }
+
+          .location-select-arrow svg {
+            width: 11px;
+            height: 11px;
+          }
+        }
+
+        /* ======================================
+           SMALL MOBILE RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 500px) {
+
+          .premium-location-bar {
+            padding: 12px 10px;
+          }
+
+          .location-premium-content {
+            gap: 8px;
+          }
+
+          .location-breadcrumb {
             gap: 7px;
+          }
+
+          .location-home-link {
+            gap: 6px;
+          }
+
+          .location-home-icon {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 10px;
+          }
+
+          .location-home-icon svg {
+            width: 16px;
+            height: 16px;
           }
 
           .location-home-text {
             font-size: 12px;
           }
 
+          .location-breadcrumb-arrow svg {
+            width: 8px;
+            height: 8px;
+          }
+
           .location-current-city {
-            padding: 6px 9px;
-            font-size: 12px;
-            letter-spacing: 0;
+            gap: 5px;
+
+            padding: 7px 9px;
           }
 
           .location-current-city svg {
-            display: none;
+            width: 11px;
+            height: 11px;
+          }
+
+          .location-current-name {
+            font-size: 12px;
           }
 
           .location-select-wrapper {
             width: 155px;
+
             border-radius: 11px;
           }
 
           .location-premium-select {
-            padding: 11px 27px 11px 28px;
+            height: 42px;
+
+            padding: 0 26px 0 29px;
+
             font-size: 12px;
-            min-height: 42px;
+
+            letter-spacing: 0;
+
+            border-radius: 11px;
           }
 
           .location-select-pin {
             left: 10px;
-            font-size: 12px;
+          }
+
+          .location-select-pin svg {
+            width: 13px;
+            height: 13px;
           }
 
           .location-select-arrow {
             right: 10px;
-            font-size: 10px;
+          }
+
+          .location-select-arrow svg {
+            width: 10px;
+            height: 10px;
           }
         }
 
-        /* Extra Small Mobile */
+        /* ======================================
+           EXTRA SMALL MOBILE
+        ====================================== */
 
-        @media (max-width: 370px) {
+        @media (max-width: 390px) {
+
+          .premium-location-bar {
+            padding: 11px 9px;
+          }
+
           .location-premium-content {
-            flex-direction: column;
-            align-items: stretch;
+            flex-wrap: wrap;
+
             gap: 12px;
           }
 
           .location-breadcrumb {
+            width: 100%;
+
             justify-content: flex-start;
           }
 
@@ -636,28 +1051,38 @@ const LocationSelector = () => {
           }
 
           .location-premium-select {
+            height: 45px;
+
             font-size: 14px;
-            padding: 12px 38px;
+
+            padding: 0 38px;
           }
 
           .location-select-pin {
             left: 14px;
-            font-size: 15px;
+          }
+
+          .location-select-pin svg {
+            width: 15px;
+            height: 15px;
           }
 
           .location-select-arrow {
-            right: 14px;
-            font-size: 12px;
+            right: 15px;
           }
 
-          .location-current-city svg {
-            display: block;
+          .location-select-arrow svg {
+            width: 12px;
+            height: 12px;
           }
         }
 
-        /* Accessibility */
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-location-bar *,
           .premium-location-bar *::before,
           .premium-location-bar *::after {
@@ -665,9 +1090,12 @@ const LocationSelector = () => {
             transition: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Premium Location Bar */}
+      {/* ======================================
+          MAIN LOCATION BAR
+      ====================================== */}
 
       <div className="premium-location-bar">
 
@@ -675,86 +1103,87 @@ const LocationSelector = () => {
 
           <div className="location-premium-content">
 
-            {/* Left Side Breadcrumb */}
+            {/* ==================================
+                LEFT SIDE BREADCRUMB
+            ================================== */}
 
-            <div className="location-breadcrumb">
+            <nav
+              className="location-breadcrumb"
+              aria-label="Breadcrumb"
+            >
 
-              {/* Premium Home Logo */}
+              {/* Clickable Home Button */}
 
-              <div className="location-home-icon">
-                <FaHome aria-hidden="true" />
-              </div>
-
-              {/* Home and Current City */}
-
-              <div className="location-breadcrumb-text">
+              <Link
+                to="/"
+                className="location-home-link"
+                onClick={handleHomeClick}
+              >
+                <span className="location-home-icon">
+                  <FaHome aria-hidden="true" />
+                </span>
 
                 <span className="location-home-text">
                   Home
                 </span>
+              </Link>
 
-                <span
-                  className="location-breadcrumb-arrow"
-                  aria-hidden="true"
-                >
-                  <FaChevronRight />
+              {/* Breadcrumb Arrow */}
+
+              <span
+                className="location-breadcrumb-arrow"
+                aria-hidden="true"
+              >
+                <FaChevronRight />
+              </span>
+
+              {/* Current Location */}
+
+              <span
+                className="location-current-city"
+                aria-current="page"
+              >
+                <FaMapMarkerAlt aria-hidden="true" />
+
+                <span className="location-current-name">
+                  Hyderabad
                 </span>
+              </span>
 
-                <span className="location-current-city">
+            </nav>
 
-                  <FaMapMarkerAlt aria-hidden="true" />
-
-                  <span className="location-current-name">
-                    {selectedLocation}
-                  </span>
-
-                </span>
-
-              </div>
-
-            </div>
-
-            {/* Right Side Location Dropdown */}
+            {/* ==================================
+                RIGHT SIDE LOCATION DROPDOWN
+            ================================== */}
 
             <div className="location-select-wrapper">
 
               {/* Location Pin Icon */}
 
-              <div
+              <span
                 className="location-select-pin"
                 aria-hidden="true"
               >
                 <FaMapMarkerAlt />
-              </div>
+              </span>
 
-              {/* Original Select Location Functionality */}
+              {/* Original Location Dropdown */}
 
               <select
                 id="location-selector"
                 name="location"
                 aria-label="Select Location"
                 className="location-premium-select"
-                defaultValue=""
-                onChange={(e) => {
-                  const selectedCity = cities.find(
-                    (city) => city.name === e.target.value
-                  );
-
-                  if (selectedCity) {
-                    handleLocationClick(
-                      selectedCity.url,
-                      selectedCity.name
-                    );
-                  }
-                }}
+                value={selectedLocation}
+                onChange={handleLocationChange}
               >
                 <option value="">
                   Select Location
                 </option>
 
-                {cities.map((city, index) => (
+                {cities.map((city) => (
                   <option
-                    key={index}
+                    key={city.url}
                     value={city.name}
                   >
                     {city.name}
@@ -762,20 +1191,21 @@ const LocationSelector = () => {
                 ))}
               </select>
 
-              {/* Premium Dropdown Arrow */}
+              {/* Dropdown Arrow */}
 
-              <div
+              <span
                 className="location-select-arrow"
                 aria-hidden="true"
               >
                 <FaChevronDown />
-              </div>
+              </span>
 
             </div>
 
           </div>
 
         </div>
+
       </div>
     </>
   );

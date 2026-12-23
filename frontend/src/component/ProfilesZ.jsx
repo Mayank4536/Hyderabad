@@ -1,6 +1,10 @@
 import React from "react";
+
 import ProfileCard from "./ProfileCard";
-import { assets } from "../assets/assets";
+
+// ==========================================
+// ORIGINAL PROFILE IMAGES
+// ==========================================
 
 import image1 from "../assets/image1.jpg";
 import image2 from "../assets/image2.jpg";
@@ -10,8 +14,13 @@ import image5 from "../assets/image5.jpg";
 import image6 from "../assets/image6.jpg";
 import image7 from "../assets/image7.jpg";
 
+// ==========================================
+// ORIGINAL PROFILE DATA
+// ==========================================
+
 const profilesData = [
   {
+    id: 1,
     image: image1,
     name: "Priya Sharma",
     age: 22,
@@ -20,6 +29,7 @@ const profilesData = [
     callLink: "tel:+919155740236",
   },
   {
+    id: 2,
     image: image2,
     name: "Anjali Reddy",
     age: 25,
@@ -28,6 +38,7 @@ const profilesData = [
     callLink: "tel:+919155740236",
   },
   {
+    id: 3,
     image: image3,
     name: "Sneha Kapoor",
     age: 23,
@@ -36,6 +47,7 @@ const profilesData = [
     callLink: "tel:+919155740236",
   },
   {
+    id: 4,
     image: image4,
     name: "Kavya Singh",
     age: 24,
@@ -44,6 +56,7 @@ const profilesData = [
     callLink: "tel:+919155740236",
   },
   {
+    id: 5,
     image: image5,
     name: "Riya Patel",
     age: 21,
@@ -52,6 +65,7 @@ const profilesData = [
     callLink: "tel:+919155740236",
   },
   {
+    id: 6,
     image: image6,
     name: "Neha Gupta",
     age: 26,
@@ -60,6 +74,7 @@ const profilesData = [
     callLink: "tel:+919155740236",
   },
   {
+    id: 7,
     image: image7,
     name: "Aisha Khan",
     age: 23,
@@ -69,477 +84,532 @@ const profilesData = [
   },
 ];
 
+// ==========================================
+// MAIN FEATURED PROFILE COMPONENT
+// ==========================================
+
 const ProfileZ = () => {
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN PROFILE SECTION
+        ====================================== */
+
         .premium-profilez {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
+
+          display: block;
 
           width: 100%;
-          min-height: 100vh;
+          max-width: 100%;
 
-          padding: 75px 20px;
+          margin: 0;
+          padding: 70px 20px;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #101010 45%,
-            #080808 75%,
-            #050505 100%
-          );
+          isolation: isolate;
+
+          box-sizing: border-box;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.075),
+              transparent 60%
+            ),
+            radial-gradient(
+              ellipse at 50% 100%,
+              rgba(212,175,55,0.035),
+              transparent 50%
+            ),
+            linear-gradient(
+              180deg,
+              #050505 0%,
+              #101010 50%,
+              #050505 100%
+            );
+
+          color: #ffffff;
         }
 
-        .premium-profilez,
         .premium-profilez *,
         .premium-profilez *::before,
         .premium-profilez *::after {
           box-sizing: border-box;
         }
 
-        /* Golden Background Glow */
-
-        .premium-profilez::before {
-          content: "";
-          position: absolute;
-          top: -300px;
-          left: -250px;
-
-          width: 750px;
-          height: 750px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.12),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-profilez::after {
-          content: "";
-          position: absolute;
-          bottom: -300px;
-          right: -250px;
-
-          width: 750px;
-          height: 750px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.10),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Center Golden Glow */
-
-        .profilez-center-glow {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-
-          transform: translate(-50%, -50%);
-
-          width: 100%;
-          max-width: 1000px;
-          height: 650px;
-
-          background: radial-gradient(
-            ellipse,
-            rgba(212, 175, 55, 0.045),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Golden Top Border */
+        /* ======================================
+           PREMIUM TOP GOLDEN BORDER
+        ====================================== */
 
         .profilez-top-border {
           position: absolute;
+
           top: 0;
-          left: 50%;
+          left: 0;
 
-          transform: translateX(-50%);
-
-          width: 85%;
+          width: 100%;
           height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.25),
-            #d4af37,
-            rgba(212, 175, 55, 0.25),
+            rgba(212,175,55,0.15),
+            rgba(245,215,121,0.65),
+            rgba(212,175,55,0.15),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .profilez-container {
           position: relative;
+
           width: 100%;
           max-width: 1280px;
 
           margin: 0 auto;
+          padding: 0;
+
           z-index: 1;
         }
 
-        /* Premium Header */
+        /* ======================================
+           PREMIUM HEADER
+        ====================================== */
 
         .profilez-header {
+          position: relative;
+
+          display: flex;
+
+          flex-direction: column;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 100%;
+
+          margin: 0 auto 42px;
+
+          padding: 0;
+
           text-align: center;
-          margin-bottom: 50px;
-
-          animation: profilezFadeUp 0.8s ease both;
         }
 
-        @keyframes profilezFadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        /* Premium Crown Badge */
+        /* ======================================
+           PREMIUM CROWN BADGE
+        ====================================== */
 
         .profilez-badge {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
-          gap: 12px;
 
-          padding: 11px 24px;
-          margin-bottom: 24px;
+          gap: 10px;
 
-          color: #f5d779;
+          padding: 11px 22px;
+
+          margin-bottom: 22px;
+
+          border-radius: 50px;
+
+          border: 1px solid
+            rgba(212,175,55,0.28);
+
+          background: linear-gradient(
+            135deg,
+            rgba(212,175,55,0.13),
+            rgba(212,175,55,0.035)
+          );
+
+          color: #efd17a;
 
           font-size: 11px;
           font-weight: 600;
-          letter-spacing: 3px;
+
+          line-height: 1.5;
+
+          letter-spacing: 2.2px;
+
           text-transform: uppercase;
 
-          background: rgba(212, 175, 55, 0.075);
-
-          border: 1px solid rgba(212, 175, 55, 0.3);
-          border-radius: 50px;
-
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-
           box-shadow:
-            0 5px 18px rgba(212, 175, 55, 0.05);
+            inset 0 1px 0
+            rgba(255,255,255,0.04),
+            0 5px 18px
+            rgba(0,0,0,0.15);
         }
 
         .profilez-badge svg {
-          color: #f5d779;
+          display: block;
+
+          width: 18px;
+          height: 18px;
+
           flex-shrink: 0;
 
-          animation: profilezSparkle 3s ease-in-out infinite;
+          color: #f5d779;
+
+          pointer-events: none;
         }
 
-        @keyframes profilezSparkle {
-          0%, 100% {
-            opacity: 0.65;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-
-        /* Premium Heading */
+        /* ======================================
+           ORIGINAL FEATURED HEADING
+        ====================================== */
 
         .profilez-heading {
-          position: relative;
+          display: block;
 
-          margin: 0;
+          width: 100%;
 
-          color: #ffffff;
+          margin: 0 auto;
+          padding: 0;
 
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(35px, 4.5vw, 60px);
+          color: #f6f2e9;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: clamp(34px, 4vw, 54px);
+
           font-weight: 500;
+
           line-height: 1.3;
-          letter-spacing: -1px;
+
+          letter-spacing: -0.8px;
 
           text-align: center;
+
           text-wrap: balance;
+
+          overflow-wrap: break-word;
         }
 
-        /* Golden Gradient Text */
-
-        .profilez-gold-text {
-          background: linear-gradient(
-            110deg,
-            #b98a27,
-            #f5d779,
-            #fff0b3,
-            #d4af37,
-            #f5d779
-          );
-
-          background-size: 200% auto;
-
-          background-clip: text;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-
-          animation: profilezGoldShine 7s linear infinite;
-        }
-
-        @keyframes profilezGoldShine {
-          from {
-            background-position: 0% center;
-          }
-
-          to {
-            background-position: 200% center;
-          }
-        }
-
-        /* Heading Emoji */
+        /* ======================================
+           ORIGINAL HEADING EMOJI
+        ====================================== */
 
         .profilez-emoji {
           display: inline-block;
-          margin-right: 10px;
-          font-size: 0.8em;
 
-          filter: drop-shadow(
-            0 0 12px rgba(212, 175, 55, 0.25)
-          );
+          margin-right: 8px;
+
+          font-size: 0.75em;
+
+          vertical-align: middle;
+
+          line-height: 1;
         }
 
-        /* Premium Golden Divider */
+        /* ======================================
+           GOLDEN HEADING TEXT
+        ====================================== */
+
+        .profilez-gold-text {
+          background: linear-gradient(
+            120deg,
+            #fff1b8 0%,
+            #f5d779 28%,
+            #d4af37 55%,
+            #f8df91 85%,
+            #fff0ad 100%
+          );
+
+          color: #e8c76a;
+
+          -webkit-background-clip: text;
+          background-clip: text;
+
+          -webkit-text-fill-color: transparent;
+        }
+
+        /* ======================================
+           PREMIUM GOLDEN DIVIDER
+        ====================================== */
 
         .profilez-divider {
           display: flex;
+
           align-items: center;
           justify-content: center;
 
+          width: 100%;
+
           gap: 14px;
-          margin-top: 25px;
+
+          margin: 26px auto 0;
+
+          pointer-events: none;
+        }
+
+        .profilez-divider-left,
+        .profilez-divider-right {
+          width: 95px;
+          height: 1px;
         }
 
         .profilez-divider-left {
-          width: 130px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
             transparent,
-            #d4af37
+            rgba(212,175,55,0.85)
           );
         }
 
         .profilez-divider-right {
-          width: 130px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
-            #d4af37,
+            rgba(212,175,55,0.85),
             transparent
           );
         }
 
         .profilez-divider-diamond {
-          width: 9px;
-          height: 9px;
+          width: 10px;
+          height: 10px;
 
-          background: #f5d779;
+          flex-shrink: 0;
+
           transform: rotate(45deg);
 
+          background: linear-gradient(
+            135deg,
+            #fff0b0,
+            #d4af37
+          );
+
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.65);
+            0 0 12px
+            rgba(212,175,55,0.4);
         }
 
-        /* Premium Profile Grid */
+        /* ======================================
+           ORIGINAL PROFILE GRID
+        ====================================== */
 
         .profilez-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          --profilez-gap: 12px;
 
-          column-gap: 16px;
-          row-gap: 28px;
+          display: flex;
+
+          flex-wrap: wrap;
+
+          justify-content: center;
+          align-items: stretch;
+
+          gap: var(--profilez-gap);
 
           width: 100%;
-          margin: 0 auto;
 
-          align-items: stretch;
+          margin: 0 auto;
+          padding: 0;
+
+          list-style: none;
         }
 
-        /* Individual Profile Wrapper */
+        /* ======================================
+           DESKTOP FOUR PROFILE LAYOUT
+        ====================================== */
 
         .profilez-item {
           position: relative;
 
-          width: 100%;
+          display: flex;
+
+          flex-direction: column;
+
+          flex: 0 0 calc(
+            (100% - (3 * var(--profilez-gap))) / 4
+          );
+
           min-width: 0;
-          height: 100%;
 
-          animation: profilezCardEntry 0.65s
-            cubic-bezier(0.22, 1, 0.36, 1) both;
+          margin: 0;
+          padding: 0;
         }
 
-        @keyframes profilezCardEntry {
-          from {
-            opacity: 0;
-            transform: translateY(35px) scale(0.97);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        /* Profile Hover Layer */
-
-        .profilez-item:hover {
-          z-index: 2;
-        }
-
-        .profilez-item:focus-within {
-          z-index: 2;
-        }
-
-        /* Equal Height Profile Cards */
+        /* ======================================
+           PROFILE CARD ALIGNMENT
+        ====================================== */
 
         .profilez-item > .premium-profile-wrapper {
+          display: flex;
+
+          flex-direction: column;
+
           width: 100%;
+          min-width: 0;
+
           height: 100%;
+
+          flex: 1;
         }
 
         .profilez-item .premium-profile-card {
+          width: 100%;
           height: 100%;
+
+          min-width: 0;
+
+          flex: 1;
         }
 
-        /* Bottom Golden Border */
+        /* ======================================
+           PROFILE IMAGE ALIGNMENT
+        ====================================== */
+
+        .profilez-item
+        .premium-profile-image-wrapper {
+          width: 100%;
+
+          aspect-ratio: 3 / 4;
+
+          flex-shrink: 0;
+        }
+
+        .profilez-item
+        .premium-profile-image {
+          display: block;
+
+          width: 100%;
+          height: 100%;
+
+          object-fit: cover;
+
+          object-position: center top;
+        }
+
+        /* ======================================
+           PROFILE DETAILS ALIGNMENT
+        ====================================== */
+
+        .profilez-item
+        .premium-profile-details {
+          flex: 1;
+
+          min-width: 0;
+        }
+
+        .profilez-item
+        .premium-profile-actions {
+          margin-top: auto;
+        }
+
+        /* ======================================
+           BOTTOM GOLDEN BORDER
+        ====================================== */
 
         .profilez-bottom-border {
+          position: relative;
+
           width: 100%;
           height: 1px;
 
-          margin-top: 60px;
+          margin: 48px auto 0;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.65),
-            rgba(212, 175, 55, 0.2),
+            rgba(212,175,55,0.12),
+            rgba(212,175,55,0.65),
+            rgba(212,175,55,0.12),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Large Desktop */
+        /* ======================================
+           LARGE DESKTOP
+        ====================================== */
 
         @media (min-width: 1440px) {
+
           .profilez-container {
             max-width: 1350px;
           }
 
           .profilez-grid {
-            column-gap: 22px;
-            row-gap: 32px;
+            --profilez-gap: 16px;
+          }
+
+          .profilez-heading {
+            font-size: 54px;
           }
         }
 
-        /* Tablet Responsive */
+        /* ======================================
+           LAPTOP RESPONSIVE
+        ====================================== */
 
-        @media (max-width: 1023px) {
+        @media (max-width: 1150px) {
+
           .premium-profilez {
             padding: 60px 18px;
           }
 
-          .profilez-header {
-            margin-bottom: 40px;
+          .profilez-heading {
+            font-size: 44px;
           }
 
-          .profilez-heading {
-            font-size: 46px;
+          .profilez-header {
+            margin-bottom: 38px;
           }
 
           .profilez-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            --profilez-gap: 10px;
+          }
 
-            column-gap: 12px;
-            row-gap: 22px;
+          .profilez-bottom-border {
+            margin-top: 40px;
           }
         }
 
-        /* Mobile Responsive */
+        /* ======================================
+           TABLET THREE PROFILE LAYOUT
+        ====================================== */
 
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
+
           .premium-profilez {
-            padding: 45px 12px;
-          }
-
-          .profilez-header {
-            margin-bottom: 32px;
-          }
-
-          .profilez-badge {
-            padding: 9px 17px;
-            margin-bottom: 18px;
-
-            gap: 8px;
-
-            font-size: 10px;
-            letter-spacing: 2px;
+            padding: 55px 16px;
           }
 
           .profilez-heading {
-            font-size: 36px;
-            line-height: 1.35;
-            letter-spacing: -0.5px;
+            font-size: 39px;
           }
 
-          .profilez-emoji {
-            margin-right: 6px;
+          .profilez-header {
+            margin-bottom: 35px;
+          }
+
+          .profilez-grid {
+            --profilez-gap: 12px;
+          }
+
+          .profilez-item {
+            flex-basis: calc(
+              (100% - (2 * var(--profilez-gap))) / 3
+            );
           }
 
           .profilez-divider {
-            margin-top: 20px;
+            margin-top: 23px;
           }
 
           .profilez-divider-left,
           .profilez-divider-right {
-            width: 85px;
-          }
-
-          .profilez-divider-diamond {
-            width: 7px;
-            height: 7px;
-          }
-
-          .profilez-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-
-            column-gap: 8px;
-            row-gap: 18px;
+            width: 80px;
           }
 
           .profilez-bottom-border {
@@ -547,60 +617,403 @@ const ProfileZ = () => {
           }
         }
 
-        /* Small Mobile Devices */
+        /* ======================================
+           MOBILE SINGLE PROFILE LAYOUT
+        ====================================== */
 
-        @media (max-width: 639px) {
+        @media (max-width: 767px) {
+
           .premium-profilez {
-            padding: 38px 14px;
+            padding: 45px 15px;
           }
 
-          .profilez-grid {
-            grid-template-columns: 1fr;
-            gap: 22px;
-
-            max-width: 430px;
-            margin: 0 auto;
+          .profilez-header {
+            margin-bottom: 28px;
           }
 
           .profilez-heading {
-            font-size: 34px;
+            font-size: 33px;
+
+            line-height: 1.35;
+
+            letter-spacing: -0.4px;
+          }
+
+          .profilez-emoji {
+            margin-right: 5px;
           }
 
           .profilez-badge {
+            padding: 9px 16px;
+
+            margin-bottom: 18px;
+
+            gap: 8px;
+
             font-size: 10px;
-          }
-        }
 
-        /* Extra Small Mobile */
-
-        @media (max-width: 380px) {
-          .premium-profilez {
-            padding: 32px 10px;
+            letter-spacing: 1.6px;
           }
 
-          .profilez-heading {
-            font-size: 29px;
+          .profilez-badge svg {
+            width: 16px;
+            height: 16px;
           }
 
-          .profilez-badge {
-            font-size: 9px;
-            letter-spacing: 1.8px;
-            padding: 8px 15px;
-          }
+          .profilez-divider {
+            margin-top: 21px;
 
-          .profilez-grid {
-            gap: 16px;
+            gap: 11px;
           }
 
           .profilez-divider-left,
           .profilez-divider-right {
             width: 65px;
           }
+
+          .profilez-divider-diamond {
+            width: 8px;
+            height: 8px;
+          }
+
+          /* Single Profile Per Row */
+
+          .profilez-grid {
+            display: grid;
+
+            grid-template-columns:
+              minmax(0, 1fr);
+
+            width: 100%;
+            max-width: 450px;
+
+            gap: 24px;
+
+            margin: 0 auto;
+            padding: 0;
+          }
+
+          .profilez-item {
+            display: block;
+
+            width: 100%;
+            max-width: 100%;
+
+            min-width: 0;
+
+            margin: 0;
+            padding: 0;
+          }
+
+          /* Full Width Profile Card */
+
+          .profilez-item
+          > .premium-profile-wrapper {
+            display: block;
+
+            width: 100%;
+            max-width: 100%;
+
+            height: auto;
+
+            margin: 0;
+            padding: 0;
+          }
+
+          .profilez-item
+          .premium-profile-card {
+            width: 100%;
+
+            height: auto;
+
+            border-radius: 20px;
+          }
+
+          /* Large Profile Image */
+
+          .profilez-item
+          .premium-profile-image-wrapper {
+            width: 100%;
+
+            aspect-ratio: 3 / 4;
+          }
+
+          .profilez-item
+          .premium-profile-image {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            object-position: center top;
+          }
+
+          /* Mobile Profile Information */
+
+          .profilez-item
+          .premium-profile-details {
+            padding: 20px 18px;
+          }
+
+          .profilez-item
+          .premium-profile-header {
+            display: flex;
+
+            flex-direction: row;
+
+            align-items: center;
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+          }
+
+          .profilez-item
+          .premium-profile-name {
+            font-size: 25px;
+
+            line-height: 1.35;
+          }
+
+          .profilez-item
+          .premium-profile-age {
+            font-size: 13px;
+
+            padding: 7px 12px;
+          }
+
+          .profilez-item
+          .premium-profile-rating {
+            font-size: 19px;
+
+            gap: 5px;
+
+            margin-top: 14px;
+          }
+
+          .profilez-item
+          .premium-profile-divider {
+            margin: 19px 0;
+          }
+
+          /* WhatsApp And Call Buttons */
+
+          .profilez-item
+          .premium-profile-actions {
+            display: grid;
+
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
+            width: 100%;
+
+            gap: 12px;
+          }
+
+          .profilez-item
+          .premium-profile-button {
+            width: 100%;
+
+            min-height: 50px;
+
+            padding: 13px 10px;
+
+            font-size: 14px;
+
+            border-radius: 13px;
+
+            gap: 8px;
+          }
+
+          .profilez-item
+          .premium-profile-button svg {
+            width: 18px;
+            height: 18px;
+          }
+
+          .profilez-bottom-border {
+            margin-top: 35px;
+          }
         }
 
-        /* Reduced Motion Accessibility */
+        /* ======================================
+           SMALL MOBILE SINGLE PROFILE
+        ====================================== */
+
+        @media (max-width: 480px) {
+
+          .premium-profilez {
+            padding: 38px 12px;
+          }
+
+          .profilez-header {
+            margin-bottom: 24px;
+          }
+
+          .profilez-heading {
+            font-size: 29px;
+
+            line-height: 1.4;
+          }
+
+          .profilez-badge {
+            padding: 8px 15px;
+
+            font-size: 10px;
+          }
+
+          .profilez-grid {
+            grid-template-columns:
+              minmax(0, 1fr);
+
+            gap: 22px;
+          }
+
+          .profilez-item {
+            width: 100%;
+          }
+
+          .profilez-item
+          > .premium-profile-wrapper {
+            padding: 0;
+          }
+
+          .profilez-item
+          .premium-profile-details {
+            padding: 18px 16px;
+          }
+
+          .profilez-item
+          .premium-profile-name {
+            font-size: 24px;
+          }
+
+          .profilez-item
+          .premium-profile-age {
+            font-size: 12px;
+          }
+
+          .profilez-item
+          .premium-profile-actions {
+            gap: 10px;
+          }
+
+          .profilez-item
+          .premium-profile-button {
+            min-height: 48px;
+
+            font-size: 14px;
+          }
+
+          .profilez-divider {
+            margin-top: 19px;
+          }
+
+          .profilez-bottom-border {
+            margin-top: 28px;
+          }
+        }
+
+        /* ======================================
+           EXTRA SMALL MOBILE
+        ====================================== */
+
+        @media (max-width: 380px) {
+
+          .premium-profilez {
+            padding: 32px 10px;
+          }
+
+          .profilez-heading {
+            font-size: 26px;
+          }
+
+          .profilez-badge {
+            font-size: 9px;
+
+            letter-spacing: 1.3px;
+          }
+
+          .profilez-grid {
+            grid-template-columns:
+              minmax(0, 1fr);
+
+            gap: 18px;
+          }
+
+          .profilez-item
+          .premium-profile-details {
+            padding: 16px 13px;
+          }
+
+          .profilez-item
+          .premium-profile-name {
+            font-size: 22px;
+          }
+
+          .profilez-item
+          .premium-profile-age {
+            padding: 6px 10px;
+
+            font-size: 12px;
+          }
+
+          .profilez-item
+          .premium-profile-rating {
+            font-size: 17px;
+          }
+
+          .profilez-item
+          .premium-profile-actions {
+            gap: 8px;
+          }
+
+          .profilez-item
+          .premium-profile-button {
+            font-size: 13px;
+
+            min-height: 46px;
+
+            padding: 12px 6px;
+
+            gap: 6px;
+          }
+
+          .profilez-item
+          .premium-profile-button svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          .profilez-divider-left,
+          .profilez-divider-right {
+            width: 55px;
+          }
+        }
+
+        /* ======================================
+           VERY SMALL SCREEN
+        ====================================== */
+
+        @media (max-width: 319px) {
+
+          .profilez-item
+          .premium-profile-actions {
+            grid-template-columns: 1fr;
+          }
+
+          .profilez-heading {
+            font-size: 24px;
+          }
+        }
+
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-profilez *,
           .premium-profilez *::before,
           .premium-profilez *::after {
@@ -608,30 +1021,23 @@ const ProfileZ = () => {
             transition: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Featured Profiles Section */}
+      {/* ======================================
+          MAIN FEATURED PROFILES SECTION
+      ====================================== */}
 
       <section
         className="premium-profilez"
         aria-labelledby="featured-profiles-heading"
       >
-
-        {/* Premium Golden Top Border */}
+        {/* Golden Top Border */}
 
         <div
           className="profilez-top-border"
           aria-hidden="true"
-        ></div>
-
-        {/* Golden Ambient Glow */}
-
-        <div
-          className="profilez-center-glow"
-          aria-hidden="true"
-        ></div>
-
-        {/* Main Container */}
+        />
 
         <div className="profilez-container">
 
@@ -639,7 +1045,7 @@ const ProfileZ = () => {
 
           <div className="profilez-header">
 
-            {/* Premium Crown Badge */}
+            {/* Original Crown Badge */}
 
             <div className="profilez-badge">
 
@@ -667,20 +1073,20 @@ const ProfileZ = () => {
 
             {/* Original Heading */}
 
-            <h1
+            <h2
               id="featured-profiles-heading"
               className="profilez-heading"
             >
               <span className="profilez-emoji">
                 💫
-              </span>
+              </span>{" "}
 
               Featured{" "}
 
               <span className="profilez-gold-text">
                 Profiles
               </span>
-            </h1>
+            </h2>
 
             {/* Premium Golden Divider */}
 
@@ -688,26 +1094,25 @@ const ProfileZ = () => {
               className="profilez-divider"
               aria-hidden="true"
             >
-              <div className="profilez-divider-left"></div>
+              <div className="profilez-divider-left" />
 
-              <div className="profilez-divider-diamond"></div>
+              <div className="profilez-divider-diamond" />
 
-              <div className="profilez-divider-right"></div>
+              <div className="profilez-divider-right" />
             </div>
 
           </div>
 
-          {/* Original Profile Grid */}
+          {/* ==================================
+              ORIGINAL SEVEN PROFILE CARDS
+          ================================== */}
 
-          <div className="profilez-grid">
+          <ul className="profilez-grid">
 
-            {profilesData.map((profile, index) => (
-              <div
-                key={index}
+            {profilesData.map((profile) => (
+              <li
+                key={profile.id}
                 className="profilez-item"
-                style={{
-                  animationDelay: `${index * 0.09}s`,
-                }}
               >
                 <ProfileCard
                   image={profile.image}
@@ -717,17 +1122,17 @@ const ProfileZ = () => {
                   whatsappLink={profile.whatsappLink}
                   callLink={profile.callLink}
                 />
-              </div>
+              </li>
             ))}
 
-          </div>
+          </ul>
 
           {/* Bottom Golden Border */}
 
           <div
             className="profilez-bottom-border"
             aria-hidden="true"
-          ></div>
+          />
 
         </div>
       </section>

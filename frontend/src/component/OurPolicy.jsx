@@ -1,391 +1,503 @@
 import React from "react";
 import { assets } from "../assets/assets";
-import { motion } from "framer-motion";
+
+// ==========================================
+// ORIGINAL POLICY CONTENT
+// ==========================================
+
+const policies = [
+  {
+    id: 1,
+    image: assets.exchange_icon,
+    title: "1000+ Happy Client's",
+    description:
+      "We Provide high profile call girls in Hyderabad.",
+  },
+  {
+    id: 2,
+    image: assets.quality_icon,
+    title: "Genuine Profile",
+    description:
+      "We Provide 100% Genuine Profile to the client's who book our services.",
+  },
+  {
+    id: 3,
+    image: assets.support_img,
+    title: "Best Client's Support",
+    description:
+      "We provide 24/7 Client's support until they meet the right girls.",
+  },
+];
+
+// ==========================================
+// MAIN POLICY COMPONENT
+// ==========================================
 
 const OurPolicy = () => {
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN POLICY SECTION
+        ====================================== */
+
         .premium-policy {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
+
+          display: block;
 
           width: 100%;
-          padding: 75px 20px;
+          max-width: 100%;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #101010 50%,
-            #050505 100%
-          );
+          margin: 0;
+          padding: 65px 20px;
+
+          isolation: isolate;
+
+          box-sizing: border-box;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.065),
+              transparent 60%
+            ),
+            linear-gradient(
+              180deg,
+              #050505 0%,
+              #101010 50%,
+              #050505 100%
+            );
+
+          color: #ffffff;
         }
 
-        .premium-policy,
         .premium-policy *,
         .premium-policy *::before,
         .premium-policy *::after {
           box-sizing: border-box;
         }
 
-        /* Golden Ambient Background */
-
-        .premium-policy::before {
-          content: "";
-          position: absolute;
-          top: -250px;
-          left: -200px;
-
-          width: 600px;
-          height: 600px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.09),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-policy::after {
-          content: "";
-          position: absolute;
-          bottom: -250px;
-          right: -200px;
-
-          width: 600px;
-          height: 600px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.08),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .policy-premium-container {
           position: relative;
+
           width: 100%;
-          max-width: 1200px;
+          max-width: 1250px;
+
           margin: 0 auto;
+          padding: 0;
+
           z-index: 1;
         }
 
-        /* Golden Top Divider */
+        /* ======================================
+           PREMIUM GOLDEN DIVIDER
+        ====================================== */
 
         .policy-premium-divider {
           display: flex;
+
           align-items: center;
           justify-content: center;
-          gap: 14px;
-          margin-bottom: 45px;
+
+          width: 100%;
+
+          gap: 15px;
+
+          margin: 0 auto 45px;
+
+          pointer-events: none;
+        }
+
+        .policy-divider-left,
+        .policy-divider-right {
+          width: 140px;
+          height: 1px;
+
+          max-width: 35%;
         }
 
         .policy-divider-left {
-          width: 180px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
             transparent,
-            #d4af37
+            rgba(212,175,55,0.25),
+            rgba(245,215,121,0.85)
           );
         }
 
         .policy-divider-right {
-          width: 180px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
-            #d4af37,
+            rgba(245,215,121,0.85),
+            rgba(212,175,55,0.25),
             transparent
           );
         }
 
         .policy-divider-diamond {
-          width: 9px;
-          height: 9px;
+          width: 10px;
+          height: 10px;
 
-          background: #f5d779;
+          flex-shrink: 0;
+
           transform: rotate(45deg);
 
+          background: linear-gradient(
+            135deg,
+            #fff0b0,
+            #d4af37
+          );
+
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.65);
+            0 0 12px rgba(212,175,55,0.4);
         }
 
-        /* Premium Grid */
+        /* ======================================
+           PREMIUM POLICY GRID
+        ====================================== */
 
         .policy-premium-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 25px;
+
+          grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+          align-items: stretch;
+
+          gap: 24px;
+
           width: 100%;
+
+          margin: 0;
+          padding: 0;
+
+          list-style: none;
         }
 
-        /* Premium Policy Cards */
+        /* ======================================
+           PREMIUM POLICY CARD
+        ====================================== */
 
         .policy-premium-card {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
 
           display: flex;
+
           flex-direction: column;
+
           align-items: center;
           justify-content: flex-start;
 
-          min-height: 310px;
+          width: 100%;
+          min-width: 0;
+
           height: 100%;
-          padding: 42px 28px;
+
+          min-height: 310px;
+
+          margin: 0;
+
+          padding: 40px 28px 35px;
+
+          border-radius: 22px;
+
+          border: 1px solid
+            rgba(212,175,55,0.2);
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.085),
+              transparent 60%
+            ),
+            linear-gradient(
+              145deg,
+              #181818,
+              #111111,
+              #0b0b0b
+            );
 
           text-align: center;
-          border-radius: 24px;
-
-          background: linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.065),
-            rgba(255, 255, 255, 0.015)
-          );
-
-          border: 1px solid rgba(212, 175, 55, 0.22);
-
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
 
           box-shadow:
-            0 10px 35px rgba(0, 0, 0, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            0 10px 30px
+            rgba(0,0,0,0.22),
+            inset 0 1px 0
+            rgba(255,255,255,0.035);
 
           transition:
-            transform 0.45s ease,
-            border-color 0.45s ease,
-            box-shadow 0.45s ease;
+            transform 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
         }
 
-        .policy-premium-card:hover {
-          transform: translateY(-10px);
-
-          border-color: rgba(245, 215, 121, 0.7);
-
-          box-shadow:
-            0 22px 50px rgba(0, 0, 0, 0.55),
-            0 0 30px rgba(212, 175, 55, 0.12);
-        }
-
-        /* Golden Top Border */
+        /* ======================================
+           CARD TOP GOLDEN ACCENT
+        ====================================== */
 
         .policy-premium-card::before {
           content: "";
-          position: absolute;
-          top: 0;
-          left: 10%;
 
-          width: 80%;
-          height: 2px;
+          position: absolute;
+
+          top: 0;
+          left: 18%;
+          right: 18%;
+
+          height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            #b8860b,
-            #f5d779,
-            #b8860b,
+            rgba(245,215,121,0.75),
             transparent
           );
 
-          opacity: 0.65;
           pointer-events: none;
-
-          transition: opacity 0.4s ease;
         }
 
-        .policy-premium-card:hover::before {
-          opacity: 1;
-        }
-
-        /* Premium Shine Effect */
+        /* ======================================
+           CARD BOTTOM ACCENT
+        ====================================== */
 
         .policy-premium-card::after {
           content: "";
-          position: absolute;
-          top: 0;
-          left: -150%;
 
-          width: 65%;
-          height: 100%;
+          position: absolute;
+
+          bottom: 0;
+          left: 30%;
+          right: 30%;
+
+          height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(255, 230, 150, 0.09),
+            rgba(212,175,55,0.4),
             transparent
           );
 
-          transform: skewX(-25deg);
-
-          transition: left 0.85s ease;
           pointer-events: none;
-          z-index: -1;
         }
 
-        .policy-premium-card:hover::after {
-          left: 160%;
-        }
-
-        /* Icon Wrapper */
+        /* ======================================
+           PREMIUM ICON WRAPPER
+        ====================================== */
 
         .policy-icon-wrapper {
           position: relative;
 
           display: flex;
+
           align-items: center;
           justify-content: center;
 
-          width: 110px;
-          height: 110px;
+          width: 112px;
+          height: 112px;
 
-          margin: 0 auto 28px;
           flex-shrink: 0;
+
+          margin: 0 auto 25px;
+
+          pointer-events: none;
         }
 
-        /* Animated Golden Ring */
+        /* ======================================
+           GOLDEN OUTER RING
+        ====================================== */
 
         .policy-icon-ring {
           position: absolute;
+
           inset: 0;
 
           border-radius: 50%;
-          border: 1px dashed rgba(212, 175, 55, 0.45);
 
-          animation: policyRingRotate 28s linear infinite;
+          border: 1px solid
+            rgba(212,175,55,0.32);
+
+          background: rgba(212,175,55,0.025);
+
+          pointer-events: none;
         }
 
-        @keyframes policyRingRotate {
-          from {
-            transform: rotate(0deg);
-          }
+        /* Decorative Outer Ring */
 
-          to {
-            transform: rotate(360deg);
-          }
+        .policy-icon-ring::before {
+          content: "";
+
+          position: absolute;
+
+          inset: 5px;
+
+          border-radius: 50%;
+
+          border: 1px dashed
+            rgba(212,175,55,0.24);
+
+          pointer-events: none;
         }
 
-        /* Circular Icon Background */
+        /* Decorative Golden Diamond */
+
+        .policy-icon-ring::after {
+          content: "";
+
+          position: absolute;
+
+          width: 7px;
+          height: 7px;
+
+          top: -4px;
+          left: 50%;
+
+          transform:
+            translateX(-50%)
+            rotate(45deg);
+
+          background: #f5d779;
+
+          box-shadow:
+            0 0 8px rgba(212,175,55,0.45);
+
+          pointer-events: none;
+        }
+
+        /* ======================================
+           GOLDEN ICON BACKGROUND
+        ====================================== */
 
         .policy-icon-circle {
           position: relative;
 
           display: flex;
+
           align-items: center;
           justify-content: center;
 
-          width: 90px;
-          height: 90px;
+          width: 88px;
+          height: 88px;
+
+          flex-shrink: 0;
+
           border-radius: 50%;
 
           background: linear-gradient(
             135deg,
-            #fff0b3,
-            #f5d779,
-            #c99b32
+            #fff0b3 0%,
+            #f5d779 30%,
+            #d4af37 65%,
+            #b88a25 100%
           );
 
-          border: 1px solid rgba(255, 230, 152, 0.7);
+          border: 1px solid
+            rgba(255,230,152,0.7);
 
           box-shadow:
-            0 8px 28px rgba(212, 175, 55, 0.18),
-            inset 0 2px 5px rgba(255, 255, 255, 0.35);
+            0 8px 25px
+            rgba(212,175,55,0.18),
+            inset 0 2px 5px
+            rgba(255,255,255,0.35),
+            inset 0 -3px 6px
+            rgba(100,65,0,0.15);
 
           transition:
-            transform 0.45s ease,
-            box-shadow 0.45s ease;
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
         }
 
-        .policy-premium-card:hover .policy-icon-circle {
-          transform: scale(1.08);
-
-          box-shadow:
-            0 12px 35px rgba(212, 175, 55, 0.35),
-            0 0 25px rgba(212, 175, 55, 0.18);
-        }
-
-        /* Original Asset Images */
+        /* ======================================
+           ORIGINAL ASSET IMAGES
+        ====================================== */
 
         .policy-premium-image {
           display: block;
 
-          width: 52px;
-          height: 52px;
+          width: 49px;
+          height: 49px;
+
+          max-width: 100%;
+
+          margin: 0;
+          padding: 0;
 
           object-fit: contain;
 
-          transition: transform 0.45s ease;
+          object-position: center;
+
+          pointer-events: none;
+
+          user-select: none;
+
+          -webkit-user-select: none;
         }
 
-        .policy-premium-card:hover .policy-premium-image {
-          transform: scale(1.08) rotate(-5deg);
-        }
-
-        /* Premium Heading */
+        /* ======================================
+           ORIGINAL POLICY TITLE
+        ====================================== */
 
         .policy-premium-title {
+          display: block;
+
+          width: 100%;
+
           margin: 0;
 
-          font-family: Georgia, "Times New Roman", serif;
+          padding: 0;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
           font-size: 27px;
-          font-weight: 600;
+
+          font-weight: 500;
+
           line-height: 1.4;
+
           letter-spacing: -0.3px;
 
+          text-align: center;
+
+          overflow-wrap: break-word;
+
+          color: #e8c76a;
+
           background: linear-gradient(
-            110deg,
-            #ffffff,
-            #f5d779,
-            #fff0b3,
-            #d4af37,
-            #ffffff
+            120deg,
+            #fff1b8 0%,
+            #f5d779 30%,
+            #d4af37 60%,
+            #f8df91 100%
           );
 
-          background-size: 200% auto;
-
-          background-clip: text;
           -webkit-background-clip: text;
+          background-clip: text;
+
           -webkit-text-fill-color: transparent;
-
-          animation: policyGoldShine 7s linear infinite;
         }
 
-        @keyframes policyGoldShine {
-          from {
-            background-position: 0% center;
-          }
-
-          to {
-            background-position: 200% center;
-          }
-        }
-
-        /* Small Golden Divider */
+        /* ======================================
+           SMALL GOLDEN CARD DIVIDER
+        ====================================== */
 
         .policy-card-divider {
-          width: 65px;
-          height: 2px;
+          position: relative;
 
-          margin: 18px auto;
+          width: 70px;
+          height: 1px;
 
-          border-radius: 20px;
+          flex-shrink: 0;
+
+          margin: 19px auto;
 
           background: linear-gradient(
             90deg,
@@ -394,60 +506,157 @@ const OurPolicy = () => {
             transparent
           );
 
-          transition: width 0.4s ease;
+          pointer-events: none;
         }
 
-        .policy-premium-card:hover .policy-card-divider {
-          width: 120px;
+        .policy-card-divider::before {
+          content: "";
+
+          position: absolute;
+
+          top: 50%;
+          left: 50%;
+
+          width: 5px;
+          height: 5px;
+
+          transform:
+            translate(-50%, -50%)
+            rotate(45deg);
+
+          background: #f5d779;
+
+          pointer-events: none;
         }
 
-        /* Description Text */
+        /* ======================================
+           ORIGINAL POLICY DESCRIPTION
+        ====================================== */
 
         .policy-premium-description {
-          max-width: 320px;
+          display: block;
+
+          width: 100%;
+
+          max-width: 330px;
+
           margin: 0 auto;
 
-          color: #c5c5c5;
+          padding: 0;
+
+          color: #d0d0d0;
+
           font-size: 15px;
+
           font-weight: 400;
+
           line-height: 1.85;
-          letter-spacing: 0.15px;
+
+          letter-spacing: 0.1px;
 
           text-align: center;
-          text-wrap: pretty;
-          overflow-wrap: anywhere;
 
-          transition: color 0.35s ease;
+          overflow-wrap: break-word;
         }
 
-        .policy-premium-card:hover
-        .policy-premium-description {
-          color: #eeeeee;
+        /* ======================================
+           DESKTOP HOVER EFFECT
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .policy-premium-card:hover {
+            transform: translateY(-5px);
+
+            border-color:
+              rgba(212,175,55,0.5);
+
+            box-shadow:
+              0 15px 35px
+              rgba(0,0,0,0.38),
+              0 0 22px
+              rgba(212,175,55,0.08);
+          }
+
+          .policy-premium-card:hover
+          .policy-icon-circle {
+            transform: scale(1.04);
+
+            box-shadow:
+              0 10px 30px
+              rgba(212,175,55,0.28),
+              inset 0 2px 5px
+              rgba(255,255,255,0.35);
+          }
+
+          .policy-premium-card:hover
+          .policy-icon-ring {
+            border-color:
+              rgba(212,175,55,0.55);
+          }
         }
 
-        /* Bottom Golden Border */
+        /* ======================================
+           BOTTOM GOLDEN BORDER
+        ====================================== */
 
         .policy-premium-bottom {
+          position: relative;
+
           width: 100%;
           height: 1px;
 
-          margin-top: 50px;
+          margin: 50px auto 0;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.6),
-            rgba(212, 175, 55, 0.2),
+            rgba(212,175,55,0.12),
+            rgba(212,175,55,0.65),
+            rgba(212,175,55,0.12),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Tablet Responsive */
+        /* ======================================
+           LAPTOP RESPONSIVE
+        ====================================== */
 
-        @media (max-width: 1023px) {
+        @media (max-width: 1150px) {
+
           .premium-policy {
             padding: 55px 20px;
+          }
+
+          .policy-premium-grid {
+            gap: 20px;
+          }
+
+          .policy-premium-card {
+            padding: 35px 22px 30px;
+
+            min-height: 290px;
+          }
+
+          .policy-premium-title {
+            font-size: 25px;
+          }
+
+          .policy-premium-description {
+            font-size: 15px;
+          }
+        }
+
+        /* ======================================
+           TABLET RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 1023px) {
+
+          .premium-policy {
+            padding: 50px 18px;
           }
 
           .policy-premium-grid {
@@ -455,25 +664,28 @@ const OurPolicy = () => {
           }
 
           .policy-premium-card {
-            padding: 32px 18px;
-            min-height: 290px;
-            border-radius: 20px;
+            padding: 30px 17px;
+
+            min-height: 280px;
+
+            border-radius: 19px;
           }
 
           .policy-icon-wrapper {
-            width: 96px;
-            height: 96px;
-            margin-bottom: 24px;
+            width: 98px;
+            height: 98px;
+
+            margin-bottom: 22px;
           }
 
           .policy-icon-circle {
-            width: 78px;
-            height: 78px;
+            width: 77px;
+            height: 77px;
           }
 
           .policy-premium-image {
-            width: 45px;
-            height: 45px;
+            width: 43px;
+            height: 43px;
           }
 
           .policy-premium-title {
@@ -482,81 +694,175 @@ const OurPolicy = () => {
 
           .policy-premium-description {
             font-size: 14px;
+
+            line-height: 1.8;
+          }
+
+          .policy-card-divider {
+            margin: 17px auto;
+          }
+
+          .policy-premium-divider {
+            margin-bottom: 36px;
+          }
+
+          .policy-premium-bottom {
+            margin-top: 38px;
           }
         }
 
-        /* Mobile Responsive */
+        /* ======================================
+           MOBILE RESPONSIVE
+        ====================================== */
 
         @media (max-width: 767px) {
+
           .premium-policy {
-            padding: 40px 15px;
+            padding: 40px 16px;
           }
 
           .policy-premium-grid {
             grid-template-columns: 1fr;
-            gap: 20px;
+
+            gap: 18px;
           }
 
           .policy-premium-card {
-            padding: 32px 24px;
             min-height: auto;
-            border-radius: 20px;
-          }
 
-          .policy-premium-divider {
-            margin-bottom: 32px;
-          }
+            padding: 30px 25px;
 
-          .policy-divider-left,
-          .policy-divider-right {
-            width: 100px;
+            border-radius: 18px;
           }
 
           .policy-icon-wrapper {
-            width: 100px;
-            height: 100px;
-            margin-bottom: 24px;
+            width: 94px;
+            height: 94px;
+
+            margin-bottom: 20px;
           }
 
           .policy-icon-circle {
-            width: 82px;
-            height: 82px;
+            width: 74px;
+            height: 74px;
           }
 
           .policy-premium-image {
-            width: 47px;
-            height: 47px;
+            width: 41px;
+            height: 41px;
           }
 
           .policy-premium-title {
             font-size: 25px;
-          }
 
-          .policy-card-divider {
-            margin: 15px auto;
+            line-height: 1.4;
           }
 
           .policy-premium-description {
-            max-width: 350px;
+            max-width: 400px;
+
             font-size: 15px;
-            line-height: 1.8;
+
+            line-height: 1.85;
+          }
+
+          .policy-card-divider {
+            margin: 16px auto;
+          }
+
+          .policy-premium-divider {
+            gap: 12px;
+
+            margin-bottom: 30px;
+          }
+
+          .policy-divider-left,
+          .policy-divider-right {
+            width: 95px;
+          }
+
+          .policy-divider-diamond {
+            width: 8px;
+            height: 8px;
           }
 
           .policy-premium-bottom {
-            margin-top: 35px;
+            margin-top: 32px;
           }
         }
 
-        /* Small Mobile Devices */
+        /* ======================================
+           SMALL MOBILE RESPONSIVE
+        ====================================== */
 
-        @media (max-width: 380px) {
+        @media (max-width: 480px) {
+
           .premium-policy {
-            padding: 32px 12px;
+            padding: 35px 12px;
+          }
+
+          .policy-premium-grid {
+            gap: 15px;
           }
 
           .policy-premium-card {
-            padding: 28px 18px;
+            padding: 26px 19px;
+
             border-radius: 16px;
+          }
+
+          .policy-icon-wrapper {
+            width: 85px;
+            height: 85px;
+
+            margin-bottom: 18px;
+          }
+
+          .policy-icon-circle {
+            width: 67px;
+            height: 67px;
+          }
+
+          .policy-premium-image {
+            width: 38px;
+            height: 38px;
+          }
+
+          .policy-premium-title {
+            font-size: 23px;
+          }
+
+          .policy-premium-description {
+            font-size: 14px;
+
+            line-height: 1.85;
+          }
+
+          .policy-card-divider {
+            width: 60px;
+
+            margin: 15px auto;
+          }
+
+          .policy-premium-bottom {
+            margin-top: 28px;
+          }
+        }
+
+        /* ======================================
+           EXTRA SMALL MOBILE
+        ====================================== */
+
+        @media (max-width: 380px) {
+
+          .premium-policy {
+            padding: 30px 10px;
+          }
+
+          .policy-premium-card {
+            padding: 24px 16px;
+
+            border-radius: 15px;
           }
 
           .policy-premium-title {
@@ -568,47 +874,48 @@ const OurPolicy = () => {
           }
 
           .policy-icon-wrapper {
-            width: 90px;
-            height: 90px;
+            width: 80px;
+            height: 80px;
           }
 
           .policy-icon-circle {
-            width: 74px;
-            height: 74px;
+            width: 62px;
+            height: 62px;
           }
 
           .policy-premium-image {
-            width: 42px;
-            height: 42px;
+            width: 35px;
+            height: 35px;
           }
         }
 
-        /* Accessibility */
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
-          .premium-policy *,
-          .premium-policy *::before,
-          .premium-policy *::after {
-            animation: none !important;
+
+          .policy-premium-card,
+          .policy-icon-circle {
             transition: none !important;
           }
 
           .policy-premium-card:hover,
-          .policy-premium-card:hover .policy-icon-circle,
-          .policy-premium-card:hover .policy-premium-image {
-            transform: none;
+          .policy-premium-card:hover
+          .policy-icon-circle {
+            transform: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Policy Section */}
+      {/* ======================================
+          MAIN POLICY SECTION
+      ====================================== */}
 
-      <motion.div
+      <section
         className="premium-policy"
-        initial={{ opacity: 0.2, y: 100 }}
-        transition={{ duration: 1 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        aria-label="Our policies"
       >
         <div className="policy-premium-container">
 
@@ -618,124 +925,84 @@ const OurPolicy = () => {
             className="policy-premium-divider"
             aria-hidden="true"
           >
-            <div className="policy-divider-left"></div>
+            <div className="policy-divider-left" />
 
-            <div className="policy-divider-diamond"></div>
+            <div className="policy-divider-diamond" />
 
-            <div className="policy-divider-right"></div>
+            <div className="policy-divider-right" />
           </div>
 
-          {/* Policy Cards Grid */}
+          {/* ==================================
+              ORIGINAL POLICY CARDS
+          ================================== */}
 
-          <div className="policy-premium-grid">
+          <ul className="policy-premium-grid">
 
-            {/* First Card */}
+            {policies.map((policy) => (
+              <li
+                key={policy.id}
+                className="policy-premium-card"
+              >
 
-            <div className="policy-premium-card">
+                {/* Original Icon */}
 
-              <div className="policy-icon-wrapper">
+                <div
+                  className="policy-icon-wrapper"
+                  aria-hidden="true"
+                >
 
-                <div className="policy-icon-ring"></div>
+                  <div className="policy-icon-ring" />
 
-                <div className="policy-icon-circle">
+                  <div className="policy-icon-circle">
 
-                  <img
-                    src={assets.exchange_icon}
-                    className="policy-premium-image"
-                    alt=""
-                  />
+                    <img
+                      src={policy.image}
+                      className="policy-premium-image"
+                      alt=""
+                      width="49"
+                      height="49"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
 
-                </div>
-
-              </div>
-
-              <p className="policy-premium-title">
-                1000+ Happy Client's
-              </p>
-
-              <div className="policy-card-divider"></div>
-
-              <p className="policy-premium-description">
-                We Provide high profile call girls in Hyderabad.
-              </p>
-
-            </div>
-
-            {/* Second Card */}
-
-            <div className="policy-premium-card">
-
-              <div className="policy-icon-wrapper">
-
-                <div className="policy-icon-ring"></div>
-
-                <div className="policy-icon-circle">
-
-                  <img
-                    src={assets.quality_icon}
-                    className="policy-premium-image"
-                    alt=""
-                  />
+                  </div>
 
                 </div>
 
-              </div>
+                {/* Original Title */}
 
-              <p className="policy-premium-title">
-                Genuine Profile
-              </p>
+                <p className="policy-premium-title">
+                  {policy.title}
+                </p>
 
-              <div className="policy-card-divider"></div>
+                {/* Golden Divider */}
 
-              <p className="policy-premium-description">
-                We Provide 100% Genuine Profile to the client's who book our services.
-              </p>
+                <div
+                  className="policy-card-divider"
+                  aria-hidden="true"
+                />
 
-            </div>
+                {/* Original Description */}
 
-            {/* Third Card */}
+                <p className="policy-premium-description">
+                  {policy.description}
+                </p>
 
-            <div className="policy-premium-card">
+              </li>
+            ))}
 
-              <div className="policy-icon-wrapper">
-
-                <div className="policy-icon-ring"></div>
-
-                <div className="policy-icon-circle">
-
-                  <img
-                    src={assets.support_img}
-                    className="policy-premium-image"
-                    alt=""
-                  />
-
-                </div>
-
-              </div>
-
-              <p className="policy-premium-title">
-                Best Client's Support
-              </p>
-
-              <div className="policy-card-divider"></div>
-
-              <p className="policy-premium-description">
-                We provide 24/7 Client's support until they meet the right girls.
-              </p>
-
-            </div>
-
-          </div>
+          </ul>
 
           {/* Bottom Golden Border */}
 
           <div
             className="policy-premium-bottom"
             aria-hidden="true"
-          ></div>
+          />
 
         </div>
-      </motion.div>
+      </section>
     </>
   );
 };

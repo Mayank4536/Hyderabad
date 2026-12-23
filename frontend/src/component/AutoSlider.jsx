@@ -1,1051 +1,1261 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Phone,
-  MessageCircle,
-  Sparkles,
-  Pause,
-  Play,
-} from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+
+import { Phone, MessageCircle, Sparkles, Pause, Play } from "lucide-react";
+
+// ==========================================
+// SLIDER CONFIGURATION
+// ==========================================
+
+const SLIDE_DURATION = 3000;
+
+const PHONE_NUMBER = "+919155740236";
+
+const WHATSAPP_URL = "https://walink.me/87l1ee";
+
+// ==========================================
+// ORIGINAL SLIDER DATA
+// ==========================================
+
+const slides = [
+  {
+    image:
+      "https://img.freepik.com/free-photo/female-beige-jacket-black-underwear-posing-studio_1328-4375.jpg",
+    heading: "Mahira Sharma",
+    age: "22 Years",
+  },
+
+  {
+    image:
+      "https://img.freepik.com/free-photo/woman-showcasing-jewelry-her-hands_1400-20.jpg",
+    heading: "Neha Agarwal",
+    age: "21 Years",
+  },
+
+  {
+    image:
+      "https://img.freepik.com/free-photo/studio-shot-brunette-girl-tunic-bed_627829-9595.jpg",
+    heading: "Apporva Dev",
+    age: "20 Years",
+  },
+
+  {
+    image:
+      "https://img.freepik.com/premium-photo/woman-corset-interior_427771-472.jpg",
+    heading: "Sakshi Rai",
+    age: "23 Years",
+  },
+
+  {
+    image:
+      "https://img.freepik.com/free-photo/elegance-lady-stands-near-window_8353-7936.jpg",
+    heading: "Zoya Khan",
+    age: "22 Years",
+  },
+];
+
+// ==========================================
+// PREMIUM AUTO SLIDER
+// ==========================================
 
 const AutoSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
-  const slides = [
-    {
-      image:
-        'url("https://img.freepik.com/free-photo/female-beige-jacket-black-underwear-posing-studio_1328-4375.jpg")',
-      heading: "Mahira Sharma",
-      age: "22 Years",
-    },
-    {
-      image:
-        'url("https://img.freepik.com/free-photo/woman-showcasing-jewelry-her-hands_1400-20.jpg")',
-      heading: "Neha Agarwal",
-      age: "21 Years",
-    },
-    {
-      image:
-        'url("https://img.freepik.com/free-photo/studio-shot-brunette-girl-tunic-bed_627829-9595.jpg")',
-      heading: "Apporva Dev",
-      age: "20 Years",
-    },
-    {
-      image:
-        'url("https://img.freepik.com/premium-photo/woman-corset-interior_427771-472.jpg")',
-      heading: "Sakshi Rai",
-      age: "23 Years",
-    },
-    {
-      image:
-        'url("https://img.freepik.com/free-photo/elegance-lady-stands-near-window_8353-7936.jpg")',
-      heading: "Zoya Khan",
-      age: "22 Years",
-    },
-  ];
+  const [isPaused, setIsPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
-  // Automatic Slider
+  const [isTabHidden, setIsTabHidden] = useState(() => document.hidden);
 
-  useEffect(() => {
-    if (isPaused) return;
+  const [isInView, setIsInView] = useState(true);
 
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % slides.length);
-    }, 3000);
+  const sliderRef = useRef(null);
 
-    return () => clearInterval(interval);
-  }, [slides.length, isPaused, currentIndex]);
+  const touchStart = useRef(null);
 
-  // Go To Selected Slide
+  const progressRef = useRef(null);
+
+  const elapsedRef = useRef(0);
+
+  // ========================================
+  // CURRENT SLIDE
+  // ========================================
+
+  const currentSlide = slides[currentIndex];
+
+  const shouldPause = isPaused || isTabHidden || !isInView;
+
+  // ========================================
+  // RESET PROGRESS
+  // ========================================
+
+  const resetProgress = () => {
+    elapsedRef.current = 0;
+
+    if (progressRef.current) {
+      progressRef.current.style.transform = "scaleX(0)";
+    }
+  };
+
+  // ========================================
+  // GO TO SELECTED SLIDE
+  // ========================================
 
   const goToSlide = (index) => {
+    resetProgress();
+
     setCurrentIndex(index);
   };
 
-  // Previous Slide
+  // ========================================
+  // PREVIOUS SLIDE
+  // ========================================
 
   const previousSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
+    resetProgress();
+
+    setCurrentIndex(
+      (previous) => (previous - 1 + slides.length) % slides.length,
+    );
   };
 
-  // Next Slide
+  // ========================================
+  // NEXT SLIDE
+  // ========================================
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % slides.length);
+    resetProgress();
+
+    setCurrentIndex((previous) => (previous + 1) % slides.length);
+  };
+
+  // ========================================
+  // AUTOMATIC SLIDESHOW
+  // ========================================
+
+  useEffect(() => {
+    if (shouldPause) return;
+
+    let animationFrame;
+
+    let previousTime = performance.now();
+
+    const updateProgress = (currentTime) => {
+      const elapsed = currentTime - previousTime;
+
+      previousTime = currentTime;
+
+      elapsedRef.current += elapsed;
+
+      const progress = Math.min(elapsedRef.current / SLIDE_DURATION, 1);
+
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      if (progress >= 1) {
+        elapsedRef.current = 0;
+
+        setCurrentIndex((previous) => (previous + 1) % slides.length);
+      }
+
+      animationFrame = window.requestAnimationFrame(updateProgress);
+    };
+
+    animationFrame = window.requestAnimationFrame(updateProgress);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+    };
+  }, [shouldPause]);
+
+  // ========================================
+  // PAUSE WHEN BROWSER TAB IS HIDDEN
+  // ========================================
+
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsTabHidden(document.hidden);
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
+  // ========================================
+  // PAUSE WHEN SLIDER IS OUT OF VIEW
+  // ========================================
+
+  useEffect(() => {
+    const slider = sliderRef.current;
+
+    if (!slider || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      {
+        threshold: 0,
+      },
+    );
+
+    observer.observe(slider);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  // ========================================
+  // MOBILE FINGER SWIPE SUPPORT
+  // ========================================
+
+  const handleTouchStart = (event) => {
+    if (event.touches.length !== 1 || event.target.closest("button, a")) {
+      touchStart.current = null;
+      return;
+    }
+
+    touchStart.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (event) => {
+    if (!touchStart.current) return;
+
+    const endX = event.changedTouches[0].clientX;
+
+    const endY = event.changedTouches[0].clientY;
+
+    const differenceX = touchStart.current.x - endX;
+
+    const differenceY = touchStart.current.y - endY;
+
+    touchStart.current = null;
+
+    // Ignore small touches and vertical scrolling
+
+    if (
+      Math.abs(differenceX) < 50 ||
+      Math.abs(differenceY) > Math.abs(differenceX)
+    ) {
+      return;
+    }
+
+    // Swipe Left = Next Image
+
+    if (differenceX > 0) {
+      nextSlide();
+    }
+
+    // Swipe Right = Previous Image
+    else {
+      previousSlide();
+    }
+  };
+
+  // ========================================
+  // KEYBOARD NAVIGATION AND PAUSE
+  // ========================================
+
+  const handleKeyDown = (event) => {
+    // Spacebar = Play / Pause
+
+    if (event.key === " " && event.target === event.currentTarget) {
+      event.preventDefault();
+
+      if (!event.repeat) {
+        setIsPaused((previous) => !previous);
+      }
+
+      return;
+    }
+
+    // Right Arrow Key
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+
+      nextSlide();
+    }
+
+    // Left Arrow Key
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+
+      previousSlide();
+    }
   };
 
   return (
     <>
-      {/* Premium Custom CSS */}
+      {/* ====================================
+          PREMIUM CUSTOM CSS
+      ==================================== */}
 
       <style>{`
-        .luxury-slider {
+
+        /* MAIN SLIDER */
+
+        .premium-hero-slider {
           position: relative;
           width: 100%;
           height: 600px;
           overflow: hidden;
           background: #090909;
           isolation: isolate;
+          touch-action: pan-y;
+          color: #ffffff;
         }
 
-        /* Background Images */
+        .premium-hero-slider *,
+        .premium-hero-slider *::before,
+        .premium-hero-slider *::after {
+          box-sizing: border-box;
+        }
 
-        .luxury-slide-image {
+        /* BACKGROUND IMAGES */
+
+        .hero-slide-image {
           position: absolute;
           inset: 0;
           width: 100%;
           height: 100%;
-          background-size: cover;
-          background-position: center;
-          background-repeat: no-repeat;
+          object-fit: cover;
+          object-position: center;
           opacity: 0;
-          transform: scale(1);
-          transition:
-            opacity 1s ease-in-out,
-            transform 6s ease-out;
+          transition: opacity 0.7s ease-in-out;
+          pointer-events: none;
+          user-select: none;
+          z-index: 0;
         }
 
-        .luxury-slide-image.slide-active {
+        .hero-slide-image.hero-image-active {
           opacity: 1;
-          transform: scale(1.09);
         }
 
-        /* Cinematic Overlay */
+        /* PREMIUM DARK OVERLAY */
 
-        .luxury-overlay {
+        .hero-dark-overlay {
           position: absolute;
           inset: 0;
-          z-index: 1;
-          pointer-events: none;
 
           background:
             linear-gradient(
               90deg,
-              rgba(0, 0, 0, 0.86) 0%,
-              rgba(0, 0, 0, 0.52) 35%,
-              rgba(0, 0, 0, 0.08) 75%,
-              rgba(0, 0, 0, 0.20) 100%
+              rgba(0,0,0,0.85) 0%,
+              rgba(0,0,0,0.55) 38%,
+              rgba(0,0,0,0.15) 75%
             ),
             linear-gradient(
               0deg,
-              rgba(0, 0, 0, 0.90) 0%,
-              transparent 45%,
-              rgba(0, 0, 0, 0.15) 100%
+              rgba(0,0,0,0.92) 0%,
+              transparent 55%
             );
-        }
 
-        /* Golden Ambient Effect */
-
-        .luxury-ambient {
-          position: absolute;
-          bottom: -180px;
-          left: -150px;
-          width: 550px;
-          height: 550px;
-          border-radius: 50%;
           pointer-events: none;
-          z-index: 2;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.13),
-            transparent 70%
-          );
+          z-index: 1;
         }
 
-        /* Main Content */
+        /* GOLDEN AMBIENT LIGHT */
 
-        .luxury-content {
+        .hero-golden-ambient {
           position: absolute;
           inset: 0;
-          z-index: 5;
+
+          background:
+            radial-gradient(
+              ellipse at 15% 65%,
+              rgba(212,175,55,0.08),
+              transparent 55%
+            );
+
+          pointer-events: none;
+          z-index: 2;
+        }
+
+        /* MAIN CONTENT */
+
+        .hero-main-content {
+          position: absolute;
+          inset: 0;
           display: flex;
           align-items: center;
-          padding: 0 10%;
+          justify-content: flex-start;
+          padding: 0 10% 35px;
+          z-index: 3;
           pointer-events: none;
         }
 
-        .luxury-content-inner {
-          max-width: 750px;
-          color: white;
+        .hero-content-inner {
+          width: 100%;
+          max-width: 850px;
         }
 
-        /* Featured Profile Badge */
+        /* FEATURED PROFILE BADGE */
 
-        .luxury-badge {
+        .hero-profile-badge {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 10px;
-          padding: 9px 18px;
-          margin-bottom: 22px;
-
-          color: #f5d779;
-          background: rgba(212, 175, 55, 0.09);
-
-          border: 1px solid rgba(212, 175, 55, 0.35);
+          padding: 11px 21px;
           border-radius: 50px;
+
+          background: rgba(212,175,55,0.12);
+
+          border:
+            1px solid rgba(238,202,115,0.35);
+
+          color: #f6d987;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 2.8px;
+          text-transform: uppercase;
 
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
 
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 3px;
-          text-transform: uppercase;
+          margin-bottom: 24px;
         }
 
-        /* Profile Name */
+        .hero-profile-badge svg {
+          flex-shrink: 0;
+        }
 
-        .luxury-heading {
+        /* PROFILE NAME */
+
+        .hero-profile-heading {
           margin: 0;
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(48px, 6.5vw, 96px);
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: clamp(52px, 6vw, 100px);
           font-weight: 500;
-          line-height: 1.08;
+          line-height: 1.12;
           letter-spacing: -2px;
+          color: #fff3ce;
 
           background: linear-gradient(
             110deg,
-            #ffffff 15%,
-            #fff8df 45%,
-            #f5d779 85%
+            #ffffff 5%,
+            #fff6dd 35%,
+            #f4d58a 75%,
+            #d4af37 100%
           );
 
           background-clip: text;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
 
-          filter: drop-shadow(
-            0 5px 18px rgba(0, 0, 0, 0.35)
-          );
+          overflow-wrap: anywhere;
+
+          filter:
+            drop-shadow(
+              0 5px 20px rgba(0,0,0,0.25)
+            );
         }
 
-        /* Golden Divider */
+        /* GOLDEN DIVIDER */
 
-        .luxury-divider {
+        .hero-profile-divider {
           display: flex;
           align-items: center;
-          gap: 12px;
-          margin: 25px 0;
+          gap: 14px;
+          margin: 24px 0;
         }
 
-        .luxury-divider-line {
-          width: 85px;
+        .hero-profile-diamond {
+          width: 9px;
+          height: 9px;
+
+          transform: rotate(45deg);
+
+          background: #e6c264;
+
+          box-shadow:
+            0 0 13px rgba(212,175,55,0.65);
+        }
+
+        .hero-profile-line {
+          width: 150px;
           height: 1px;
 
           background: linear-gradient(
             90deg,
-            #d4af37,
-            rgba(212, 175, 55, 0.15)
+            #e3bd5e,
+            transparent
           );
         }
 
-        .luxury-diamond {
-          width: 7px;
-          height: 7px;
-          background: #d4af37;
-          transform: rotate(45deg);
+        /* PROFILE AGE */
 
-          box-shadow:
-            0 0 12px rgba(212, 175, 55, 0.7);
-        }
-
-        /* Age */
-
-        .luxury-age {
-          color: #f5f5f5;
-          font-size: 25px;
-          font-weight: 300;
+        .hero-profile-age {
+          margin: 0;
+          color: #f2eee4;
+          font-size: 24px;
+          font-weight: 400;
           letter-spacing: 3px;
           line-height: 1.5;
         }
 
-        /* Action Buttons */
+        /* DESKTOP CONTACT ACTIONS */
 
-        .luxury-actions {
+        .hero-contact-actions {
           position: absolute;
           right: 7%;
-          bottom: 85px;
-          z-index: 10;
+          bottom: 95px;
           display: flex;
           align-items: center;
-          gap: 16px;
+          gap: 15px;
+          z-index: 5;
         }
 
-        .luxury-action-button {
+        .hero-contact-button {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 10px;
-
-          padding: 15px 30px;
+          min-width: 165px;
+          padding: 17px 26px;
+          min-height: 56px;
           border-radius: 50px;
-
-          font-size: 14px;
-          font-weight: 600;
-          letter-spacing: 0.4px;
-          white-space: nowrap;
           text-decoration: none;
+          font-size: 15px;
+          font-weight: 600;
+          white-space: nowrap;
 
-          transition: all 0.35s ease;
+          transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+
+          -webkit-tap-highlight-color: transparent;
         }
 
-        .luxury-action-button::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -130%;
-          width: 75%;
-          height: 100%;
-          z-index: -1;
+        .hero-contact-button svg {
+          flex-shrink: 0;
+        }
 
-          transform: skewX(-25deg);
+        /* WHATSAPP */
 
+        .hero-whatsapp-button {
           background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.4),
-            transparent
-          );
-
-          transition: left 0.7s ease;
-        }
-
-        .luxury-action-button:hover::before {
-          left: 150%;
-        }
-
-        /* WhatsApp Button */
-
-        .luxury-whatsapp {
-          background: linear-gradient(
-            120deg,
-            #128c4b,
-            #20b95c,
-            #15964b
+            135deg,
+            #0a914d,
+            #08773e
           );
 
           color: #ffffff;
 
-          border: 1px solid rgba(110, 255, 161, 0.35);
+          border:
+            1px solid rgba(255,255,255,0.25);
 
           box-shadow:
-            0 6px 25px rgba(37, 211, 102, 0.23);
+            0 8px 30px rgba(16,185,95,0.28);
         }
 
-        .luxury-whatsapp:hover {
-          transform: translateY(-4px);
+        /* CONTACT US */
 
-          box-shadow:
-            0 10px 32px rgba(37, 211, 102, 0.4);
-        }
-
-        /* Contact Button */
-
-        .luxury-contact {
-          color: #111111;
+        .hero-call-button {
+          color: #1b1405;
 
           background: linear-gradient(
             120deg,
-            #b98a27,
-            #f5d779,
+            #bd8e2b,
+            #fff0b5,
+            #e3bd5a,
             #d4af37
           );
 
-          border: 1px solid rgba(255, 230, 152, 0.65);
+          border:
+            1px solid rgba(255,240,177,0.65);
 
           box-shadow:
-            0 6px 25px rgba(212, 175, 55, 0.23);
+            0 8px 30px rgba(212,175,55,0.20);
         }
 
-        .luxury-contact:hover {
-          transform: translateY(-4px);
+        @media (hover: hover) and (pointer: fine) {
 
-          box-shadow:
-            0 10px 32px rgba(212, 175, 55, 0.4);
+          .hero-contact-button:hover {
+            transform: translateY(-4px);
+          }
+
+          .hero-whatsapp-button:hover {
+            box-shadow:
+              0 12px 35px rgba(16,185,95,0.42);
+          }
+
+          .hero-call-button:hover {
+            box-shadow:
+              0 12px 35px rgba(212,175,55,0.38);
+          }
         }
 
-        .luxury-action-button:active {
+        .hero-contact-button:active {
           transform: scale(0.96);
         }
 
-        /* Navigation Arrows */
+        /* BOTTOM SLIDER CONTROLS */
 
-        .luxury-arrow {
+        .hero-slider-controls {
           position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          z-index: 10;
-
-          width: 52px;
-          height: 52px;
-          border-radius: 50%;
-
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          color: #ffffff;
-
-          background: rgba(255, 255, 255, 0.09);
-          border: 1px solid rgba(255, 255, 255, 0.22);
-
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-
-          cursor: pointer;
-          transition: all 0.35s ease;
-        }
-
-        .luxury-arrow:hover {
-          color: #111111;
-          background: #f5d779;
-          border-color: #f5d779;
-
-          transform: translateY(-50%) scale(1.1);
-
-          box-shadow:
-            0 0 25px rgba(212, 175, 55, 0.35);
-        }
-
-        .luxury-arrow-left {
-          left: 25px;
-        }
-
-        .luxury-arrow-right {
-          right: 25px;
-        }
-
-        /* Bottom Controls */
-
-        .luxury-bottom-controls {
-          position: absolute;
-          bottom: 25px;
+          bottom: 26px;
           left: 7%;
           right: 7%;
-          z-index: 10;
 
-          display: flex;
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+
           align-items: center;
-          justify-content: space-between;
+          gap: 12px;
+          z-index: 7;
         }
 
-        /* Slide Counter */
+        /* SLIDE COUNTER */
 
-        .luxury-counter {
+        .hero-slide-counter {
           display: flex;
           align-items: center;
           gap: 10px;
+          justify-self: start;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
         }
 
-        .luxury-current-number {
-          color: #f5d779;
+        .hero-current-number {
+          color: #f4d47b;
           font-size: 24px;
           font-weight: 600;
-          font-family: Georgia, serif;
+          line-height: 1;
         }
 
-        .luxury-counter-line {
-          width: 38px;
+        .hero-counter-line {
+          width: 44px;
           height: 1px;
-          background: rgba(255, 255, 255, 0.4);
+
+          background:
+            rgba(255,255,255,0.4);
         }
 
-        .luxury-total-number {
-          color: #cccccc;
-          font-size: 14px;
-          font-weight: 400;
+        .hero-total-number {
+          color: #dedede;
+          font-size: 16px;
+          line-height: 1;
         }
 
-        /* Navigation Dots */
+        /* NAVIGATION DOTS */
 
-        .luxury-dots {
-          position: absolute;
-          left: 50%;
-          transform: translateX(-50%);
-          display: flex;
-          align-items: center;
-          gap: 4px;
-        }
-
-        .luxury-dot {
+        .hero-navigation-dots {
           display: flex;
           align-items: center;
           justify-content: center;
-          min-width: 24px;
-          height: 32px;
-          cursor: pointer;
-          background: transparent;
-          border: none;
-          padding: 0;
+          gap: 2px;
         }
 
-        .luxury-dot span {
-          display: block;
-          width: 9px;
-          height: 9px;
-          border-radius: 30px;
-          background: rgba(255, 255, 255, 0.45);
-          transition: all 0.4s ease;
-        }
-
-        .luxury-dot:hover span {
-          background: #f5d779;
-        }
-
-        .luxury-dot.dot-active span {
-          width: 38px;
-
-          background: linear-gradient(
-            90deg,
-            #b98a27,
-            #f5d779
-          );
-
-          box-shadow:
-            0 0 12px rgba(212, 175, 55, 0.4);
-        }
-
-        /* Pause Play Button */
-
-        .luxury-pause {
+        .hero-navigation-dot {
           display: flex;
           align-items: center;
           justify-content: center;
-
-          width: 38px;
+          width: 28px;
           height: 38px;
-          border-radius: 50%;
-
-          color: #f5d779;
-          background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(212, 175, 55, 0.35);
-
-          backdrop-filter: blur(10px);
+          padding: 0;
+          border: none;
+          background: transparent;
           cursor: pointer;
 
-          transition: all 0.3s ease;
+          -webkit-tap-highlight-color: transparent;
         }
 
-        .luxury-pause:hover {
-          color: #111111;
-          background: #f5d779;
+        .hero-navigation-dot span {
+          display: block;
+          width: 7px;
+          height: 7px;
+          border-radius: 20px;
+
+          background:
+            rgba(255,255,255,0.45);
+
+          transition:
+            width 0.35s ease,
+            background 0.35s ease;
         }
 
-        /* Progress Bar */
-
-        .luxury-progress-track {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          width: 100%;
-          height: 3px;
-          z-index: 12;
-
-          background: rgba(255, 255, 255, 0.12);
-        }
-
-        .luxury-progress {
-          width: 100%;
-          height: 100%;
-          transform-origin: left;
+        .hero-navigation-dot.hero-dot-active span {
+          width: 25px;
 
           background: linear-gradient(
             90deg,
-            #b8860b,
-            #f5d779,
+            #d4af37,
             #fff0b3
           );
 
           box-shadow:
-            0 0 10px rgba(212, 175, 55, 0.7);
-
-          animation: luxuryProgress 3s linear forwards;
+            0 0 12px rgba(212,175,55,0.5);
         }
 
-        @keyframes luxuryProgress {
-          from {
-            transform: scaleX(0);
-          }
+        /* PLAY AND PAUSE BUTTON */
 
-          to {
-            transform: scaleX(1);
-          }
+        .hero-play-pause {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          justify-self: end;
+
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          border-radius: 50%;
+
+          background: rgba(20,20,20,0.65);
+
+          border:
+            1px solid rgba(212,175,55,0.45);
+
+          color: #f5d779;
+          cursor: pointer;
+
+          transition:
+            background 0.3s ease,
+            color 0.3s ease;
+
+          -webkit-tap-highlight-color: transparent;
         }
 
-        .luxury-slider button:focus-visible,
-        .luxury-slider a:focus-visible {
+        .hero-play-pause:hover {
+          background: #d4af37;
+          color: #111111;
+        }
+
+        /* GOLDEN PROGRESS BAR */
+
+        .hero-slider-progress-track {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+
+          width: 100%;
+          height: 3px;
+
+          background:
+            rgba(255,255,255,0.12);
+
+          overflow: hidden;
+          z-index: 8;
+        }
+
+        .hero-slider-progress-fill {
+          width: 100%;
+          height: 100%;
+
+          background: linear-gradient(
+            90deg,
+            #b68a2b,
+            #e6c263,
+            #fff1b7,
+            #d4af37
+          );
+
+          transform: scaleX(0);
+          transform-origin: left center;
+        }
+
+        /* ACCESSIBILITY */
+
+        .premium-hero-slider:focus-visible,
+        .premium-hero-slider button:focus-visible,
+        .premium-hero-slider a:focus-visible {
           outline: 2px solid #f5d779;
-          outline-offset: 5px;
+          outline-offset: 4px;
         }
 
-        /* Tablet Responsive */
+        /* TABLET RESPONSIVE */
 
         @media (max-width: 1024px) {
-          .luxury-slider {
-            height: 550px;
+
+          .premium-hero-slider {
+            height: 540px;
           }
 
-          .luxury-content {
-            padding: 0 11%;
+          .hero-main-content {
+            padding: 0 10% 70px;
           }
 
-          .luxury-heading {
-            font-size: 65px;
+          .hero-profile-heading {
+            font-size: clamp(46px, 7vw, 75px);
           }
 
-          .luxury-arrow {
-            width: 45px;
-            height: 45px;
+          .hero-profile-age {
+            font-size: 21px;
           }
 
-          .luxury-arrow-left {
-            left: 15px;
+          .hero-contact-actions {
+            right: 7%;
+            bottom: 90px;
           }
 
-          .luxury-arrow-right {
-            right: 15px;
-          }
-
-          .luxury-action-button {
-            padding: 14px 24px;
+          .hero-contact-button {
+            min-width: 145px;
+            padding: 14px 20px;
+            min-height: 50px;
+            font-size: 14px;
           }
         }
 
-        /* Mobile Responsive */
+        /* MOBILE RESPONSIVE */
 
         @media (max-width: 768px) {
-          .luxury-slider {
-            height: 560px;
-          }
 
-          .luxury-slide-image {
-            background-position: center top;
-          }
+          .premium-hero-slider {
+            height: 540px;
 
-          .luxury-overlay {
-            background: linear-gradient(
-              0deg,
-              rgba(0, 0, 0, 0.97) 0%,
-              rgba(0, 0, 0, 0.75) 25%,
-              rgba(0, 0, 0, 0.35) 58%,
-              rgba(0, 0, 0, 0.08) 100%
+            height: clamp(
+              420px,
+              65svh,
+              560px
             );
           }
 
-          .luxury-content {
+          .hero-slide-image {
+            object-position: center top;
+          }
+
+          .hero-dark-overlay {
+            background: linear-gradient(
+              0deg,
+              rgba(0,0,0,0.97) 0%,
+              rgba(0,0,0,0.78) 22%,
+              rgba(0,0,0,0.30) 60%,
+              rgba(0,0,0,0.06) 100%
+            );
+          }
+
+          .hero-main-content {
             align-items: flex-end;
             justify-content: center;
-            padding: 0 20px 165px;
+            padding: 0 20px 100px;
             text-align: center;
           }
 
-          .luxury-content-inner {
+          .hero-content-inner {
             width: 100%;
           }
 
-          .luxury-heading {
+          .hero-profile-heading {
             font-size: clamp(36px, 9vw, 56px);
+            line-height: 1.15;
             letter-spacing: -1px;
           }
 
-          .luxury-badge {
-            font-size: 9px;
-            padding: 8px 14px;
+          .hero-profile-badge {
+            padding: 9px 17px;
+            font-size: 10px;
             letter-spacing: 2px;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
           }
 
-          .luxury-age {
-            font-size: 19px;
-            letter-spacing: 2px;
-          }
-
-          .luxury-divider {
+          .hero-profile-divider {
             justify-content: center;
-            margin: 16px 0;
+            margin: 17px 0;
+            gap: 10px;
           }
 
-          .luxury-divider-line {
-            width: 55px;
+          .hero-profile-line {
+            width: 52px;
           }
 
-          .luxury-actions {
-            left: 50%;
-            right: auto;
-            bottom: 85px;
-            width: calc(100% - 32px);
-            max-width: 400px;
-            justify-content: center;
-            transform: translateX(-50%);
-            gap: 12px;
+          .hero-profile-divider::before {
+            content: "";
+            display: block;
+            width: 52px;
+            height: 1px;
+
+            background: linear-gradient(
+              90deg,
+              transparent,
+              #e3bd5e
+            );
           }
 
-          .luxury-action-button {
-            flex: 1;
-            padding: 14px 12px;
-            font-size: 13px;
-            gap: 7px;
-          }
-
-          .luxury-arrow {
-            width: 40px;
-            height: 40px;
-            top: 30%;
-          }
-
-          .luxury-arrow-left {
-            left: 12px;
-          }
-
-          .luxury-arrow-right {
-            right: 12px;
-          }
-
-          .luxury-bottom-controls {
-            left: 5%;
-            right: 5%;
-            bottom: 22px;
-          }
-
-          .luxury-current-number {
-            font-size: 19px;
-          }
-
-          .luxury-counter-line {
-            width: 18px;
-          }
-
-          .luxury-counter {
-            gap: 6px;
-          }
-
-          .luxury-total-number {
-            font-size: 12px;
-          }
-
-          .luxury-dot span {
+          .hero-profile-diamond {
             width: 7px;
             height: 7px;
           }
 
-          .luxury-dot.dot-active span {
-            width: 28px;
+          .hero-profile-age {
+            font-size: 18px;
+            letter-spacing: 2.5px;
           }
 
-          .luxury-pause {
-            width: 35px;
-            height: 35px;
-          }
-        }
+          /* Mobile Fixed Contact Bar Exists */
 
-        /* Small Mobile */
-
-        @media (max-width: 380px) {
-          .luxury-slider {
-            height: 520px;
-          }
-
-          .luxury-heading {
-            font-size: 34px;
-          }
-
-          .luxury-action-button {
-            font-size: 12px;
-            padding: 13px 8px;
-          }
-
-          .luxury-counter-line {
+          .hero-contact-actions {
             display: none;
           }
 
-          .luxury-dots {
+          .hero-slider-controls {
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            gap: 6px;
+          }
+
+          .hero-current-number {
+            font-size: 19px;
+          }
+
+          .hero-total-number {
+            font-size: 14px;
+          }
+
+          .hero-counter-line {
+            width: 24px;
+          }
+
+          .hero-slide-counter {
+            gap: 6px;
+          }
+
+          .hero-navigation-dot {
+            width: 25px;
+            height: 38px;
+          }
+
+          .hero-navigation-dot span {
+            width: 6px;
+            height: 6px;
+          }
+
+          .hero-navigation-dot.hero-dot-active span {
+            width: 21px;
+          }
+
+          .hero-play-pause {
+            width: 42px;
+            height: 42px;
+          }
+
+          .hero-slider-progress-track {
+            height: 3px;
+          }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+          .premium-hero-slider {
+            height: 450px;
+
+            height: clamp(
+              390px,
+              62svh,
+              480px
+            );
+          }
+
+          .hero-main-content {
+            padding: 0 15px 90px;
+          }
+
+          .hero-profile-heading {
+            font-size: 34px;
+          }
+
+          .hero-profile-badge {
+            font-size: 9px;
+            padding: 8px 14px;
+          }
+
+          .hero-profile-age {
+            font-size: 16px;
+          }
+
+          .hero-slider-controls {
+            left: 12px;
+            right: 12px;
+          }
+
+          .hero-counter-line {
+            width: 15px;
+          }
+
+          .hero-current-number {
+            font-size: 17px;
+          }
+
+          .hero-total-number {
+            font-size: 12px;
+          }
+
+          .hero-navigation-dots {
             gap: 0;
+          }
+
+          .hero-navigation-dot {
+            width: 24px;
+          }
+        }
+
+        /* REDUCED MOTION SUPPORT */
+
+        /* Replay only the featured profile details on a slide change. */
+        @keyframes featuredBadgeEnter {
+          from { opacity: 0; transform: translateY(-7px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes featuredTextEnter {
+          from { opacity: 0; transform: translateY(14px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes featuredDiamondEnter {
+          from { opacity: 0; transform: rotate(-45deg) scale(.3); }
+          to { opacity: 1; transform: rotate(45deg) scale(1); }
+        }
+
+        @keyframes featuredRuleEnter {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-content-inner > .hero-profile-badge {
+            animation: featuredBadgeEnter 440ms ease-out backwards;
+          }
+
+          .hero-content-inner > .hero-profile-heading {
+            animation: featuredTextEnter 620ms cubic-bezier(.2,.75,.25,1) 90ms backwards;
+          }
+
+          .hero-content-inner .hero-profile-diamond {
+            animation: featuredDiamondEnter 440ms ease-out 290ms backwards;
+          }
+
+          .hero-content-inner .hero-profile-line,
+          .hero-content-inner .hero-profile-divider::before {
+            transform-origin: left center;
+            animation: featuredRuleEnter 480ms cubic-bezier(.2,.75,.25,1) 380ms backwards;
+          }
+
+          .hero-content-inner .hero-profile-divider::before {
+            transform-origin: right center;
+          }
+
+          .hero-content-inner > .hero-profile-age {
+            animation: featuredTextEnter 480ms ease-out 480ms backwards;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .luxury-slide-image,
-          .luxury-action-button,
-          .luxury-arrow,
-          .luxury-dot span {
-            transition: none;
-          }
 
-          .luxury-slide-image.slide-active {
-            transform: none;
-          }
-
-          .luxury-progress {
-            animation: none;
+          .premium-hero-slider *,
+          .premium-hero-slider *::before,
+          .premium-hero-slider *::after {
+            animation: none !important;
+            transition: none !important;
           }
         }
+
       `}</style>
 
-      <motion.div
-        className="luxury-slider"
-        role="region"
+      {/* ====================================
+          MAIN FEATURED SLIDER
+      ==================================== */}
+
+      <section
+        ref={sliderRef}
+        tabIndex={0}
+        className="premium-hero-slider"
         aria-label="Featured profiles"
         aria-roledescription="carousel"
-        initial={{ opacity: 0.2, y: 60 }}
-        transition={{ duration: 1 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => {
+          touchStart.current = null;
+        }}
+        onKeyDown={handleKeyDown}
       >
-        {/* Background Images */}
+        {/* ==================================
+            ORIGINAL PROFILE IMAGES
+        ================================== */}
 
         {slides.map((slide, index) => (
-          <div
-            key={index}
+          <img
+            key={slide.image}
+            src={slide.image}
+            alt=""
             aria-hidden="true"
-            className={`luxury-slide-image ${
-              index === currentIndex ? "slide-active" : ""
+            className={`hero-slide-image ${
+              index === currentIndex ? "hero-image-active" : ""
             }`}
-            style={{
-              backgroundImage: slide.image,
-            }}
+            fetchPriority={index === 0 ? "high" : "low"}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+            draggable={false}
           />
         ))}
 
-        {/* Premium Dark Overlay */}
+        {/* Dark Background Overlay */}
 
-        <div className="luxury-overlay"></div>
+        <div className="hero-dark-overlay" aria-hidden="true" />
 
         {/* Golden Ambient Light */}
 
-        <div className="luxury-ambient"></div>
+        <div className="hero-golden-ambient" aria-hidden="true" />
 
-        {/* Animated Profile Content */}
+        {/* ==================================
+            PROFILE CONTENT
+        ================================== */}
 
-        <div className="luxury-content">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              className="luxury-content-inner"
-              initial={{
-                opacity: 0,
-                y: 25,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                y: -20,
-              }}
-              transition={{
-                duration: 0.45,
-                ease: "easeOut",
-              }}
-            >
-              {/* Premium Badge */}
+        <div className="hero-main-content">
+          <div
+            className="hero-content-inner"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${currentIndex + 1} of ${slides.length}`}
+            aria-live={shouldPause ? "polite" : "off"}
+          >
+            <React.Fragment key={currentIndex}>
+              {/* Featured Badge */}
 
-              <motion.div
-                className="luxury-badge"
-                initial={{
-                  opacity: 0,
-                  x: -20,
-                }}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                transition={{
-                  duration: 0.5,
-                }}
-              >
-                <Sparkles size={15} />
+              <div className="hero-profile-badge">
+                <Sparkles size={15} aria-hidden="true" />
 
                 <span>Featured Profile</span>
-              </motion.div>
+              </div>
 
-              {/* Profile Name */}
+              {/* Original Profile Name */}
 
-              <motion.h1
-                className="luxury-heading"
-                initial={{
-                  opacity: 0,
-                  y: 30,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.1,
-                }}
-              >
-                {slides[currentIndex].heading}
-              </motion.h1>
+              <h2 className="hero-profile-heading">{currentSlide.heading}</h2>
 
-              {/* Premium Golden Divider */}
+              {/* Golden Divider */}
 
-              <motion.div
-                className="luxury-divider"
-                initial={{
-                  opacity: 0,
-                  scaleX: 0,
-                }}
-                animate={{
-                  opacity: 1,
-                  scaleX: 1,
-                }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.2,
-                }}
-              >
-                <div className="luxury-diamond"></div>
+              <div className="hero-profile-divider" aria-hidden="true">
+                <div className="hero-profile-diamond" />
 
-                <div className="luxury-divider-line"></div>
-              </motion.div>
+                <div className="hero-profile-line" />
+              </div>
 
-              {/* Profile Age */}
+              {/* Original Profile Age */}
 
-              <motion.p
-                className="luxury-age"
-                initial={{
-                  opacity: 0,
-                  y: 15,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.3,
-                }}
-              >
-                {slides[currentIndex].age}
-              </motion.p>
-            </motion.div>
-          </AnimatePresence>
+              <p className="hero-profile-age">{currentSlide.age}</p>
+            </React.Fragment>
+          </div>
         </div>
 
-        {/* Fixed Action Buttons */}
+        {/* ==================================
+            DESKTOP CONTACT BUTTONS
+        ================================== */}
 
-        <div className="luxury-actions">
+        <div className="hero-contact-actions">
           {/* WhatsApp Button */}
 
           <a
-            href="https://walink.me/87l1ee"
+            href={WHATSAPP_URL}
             target="_blank"
-            className="luxury-action-button luxury-whatsapp"
+            rel="noopener noreferrer"
+            className="hero-contact-button hero-whatsapp-button"
             aria-label="Contact on WhatsApp"
           >
-            <MessageCircle size={20} />
+            <MessageCircle size={20} aria-hidden="true" />
 
             <span>WhatsApp</span>
           </a>
 
-          {/* Contact Button */}
+          {/* Contact Us Button */}
 
           <a
-            href="tel:+91 9155740236"
-            className="luxury-action-button luxury-contact"
+            href={`tel:${PHONE_NUMBER}`}
+            className="hero-contact-button hero-call-button"
             aria-label="Contact Us"
           >
-            <Phone size={18} />
+            <Phone size={18} aria-hidden="true" />
 
             <span>Contact Us</span>
           </a>
         </div>
 
-        {/* Previous Slide Arrow */}
+        {/* ==================================
+            BOTTOM NAVIGATION CONTROLS
+        ================================== */}
 
-        <button
-          type="button"
-          onClick={previousSlide}
-          className="luxury-arrow luxury-arrow-left"
-          aria-label="Previous slide"
-        >
-          <ChevronLeft size={27} strokeWidth={1.8} />
-        </button>
-
-        {/* Next Slide Arrow */}
-
-        <button
-          type="button"
-          onClick={nextSlide}
-          className="luxury-arrow luxury-arrow-right"
-          aria-label="Next slide"
-        >
-          <ChevronRight size={27} strokeWidth={1.8} />
-        </button>
-
-        {/* Bottom Navigation Controls */}
-
-        <div className="luxury-bottom-controls">
+        <div className="hero-slider-controls">
           {/* Slide Counter */}
 
-          <div className="luxury-counter">
-            <span className="luxury-current-number">
+          <div className="hero-slide-counter" aria-hidden="true">
+            <span className="hero-current-number">
               {String(currentIndex + 1).padStart(2, "0")}
             </span>
 
-            <div className="luxury-counter-line"></div>
+            <div className="hero-counter-line" />
 
-            <span className="luxury-total-number">
+            <span className="hero-total-number">
               {String(slides.length).padStart(2, "0")}
             </span>
           </div>
 
           {/* Navigation Dots */}
 
-          <div className="luxury-dots">
-            {slides.map((_, index) => (
+          <div className="hero-navigation-dots">
+            {slides.map((slide, index) => (
               <button
-                key={index}
+                key={slide.image}
                 type="button"
                 onClick={() => goToSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
                 aria-current={index === currentIndex ? "true" : undefined}
-                className={`luxury-dot ${
-                  index === currentIndex ? "dot-active" : ""
+                className={`hero-navigation-dot ${
+                  index === currentIndex ? "hero-dot-active" : ""
                 }`}
               >
-                <span></span>
+                <span aria-hidden="true" />
               </button>
             ))}
           </div>
 
-          {/* Play Pause Button */}
+          {/* Visible Play Pause Button */}
 
           <button
             type="button"
-            className="luxury-pause"
-            onClick={() => setIsPaused(!isPaused)}
+            className="hero-play-pause"
+            onClick={() => {
+              setIsPaused((previous) => !previous);
+            }}
             aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
           >
             {isPaused ? (
-              <Play size={16} fill="currentColor" />
+              <Play size={16} fill="currentColor" aria-hidden="true" />
             ) : (
-              <Pause size={16} fill="currentColor" />
+              <Pause size={16} fill="currentColor" aria-hidden="true" />
             )}
           </button>
         </div>
 
-        {/* Animated Golden Progress Bar */}
+        {/* ==================================
+            GOLDEN PROGRESS BAR
+        ================================== */}
 
-        <div className="luxury-progress-track">
-          <div
-            key={`${currentIndex}-${isPaused}`}
-            className="luxury-progress"
-            style={{
-              animationPlayState: isPaused ? "paused" : "running",
-            }}
-          ></div>
+        <div className="hero-slider-progress-track" aria-hidden="true">
+          <div ref={progressRef} className="hero-slider-progress-fill" />
         </div>
-      </motion.div>
+      </section>
     </>
   );
 };

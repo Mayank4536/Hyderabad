@@ -1,103 +1,97 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, {
+  useContext,
+  useMemo,
+} from "react";
+
 import { AppContext } from "../context/AppContext";
+
 import ProfileItem from "./ProfileItem";
+
+// ==========================================
+// MAIN RELATED PROFILE COMPONENT
+// ==========================================
 
 const RelatedProfile = ({ category }) => {
   const { profiles } = useContext(AppContext);
 
-  const [related, setRelated] = useState([]);
+  // ========================================
+  // ORIGINAL RELATED PROFILE FILTER
+  // ========================================
 
-  useEffect(() => {
-    if (profiles.length > 0) {
-      let profilesCopy = profiles.slice();
-
-      profilesCopy = profilesCopy.filter(
-        (item) => category === item.category
-      );
-
-      setRelated(profilesCopy.slice(0, 6));
-    } else {
-      setRelated([]);
+  const related = useMemo(() => {
+    if (!Array.isArray(profiles)) {
+      return [];
     }
+
+    return profiles
+      .filter(
+        (item) =>
+          item && item.category === category
+      )
+      .slice(0, 6);
   }, [profiles, category]);
 
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN RELATED PROFILE SECTION
+        ====================================== */
+
         .premium-related-section {
           position: relative;
+
+          display: block;
+
           isolation: isolate;
-          overflow: hidden;
 
           width: 100%;
+          max-width: 100%;
+
           margin-top: 25px;
+
           padding: 70px 20px;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #101010 50%,
-            #050505 100%
-          );
+          box-sizing: border-box;
+
+          background:
+            radial-gradient(
+              ellipse at 10% 0%,
+              rgba(212,175,55,0.075),
+              transparent 55%
+            ),
+            radial-gradient(
+              ellipse at 90% 100%,
+              rgba(212,175,55,0.055),
+              transparent 55%
+            ),
+            linear-gradient(
+              180deg,
+              #050505 0%,
+              #101010 50%,
+              #050505 100%
+            );
+
+          color: #ffffff;
         }
 
-        .premium-related-section,
         .premium-related-section *,
         .premium-related-section *::before,
         .premium-related-section *::after {
           box-sizing: border-box;
         }
 
-        /* Golden Ambient Background */
-
-        .premium-related-section::before {
-          content: "";
-          position: absolute;
-          top: -300px;
-          left: -250px;
-
-          width: 700px;
-          height: 700px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.10),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-related-section::after {
-          content: "";
-          position: absolute;
-          bottom: -300px;
-          right: -250px;
-
-          width: 700px;
-          height: 700px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.08),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Premium Golden Top Border */
+        /* ======================================
+           PREMIUM GOLDEN TOP BORDER
+        ====================================== */
 
         .related-top-border {
           position: absolute;
+
           top: 0;
           left: 50%;
+
           transform: translateX(-50%);
 
           width: 85%;
@@ -106,20 +100,25 @@ const RelatedProfile = ({ category }) => {
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.25),
+            rgba(212,175,55,0.25),
             #d4af37,
-            rgba(212, 175, 55, 0.25),
+            rgba(212,175,55,0.25),
             transparent
           );
 
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.12);
+            0 0 15px rgba(212,175,55,0.12);
+
+          pointer-events: none;
         }
 
-        /* Center Background Glow */
+        /* ======================================
+           CENTER GOLDEN BACKGROUND
+        ====================================== */
 
         .related-center-glow {
           position: absolute;
+
           top: 50%;
           left: 50%;
 
@@ -127,117 +126,156 @@ const RelatedProfile = ({ category }) => {
 
           width: 100%;
           max-width: 1000px;
+
           height: 500px;
+          max-height: 100%;
 
           background: radial-gradient(
             ellipse,
-            rgba(212, 175, 55, 0.045),
+            rgba(212,175,55,0.045),
             transparent 70%
           );
 
           pointer-events: none;
+
           z-index: -1;
         }
 
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .related-premium-container {
           position: relative;
+
           width: 100%;
           max-width: 1280px;
+
           margin: 0 auto;
+          padding: 0;
+
           z-index: 1;
         }
 
-        /* Premium Header */
+        /* ======================================
+           PREMIUM HEADER
+        ====================================== */
 
         .related-premium-header {
+          position: relative;
+
+          display: flex;
+
+          flex-direction: column;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 100%;
+
+          margin: 0 auto 48px;
+
+          padding: 0;
+
           text-align: center;
-          margin-bottom: 48px;
-
-          animation: relatedHeaderEntry 0.8s ease both;
         }
 
-        @keyframes relatedHeaderEntry {
-          from {
-            opacity: 0;
-            transform: translateY(25px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        /* Premium Badge */
+        /* ======================================
+           ORIGINAL EXPLORE MORE BADGE
+        ====================================== */
 
         .related-premium-badge {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
+
           gap: 10px;
 
           padding: 10px 22px;
+
           margin-bottom: 22px;
 
           color: #f5d779;
 
           font-size: 11px;
           font-weight: 600;
+
+          line-height: 1.5;
+
           letter-spacing: 3px;
+
           text-transform: uppercase;
 
-          background: rgba(212, 175, 55, 0.075);
+          background: linear-gradient(
+            135deg,
+            rgba(212,175,55,0.13),
+            rgba(212,175,55,0.035)
+          );
 
-          border: 1px solid rgba(212, 175, 55, 0.3);
+          border: 1px solid
+            rgba(212,175,55,0.3);
+
           border-radius: 50px;
 
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-
           box-shadow:
-            0 5px 18px rgba(212, 175, 55, 0.05);
+            0 5px 18px rgba(212,175,55,0.05),
+            inset 0 1px 0
+            rgba(255,255,255,0.04);
         }
 
         .related-premium-badge svg {
+          display: block;
+
+          width: 17px;
+          height: 17px;
+
           color: #f5d779;
+
           flex-shrink: 0;
 
-          animation: relatedSparkle 3s ease-in-out infinite;
+          pointer-events: none;
         }
 
-        @keyframes relatedSparkle {
-          0%, 100% {
-            opacity: 0.65;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-
-        /* Original Heading */
+        /* ======================================
+           ORIGINAL HEADING
+        ====================================== */
 
         .related-premium-heading {
           position: relative;
-          margin: 0;
+
+          display: block;
+
+          width: 100%;
+
+          margin: 0 auto;
+          padding: 0;
 
           color: #ffffff;
 
-          font-family: Georgia, "Times New Roman", serif;
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
           font-size: clamp(32px, 4vw, 52px);
+
           font-weight: 500;
+
           line-height: 1.3;
+
           letter-spacing: 1px;
 
           text-align: center;
+
           text-wrap: balance;
+
+          overflow-wrap: break-word;
         }
 
-        /* Golden Gradient Text */
+        /* ======================================
+           GOLDEN GRADIENT TEXT
+        ====================================== */
 
         .related-golden-text {
           background: linear-gradient(
@@ -249,39 +287,39 @@ const RelatedProfile = ({ category }) => {
             #f5d779
           );
 
-          background-size: 200% auto;
+          color: #e8c76a;
 
           background-clip: text;
+
           -webkit-background-clip: text;
+
           -webkit-text-fill-color: transparent;
-
-          animation: relatedGoldShine 7s linear infinite;
         }
 
-        @keyframes relatedGoldShine {
-          from {
-            background-position: 0% center;
-          }
-
-          to {
-            background-position: 200% center;
-          }
-        }
-
-        /* Premium Golden Divider */
+        /* ======================================
+           PREMIUM GOLDEN DIVIDER
+        ====================================== */
 
         .related-premium-divider {
           display: flex;
+
           align-items: center;
           justify-content: center;
 
           gap: 14px;
+
+          width: 100%;
+
           margin-top: 25px;
+
+          pointer-events: none;
         }
 
         .related-divider-left {
           width: 130px;
           height: 1px;
+
+          max-width: 35%;
 
           background: linear-gradient(
             90deg,
@@ -294,6 +332,8 @@ const RelatedProfile = ({ category }) => {
           width: 130px;
           height: 1px;
 
+          max-width: 35%;
+
           background: linear-gradient(
             90deg,
             #d4af37,
@@ -305,120 +345,240 @@ const RelatedProfile = ({ category }) => {
           width: 9px;
           height: 9px;
 
+          flex-shrink: 0;
+
           background: #f5d779;
+
           transform: rotate(45deg);
 
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.65);
+            0 0 15px rgba(212,175,55,0.65);
         }
 
-        /* Related Profiles Grid */
+        /* ======================================
+           DESKTOP SIX PROFILE GRID
+        ====================================== */
 
         .related-premium-grid {
+          position: relative;
+
           display: grid;
-          grid-template-columns: repeat(6, minmax(0, 1fr));
+
+          grid-template-columns:
+            repeat(6, minmax(0, 1fr));
 
           column-gap: 18px;
           row-gap: 25px;
 
           width: 100%;
+
           margin: 0 auto;
+          padding: 0;
 
           align-items: stretch;
+
+          list-style: none;
         }
 
-        /* Individual Profile Wrapper */
+        /* ======================================
+           INDIVIDUAL PROFILE WRAPPER
+        ====================================== */
 
         .related-profile-item {
           position: relative;
 
-          width: 100%;
-          height: 100%;
-          min-width: 0;
-
-          animation: relatedCardEntry 0.65s
-            cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-
-        @keyframes relatedCardEntry {
-          from {
-            opacity: 0;
-            transform: translateY(35px) scale(0.96);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        .related-profile-item:hover {
-          z-index: 2;
-        }
-
-        .related-profile-item:focus-within {
-          z-index: 2;
-        }
-
-        /* Existing ProfileItem Compatibility */
-
-        .related-profile-item > a {
           display: flex;
+
           flex-direction: column;
 
           width: 100%;
           height: 100%;
+
+          min-width: 0;
+
+          margin: 0;
+          padding: 0;
+        }
+
+        .related-profile-item:hover,
+        .related-profile-item:focus-within {
+          z-index: 2;
+        }
+
+        /* ======================================
+           EXISTING PROFILE ITEM COMPATIBILITY
+        ====================================== */
+
+        .related-profile-item > a {
+          display: flex;
+
+          flex-direction: column;
+
+          width: 100%;
+          height: 100%;
+
           min-width: 0;
 
           text-decoration: none;
         }
 
-        .related-profile-item .luxury-profile-item {
+        .related-profile-item
+        .luxury-profile-item {
+          display: flex;
+
+          flex-direction: column;
+
+          width: 100%;
           height: 100%;
+
+          min-width: 0;
+
+          flex: 1;
+
           border-radius: 17px;
         }
 
-        .related-profile-item .profile-item-details {
+        /* ======================================
+           PROFILE IMAGE
+        ====================================== */
+
+        .related-profile-item
+        .profile-item-image-wrapper {
+          position: relative;
+
+          display: block;
+
+          width: 100%;
+
+          aspect-ratio: 3 / 4;
+
+          flex-shrink: 0;
+
+          overflow: hidden;
+
+          background: #151515;
+        }
+
+        .related-profile-item
+        .profile-item-image {
+          display: block;
+
+          width: 100%;
+          height: 100%;
+
+          max-width: 100%;
+
+          object-fit: cover;
+
+          object-position: center top;
+        }
+
+        /* ======================================
+           PROFILE DETAILS
+        ====================================== */
+
+        .related-profile-item
+        .profile-item-details {
+          display: flex;
+
+          align-items: center;
+          justify-content: space-between;
+
+          width: 100%;
+
+          min-width: 0;
+          min-height: 65px;
+
           padding: 15px 13px;
+
           gap: 8px;
+
+          flex: 1;
         }
 
-        .related-profile-item .profile-item-name {
+        /* ======================================
+           ORIGINAL PROFILE NAME
+        ====================================== */
+
+        .related-profile-item
+        .profile-item-name {
+          display: block;
+
+          flex: 1;
+
+          min-width: 0;
+
+          margin: 0;
+          padding: 0;
+
           font-size: 18px;
+
+          font-weight: 500;
+
           line-height: 1.4;
+
+          text-align: left;
+
+          overflow-wrap: anywhere;
         }
 
-        .related-profile-item .profile-item-arrow {
+        /* ======================================
+           PREMIUM ARROW
+        ====================================== */
+
+        .related-profile-item
+        .profile-item-arrow {
+          display: inline-flex;
+
+          align-items: center;
+          justify-content: center;
+
           width: 30px;
           height: 30px;
+
+          flex-shrink: 0;
+
+          border-radius: 10px;
         }
 
-        .related-profile-item .profile-item-arrow svg {
+        .related-profile-item
+        .profile-item-arrow svg {
+          display: block;
+
           width: 15px;
           height: 15px;
         }
 
-        /* Bottom Golden Border */
+        /* ======================================
+           BOTTOM GOLDEN BORDER
+        ====================================== */
 
         .related-premium-bottom {
+          position: relative;
+
           width: 100%;
           height: 1px;
 
-          margin-top: 55px;
+          margin: 55px auto 0;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.65),
-            rgba(212, 175, 55, 0.2),
+            rgba(212,175,55,0.2),
+            rgba(212,175,55,0.65),
+            rgba(212,175,55,0.2),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Large Desktop */
+        /* ======================================
+           LARGE DESKTOP
+        ====================================== */
 
         @media (min-width: 1440px) {
+
           .related-premium-container {
             max-width: 1400px;
           }
@@ -429,28 +589,43 @@ const RelatedProfile = ({ category }) => {
           }
         }
 
-        /* Laptop Responsive */
+        /* ======================================
+           LAPTOP THREE PROFILE LAYOUT
+        ====================================== */
 
         @media (max-width: 1199px) {
+
           .related-premium-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns:
+              repeat(3, minmax(0, 1fr));
 
             column-gap: 22px;
             row-gap: 28px;
           }
 
-          .related-profile-item .profile-item-name {
+          .related-profile-item
+          .profile-item-name {
             font-size: 21px;
           }
 
-          .related-profile-item .profile-item-details {
+          .related-profile-item
+          .profile-item-details {
             padding: 17px 15px;
+          }
+
+          .related-profile-item
+          .profile-item-arrow {
+            width: 34px;
+            height: 34px;
           }
         }
 
-        /* Tablet Responsive */
+        /* ======================================
+           TABLET THREE PROFILE LAYOUT
+        ====================================== */
 
         @media (max-width: 1023px) {
+
           .premium-related-section {
             padding: 55px 18px;
           }
@@ -464,22 +639,33 @@ const RelatedProfile = ({ category }) => {
           }
 
           .related-premium-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns:
+              repeat(3, minmax(0, 1fr));
 
             column-gap: 16px;
             row-gap: 22px;
           }
 
-          .related-profile-item .profile-item-name {
+          .related-profile-item
+          .profile-item-name {
             font-size: 19px;
+          }
+
+          .related-profile-item
+          .profile-item-details {
+            padding: 15px 13px;
           }
         }
 
-        /* Mobile Responsive */
+        /* ======================================
+           MOBILE TWO PROFILE LAYOUT
+        ====================================== */
 
         @media (max-width: 767px) {
+
           .premium-related-section {
             margin-top: 18px;
+
             padding: 40px 14px;
           }
 
@@ -489,17 +675,26 @@ const RelatedProfile = ({ category }) => {
 
           .related-premium-badge {
             padding: 9px 17px;
+
             margin-bottom: 18px;
 
             gap: 8px;
 
             font-size: 10px;
+
             letter-spacing: 2px;
+          }
+
+          .related-premium-badge svg {
+            width: 15px;
+            height: 15px;
           }
 
           .related-premium-heading {
             font-size: 32px;
+
             line-height: 1.35;
+
             letter-spacing: 0.5px;
           }
 
@@ -517,29 +712,69 @@ const RelatedProfile = ({ category }) => {
             height: 7px;
           }
 
+          /* TWO PROFILES PER ROW */
+
           .related-premium-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            display: grid;
+
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
 
             column-gap: 14px;
             row-gap: 20px;
+
+            width: 100%;
+            max-width: 100%;
+
+            margin: 0 auto;
+            padding: 0;
           }
 
-          .related-profile-item .luxury-profile-item {
+          .related-profile-item {
+            width: 100%;
+            min-width: 0;
+          }
+
+          .related-profile-item
+          .luxury-profile-item {
             border-radius: 15px;
           }
 
-          .related-profile-item .profile-item-details {
+          .related-profile-item
+          .profile-item-image-wrapper {
+            width: 100%;
+
+            aspect-ratio: 3 / 4;
+          }
+
+          .related-profile-item
+          .profile-item-details {
+            min-height: 60px;
+
             padding: 13px 11px;
+
             gap: 7px;
           }
 
-          .related-profile-item .profile-item-name {
+          .related-profile-item
+          .profile-item-name {
             font-size: 17px;
+
+            line-height: 1.4;
           }
 
-          .related-profile-item .profile-item-arrow {
+          .related-profile-item
+          .profile-item-arrow {
             width: 28px;
             height: 28px;
+
+            border-radius: 9px;
+          }
+
+          .related-profile-item
+          .profile-item-arrow svg {
+            width: 14px;
+            height: 14px;
           }
 
           .related-premium-bottom {
@@ -547,9 +782,12 @@ const RelatedProfile = ({ category }) => {
           }
         }
 
-        /* Small Mobile Devices */
+        /* ======================================
+           SMALL MOBILE TWO PROFILE LAYOUT
+        ====================================== */
 
         @media (max-width: 480px) {
+
           .premium-related-section {
             padding: 35px 10px;
           }
@@ -559,37 +797,59 @@ const RelatedProfile = ({ category }) => {
           }
 
           .related-premium-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
             column-gap: 10px;
             row-gap: 16px;
           }
 
-          .related-profile-item .luxury-profile-item {
+          .related-profile-item
+          .luxury-profile-item {
             border-radius: 13px;
           }
 
-          .related-profile-item .profile-item-details {
+          .related-profile-item
+          .profile-item-details {
+            min-height: 56px;
+
             padding: 12px 9px;
+
             gap: 6px;
           }
 
-          .related-profile-item .profile-item-name {
+          .related-profile-item
+          .profile-item-name {
             font-size: 16px;
+
+            line-height: 1.4;
           }
 
-          .related-profile-item .profile-item-arrow {
+          .related-profile-item
+          .profile-item-arrow {
             width: 26px;
             height: 26px;
+
+            border-radius: 8px;
           }
 
-          .related-profile-item .profile-item-arrow svg {
+          .related-profile-item
+          .profile-item-arrow svg {
             width: 13px;
             height: 13px;
           }
+
+          .related-premium-bottom {
+            margin-top: 28px;
+          }
         }
 
-        /* Extra Small Mobile */
+        /* ======================================
+           EXTRA SMALL MOBILE TWO PROFILES
+        ====================================== */
 
         @media (max-width: 360px) {
+
           .premium-related-section {
             padding: 30px 8px;
           }
@@ -600,27 +860,51 @@ const RelatedProfile = ({ category }) => {
 
           .related-premium-badge {
             font-size: 9px;
+
             letter-spacing: 1.5px;
           }
 
           .related-premium-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
             column-gap: 8px;
             row-gap: 14px;
           }
 
-          .related-profile-item .profile-item-name {
+          .related-profile-item
+          .profile-item-details {
+            min-height: 52px;
+
+            padding: 10px 8px;
+
+            gap: 5px;
+          }
+
+          .related-profile-item
+          .profile-item-name {
             font-size: 14px;
           }
 
-          .related-profile-item .profile-item-arrow {
+          .related-profile-item
+          .profile-item-arrow {
             width: 23px;
             height: 23px;
           }
+
+          .related-profile-item
+          .profile-item-arrow svg {
+            width: 12px;
+            height: 12px;
+          }
         }
 
-        /* Reduced Motion Accessibility */
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-related-section *,
           .premium-related-section *::before,
           .premium-related-section *::after {
@@ -628,38 +912,42 @@ const RelatedProfile = ({ category }) => {
             transition: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Related Profiles Section */}
+      {/* ======================================
+          MAIN RELATED PROFILES SECTION
+      ====================================== */}
 
       <section
         className="premium-related-section"
         aria-labelledby="related-profiles-heading"
       >
-
-        {/* Golden Top Border */}
+        {/* Original Golden Top Border */}
 
         <div
           className="related-top-border"
           aria-hidden="true"
-        ></div>
+        />
 
         {/* Center Golden Glow */}
 
         <div
           className="related-center-glow"
           aria-hidden="true"
-        ></div>
+        />
 
         {/* Main Container */}
 
         <div className="related-premium-container">
 
-          {/* Premium Header */}
+          {/* ==================================
+              PREMIUM HEADER
+          ================================== */}
 
           <div className="related-premium-header">
 
-            {/* Premium Badge */}
+            {/* Original Premium Badge */}
 
             <div className="related-premium-badge">
 
@@ -706,9 +994,11 @@ const RelatedProfile = ({ category }) => {
               className="related-premium-heading"
             >
               RELATED{" "}
+
               <span className="related-golden-text">
                 PROFILES
               </span>
+
             </h2>
 
             {/* Premium Golden Divider */}
@@ -717,44 +1007,51 @@ const RelatedProfile = ({ category }) => {
               className="related-premium-divider"
               aria-hidden="true"
             >
-              <div className="related-divider-left"></div>
+              <div className="related-divider-left" />
 
-              <div className="related-divider-diamond"></div>
+              <div className="related-divider-diamond" />
 
-              <div className="related-divider-right"></div>
+              <div className="related-divider-right" />
             </div>
 
           </div>
 
-          {/* Original Related Profiles Grid */}
+          {/* ==================================
+              ORIGINAL RELATED PROFILES GRID
+          ================================== */}
 
-          <div
-            onClick={() => window.scrollTo(0, 0)}
-            className="related-premium-grid"
-          >
+          <ul className="related-premium-grid">
+
             {related.map((item, index) => (
-              <div
-                key={item._Id ?? index}
+              <li
+                key={
+                  item._Id ??
+                  item._id ??
+                  item.id ??
+                  index
+                }
                 className="related-profile-item"
-                style={{
-                  animationDelay: `${index * 0.1}s`,
-                }}
               >
                 <ProfileItem
-                  Id={item._Id}
+                  Id={
+                    item._Id ??
+                    item._id ??
+                    item.id
+                  }
                   name={item.name}
                   image={item.image}
                 />
-              </div>
+              </li>
             ))}
-          </div>
+
+          </ul>
 
           {/* Bottom Golden Border */}
 
           <div
             className="related-premium-bottom"
             aria-hidden="true"
-          ></div>
+          />
 
         </div>
       </section>

@@ -2,7 +2,6 @@
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ProfileZ from "../../component/ProfilesZ";
-import { motion } from "framer-motion";
 import TopProfile from "../../component/TopProfile";
 
 const JubileeHills = () => {
@@ -96,12 +95,8 @@ const JubileeHills = () => {
               heat, aur real sexual satisfaction pe.
             </p>
 
-            <motion.div
+            <div
               className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0.2, y: 100 }}
-              transition={{ duration: 1 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
               <a
                 href="tel:+91 9155740236"
@@ -138,7 +133,7 @@ const JubileeHills = () => {
                 </svg>
                 WhatsApp
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

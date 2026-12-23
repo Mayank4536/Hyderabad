@@ -1,38 +1,70 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext } from "react";
+
 import { AppContext } from "../context/AppContext";
+
 import ProfileItem from "./ProfileItem";
-import { motion } from "framer-motion";
+
+// ==========================================
+// TOP PROFILE COMPONENT
+// ==========================================
+
+// Display labels for the first 14 cards, in source order.
+const areaLabels = [
+  "Jubilee Hills", "Jubilee Hills", "Amberpet", "Hitech City",
+  "Begumpet", "Begumpet", "Hussain Sagar", "Kondapur",
+  "Kondapur", "Manikonda", "Gachibowli", "Gachibowli",
+  "Charminar", "Musheerabad",
+];
 
 const TopProfile = () => {
   const { profiles } = useContext(AppContext);
 
-  const [latestProfiles, setLatestProfiles] = useState([]);
+  // Original 14 Profiles
 
-  useEffect(() => {
-    setLatestProfiles(profiles.slice(0, 14));
-  }, [profiles]);
+  const latestProfiles = Array.isArray(profiles)
+    ? profiles.slice(0, 14)
+    : [];
 
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN PROFILE SECTION
+        ====================================== */
+
         .premium-top-profile {
           position: relative;
           isolation: isolate;
-          overflow: hidden;
+
+          display: block;
 
           width: 100%;
+          max-width: 100%;
+
           margin: 0 auto;
           padding: 75px 20px;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #101010 45%,
-            #0b0b0b 75%,
-            #050505 100%
-          );
+          color: #ffffff;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.075),
+              transparent 60%
+            ),
+            radial-gradient(
+              ellipse at 50% 100%,
+              rgba(212,175,55,0.035),
+              transparent 55%
+            ),
+            linear-gradient(
+              180deg,
+              #050505 0%,
+              #101010 45%,
+              #0b0b0b 75%,
+              #050505 100%
+            );
         }
 
         .premium-top-profile,
@@ -42,97 +74,62 @@ const TopProfile = () => {
           box-sizing: border-box;
         }
 
-        /* Golden Ambient Background */
-
-        .premium-top-profile::before {
-          content: "";
-          position: absolute;
-          top: -300px;
-          left: -250px;
-
-          width: 750px;
-          height: 750px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.11),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-top-profile::after {
-          content: "";
-          position: absolute;
-          bottom: -300px;
-          right: -250px;
-
-          width: 750px;
-          height: 750px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.09),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Golden Top Border */
+        /* ======================================
+           GOLDEN TOP BORDER
+        ====================================== */
 
         .top-profile-border {
           position: absolute;
+
           top: 0;
-          left: 50%;
+          left: 0;
 
-          transform: translateX(-50%);
-
-          width: 85%;
+          width: 100%;
           height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.25),
-            #d4af37,
-            rgba(212, 175, 55, 0.25),
+            rgba(212,175,55,0.15),
+            rgba(245,215,121,0.65),
+            rgba(212,175,55,0.15),
             transparent
           );
 
-          box-shadow:
-            0 0 18px rgba(212, 175, 55, 0.12);
+          pointer-events: none;
         }
 
-        /* Center Background Glow */
+        /* ======================================
+           GOLDEN BACKGROUND GLOW
+        ====================================== */
 
         .top-profile-center-glow {
           position: absolute;
-          top: 50%;
+
+          top: 0;
           left: 50%;
 
-          transform: translate(-50%, -50%);
+          transform: translateX(-50%);
 
           width: 100%;
           max-width: 1000px;
-          height: 650px;
+
+          height: 380px;
 
           background: radial-gradient(
-            ellipse,
-            rgba(212, 175, 55, 0.045),
+            ellipse at center top,
+            rgba(212,175,55,0.055),
             transparent 70%
           );
 
           pointer-events: none;
-          z-index: -1;
+
+          z-index: 0;
         }
 
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .top-profile-container {
           position: relative;
@@ -141,131 +138,176 @@ const TopProfile = () => {
           max-width: 1320px;
 
           margin: 0 auto;
+          padding: 0;
+
           z-index: 1;
         }
 
-        /* Premium Header */
+        /* ======================================
+           PREMIUM HEADER
+        ====================================== */
 
         .top-profile-header {
           position: relative;
+
+          display: flex;
+          flex-direction: column;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 100%;
+
+          margin: 0 auto 45px;
+          padding: 0;
+
           text-align: center;
-          margin-bottom: 50px;
         }
 
-        /* Premium Crown Badge */
+        /* ======================================
+           PREMIUM COLLECTION BADGE
+        ====================================== */
 
         .top-profile-badge {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
+
           gap: 11px;
 
-          padding: 10px 23px;
+          max-width: 100%;
+
+          padding: 11px 23px;
+
           margin-bottom: 22px;
 
-          color: #f5d779;
+          border-radius: 50px;
+
+          border: 1px solid
+            rgba(212,175,55,0.28);
+
+          background: linear-gradient(
+            135deg,
+            rgba(212,175,55,0.13),
+            rgba(212,175,55,0.035)
+          );
+
+          color: #efd17a;
 
           font-size: 11px;
           font-weight: 600;
-          letter-spacing: 3px;
+
+          line-height: 1.5;
+
+          letter-spacing: 2.2px;
+
           text-transform: uppercase;
 
-          background: rgba(212, 175, 55, 0.075);
-
-          border: 1px solid rgba(212, 175, 55, 0.3);
-          border-radius: 50px;
-
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-
           box-shadow:
-            0 5px 18px rgba(212, 175, 55, 0.05),
-            inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            inset 0 1px 0
+            rgba(255,255,255,0.04),
+            0 5px 18px
+            rgba(0,0,0,0.15);
         }
 
         .top-profile-badge svg {
-          color: #f5d779;
+          display: block;
+
+          width: 18px;
+          height: 18px;
+
           flex-shrink: 0;
 
-          animation: topProfileSparkle 3s ease-in-out infinite;
+          color: #f5d779;
+
+          pointer-events: none;
         }
 
-        @keyframes topProfileSparkle {
-          0%, 100% {
-            opacity: 0.65;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-
-        /* Premium Heading */
+        /* ======================================
+           ORIGINAL TOP PROFILES HEADING
+        ====================================== */
 
         .top-profile-heading {
-          position: relative;
-          margin: 0;
+          display: block;
 
-          color: #ffffff;
+          width: 100%;
 
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(34px, 4.5vw, 56px);
+          margin: 0 auto;
+          padding: 0;
+
+          color: #f6f2e9;
+
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: clamp(34px, 4vw, 54px);
+
           font-weight: 500;
+
           line-height: 1.3;
+
           letter-spacing: -0.8px;
 
           text-align: center;
+
           text-wrap: balance;
+
+          overflow-wrap: break-word;
         }
 
-        /* Golden Gradient Heading */
+        /* ======================================
+           GOLDEN HEADING TEXT
+        ====================================== */
 
         .top-profile-gold-text {
+          color: #e8c76a;
+
           background: linear-gradient(
-            110deg,
-            #b98a27,
-            #f5d779,
-            #fff0b3,
-            #d4af37,
-            #f5d779
+            120deg,
+            #fff1b8 0%,
+            #f5d779 28%,
+            #d4af37 55%,
+            #f8df91 85%,
+            #fff0ad 100%
           );
 
-          background-size: 200% auto;
-
-          background-clip: text;
           -webkit-background-clip: text;
+          background-clip: text;
+
           -webkit-text-fill-color: transparent;
-
-          animation: topProfileGoldShine 7s linear infinite;
         }
 
-        @keyframes topProfileGoldShine {
-          from {
-            background-position: 0% center;
-          }
-
-          to {
-            background-position: 200% center;
-          }
-        }
-
-        /* Premium Golden Divider */
+        /* ======================================
+           PREMIUM GOLDEN DIVIDER
+        ====================================== */
 
         .top-profile-divider {
           display: flex;
+
           align-items: center;
           justify-content: center;
 
+          width: 100%;
+
           gap: 14px;
-          margin-top: 25px;
+
+          margin: 26px auto 0;
+
+          pointer-events: none;
+        }
+
+        .top-profile-divider-left,
+        .top-profile-divider-right {
+          width: 130px;
+          max-width: 35%;
+
+          height: 1px;
         }
 
         .top-profile-divider-left {
-          width: 130px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
             transparent,
@@ -274,9 +316,6 @@ const TopProfile = () => {
         }
 
         .top-profile-divider-right {
-          width: 130px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
             #d4af37,
@@ -288,105 +327,223 @@ const TopProfile = () => {
           width: 9px;
           height: 9px;
 
-          background: #f5d779;
+          flex-shrink: 0;
+
           transform: rotate(45deg);
 
+          background: linear-gradient(
+            135deg,
+            #fff0b0,
+            #d4af37
+          );
+
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.65);
+            0 0 15px
+            rgba(212,175,55,0.55);
         }
 
-        /* Profile Grid */
+        /* ======================================
+           DESKTOP FIVE COLUMN PROFILE GRID
+        ====================================== */
 
         .top-profile-grid {
           display: grid;
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+
+          grid-template-columns:
+            repeat(5, minmax(0, 1fr));
 
           column-gap: 20px;
           row-gap: 28px;
 
-          width: 100%;
-          margin: 0 auto;
-
           align-items: stretch;
+
+          width: 100%;
+          max-width: 100%;
+
+          margin: 0 auto;
+          padding: 0;
+
+          list-style: none;
         }
 
-        /* Individual Profile Wrapper */
+        /* ======================================
+           INDIVIDUAL PROFILE WRAPPER
+        ====================================== */
 
         .top-profile-item-wrapper {
           position: relative;
 
-          width: 100%;
-          min-width: 0;
-          height: 100%;
-        }
+          display: flex;
+          flex-direction: column;
 
-        .top-profile-item-wrapper:hover {
-          z-index: 2;
+          width: 100%;
+          max-width: 100%;
+
+          min-width: 0;
+
+          height: 100%;
+
+          margin: 0;
+          padding: 0;
         }
 
         .top-profile-item-wrapper:focus-within {
           z-index: 2;
         }
 
-        /* Existing ProfileItem Compatibility */
+        /* ======================================
+           PROFILE ITEM COMPATIBILITY
+        ====================================== */
 
         .top-profile-item-wrapper > a {
           display: flex;
           flex-direction: column;
 
           width: 100%;
-          height: 100%;
+          max-width: 100%;
+
           min-width: 0;
 
+          height: 100%;
+
+          flex: 1;
+
           text-decoration: none;
+
+          -webkit-tap-highlight-color: transparent;
         }
 
-        .top-profile-item-wrapper .luxury-profile-item {
+        .top-profile-item-wrapper
+        .luxury-profile-item {
+          width: 100%;
+          max-width: 100%;
+
+          min-width: 0;
+
           height: 100%;
+
+          flex: 1;
+
           border-radius: 19px;
         }
 
-        .top-profile-item-wrapper .profile-item-details {
+        /* ======================================
+           PROFILE IMAGE RESPONSIVE
+        ====================================== */
+
+        .top-profile-item-wrapper img {
+          display: block;
+
+          max-width: 100%;
+
+          object-fit: cover;
+          object-position: center top;
+        }
+
+        /* ======================================
+           PROFILE DETAILS
+        ====================================== */
+
+        .top-profile-item-wrapper
+        .profile-item-details {
+          width: 100%;
+          min-width: 0;
+
           padding: 17px 15px;
+
           gap: 10px;
         }
 
-        .top-profile-item-wrapper .profile-item-name {
+        .top-profile-item-wrapper
+        .profile-item-name {
+          min-width: 0;
+
           font-size: 20px;
+
           line-height: 1.4;
+
+          overflow-wrap: anywhere;
         }
 
-        .top-profile-item-wrapper .profile-item-arrow {
+        /* ======================================
+           PROFILE ARROW
+        ====================================== */
+
+        .top-profile-item-wrapper
+        .profile-item-arrow {
+          display: inline-flex;
+
+          align-items: center;
+          justify-content: center;
+
           width: 33px;
           height: 33px;
+
+          flex-shrink: 0;
         }
 
-        .top-profile-item-wrapper .profile-item-arrow svg {
+        .top-profile-item-wrapper
+        .profile-item-arrow svg {
           width: 16px;
           height: 16px;
+
+          flex-shrink: 0;
         }
 
-        /* Bottom Golden Border */
+        /* ======================================
+           KEYBOARD ACCESSIBILITY
+        ====================================== */
+
+        .top-profile-item-wrapper
+        > a:focus-visible {
+          outline: 2px solid #f5d779;
+
+          outline-offset: 4px;
+
+          border-radius: 19px;
+        }
+
+        /* ======================================
+           DESKTOP HOVER SUPPORT
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .top-profile-item-wrapper:hover {
+            z-index: 2;
+          }
+        }
+
+        /* ======================================
+           GOLDEN BOTTOM BORDER
+        ====================================== */
 
         .top-profile-bottom-border {
+          position: relative;
+
           width: 100%;
           height: 1px;
 
-          margin-top: 60px;
+          margin: 50px auto 0;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.65),
-            rgba(212, 175, 55, 0.2),
+            rgba(212,175,55,0.12),
+            rgba(212,175,55,0.65),
+            rgba(212,175,55,0.12),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Large Desktop */
+        /* ======================================
+           LARGE DESKTOP RESPONSIVE
+        ====================================== */
 
         @media (min-width: 1440px) {
+
           .top-profile-container {
             max-width: 1400px;
           }
@@ -395,30 +552,20 @@ const TopProfile = () => {
             column-gap: 24px;
             row-gap: 32px;
           }
+
+          .top-profile-heading {
+            font-size: 54px;
+          }
         }
 
-        /* Laptop Responsive */
+        /* ======================================
+           LAPTOP RESPONSIVE
+        ====================================== */
 
         @media (max-width: 1200px) {
-          .top-profile-grid {
-            column-gap: 16px;
-            row-gap: 24px;
-          }
 
-          .top-profile-item-wrapper .profile-item-name {
-            font-size: 18px;
-          }
-
-          .top-profile-item-wrapper .profile-item-details {
-            padding: 15px 12px;
-          }
-        }
-
-        /* Tablet Responsive */
-
-        @media (max-width: 1023px) {
           .premium-top-profile {
-            padding: 60px 18px;
+            padding: 65px 18px;
           }
 
           .top-profile-header {
@@ -426,94 +573,74 @@ const TopProfile = () => {
           }
 
           .top-profile-heading {
-            font-size: 44px;
+            font-size: 45px;
           }
 
           .top-profile-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            column-gap: 16px;
+            row-gap: 24px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-details {
+            padding: 15px 12px;
+            gap: 8px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-name {
+            font-size: 18px;
+          }
+
+          .top-profile-bottom-border {
+            margin-top: 42px;
+          }
+        }
+
+        /* ======================================
+           TABLET FOUR COLUMN LAYOUT
+        ====================================== */
+
+        @media (max-width: 1023px) {
+
+          .premium-top-profile {
+            padding: 55px 16px;
+          }
+
+          .top-profile-header {
+            margin-bottom: 36px;
+          }
+
+          .top-profile-heading {
+            font-size: 40px;
+          }
+
+          .top-profile-grid {
+            grid-template-columns:
+              repeat(4, minmax(0, 1fr));
 
             column-gap: 16px;
             row-gap: 22px;
           }
 
-          .top-profile-item-wrapper .luxury-profile-item {
-            border-radius: 17px;
-          }
-
-          .top-profile-item-wrapper .profile-item-name {
-            font-size: 18px;
-          }
-
-          .top-profile-item-wrapper .profile-item-arrow {
-            width: 30px;
-            height: 30px;
-          }
-        }
-
-        /* Mobile Responsive */
-
-        @media (max-width: 767px) {
-          .premium-top-profile {
-            padding: 45px 14px;
-          }
-
-          .top-profile-header {
-            margin-bottom: 32px;
-          }
-
-          .top-profile-badge {
-            padding: 9px 17px;
-            margin-bottom: 18px;
-
-            gap: 8px;
-
-            font-size: 10px;
-            letter-spacing: 2px;
-          }
-
-          .top-profile-heading {
-            font-size: 34px;
-            line-height: 1.35;
-            letter-spacing: -0.5px;
-          }
-
           .top-profile-divider {
-            margin-top: 20px;
+            margin-top: 23px;
           }
 
           .top-profile-divider-left,
           .top-profile-divider-right {
-            width: 85px;
+            width: 100px;
           }
 
-          .top-profile-diamond {
-            width: 7px;
-            height: 7px;
+          .top-profile-item-wrapper
+          .luxury-profile-item {
+            border-radius: 17px;
           }
 
-          .top-profile-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-
-            column-gap: 13px;
-            row-gap: 20px;
-          }
-
-          .top-profile-item-wrapper .luxury-profile-item {
-            border-radius: 15px;
-          }
-
-          .top-profile-item-wrapper .profile-item-details {
-            padding: 13px 11px;
-            gap: 7px;
-          }
-
-          .top-profile-item-wrapper .profile-item-name {
-            font-size: 17px;
-          }
-
-          .top-profile-item-wrapper .profile-item-arrow {
-            width: 28px;
-            height: 28px;
+          .top-profile-item-wrapper
+          .profile-item-arrow {
+            width: 30px;
+            height: 30px;
           }
 
           .top-profile-bottom-border {
@@ -521,97 +648,328 @@ const TopProfile = () => {
           }
         }
 
-        /* Small Mobile Devices */
+        /* ======================================
+           SMALL TABLET THREE COLUMN LAYOUT
+        ====================================== */
 
-        @media (max-width: 639px) {
+        @media (max-width: 767px) {
+
           .premium-top-profile {
-            padding: 38px 12px;
+            padding: 45px 14px;
+          }
+
+          .top-profile-header {
+            margin-bottom: 30px;
+          }
+
+          .top-profile-heading {
+            font-size: 35px;
+
+            line-height: 1.35;
+
+            letter-spacing: -0.5px;
+          }
+
+          .top-profile-badge {
+            gap: 8px;
+
+            padding: 9px 17px;
+
+            margin-bottom: 18px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.6px;
+          }
+
+          .top-profile-badge svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          .top-profile-divider {
+            gap: 11px;
+
+            margin-top: 21px;
+          }
+
+          .top-profile-divider-left,
+          .top-profile-divider-right {
+            width: 80px;
+          }
+
+          .top-profile-diamond {
+            width: 8px;
+            height: 8px;
           }
 
           .top-profile-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns:
+              repeat(3, minmax(0, 1fr));
+
+            column-gap: 13px;
+            row-gap: 20px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-details {
+            padding: 14px 11px;
+
+            gap: 7px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-name {
+            font-size: 17px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-arrow {
+            width: 28px;
+            height: 28px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-arrow svg {
+            width: 14px;
+            height: 14px;
+          }
+
+          .top-profile-bottom-border {
+            margin-top: 34px;
+          }
+        }
+
+        /* ======================================
+           MOBILE TWO COLUMN LAYOUT
+        ====================================== */
+
+        @media (max-width: 639px) {
+
+          .premium-top-profile {
+            padding: 42px 12px;
+          }
+
+          .top-profile-header {
+            margin-bottom: 28px;
+          }
+
+          .top-profile-heading {
+            font-size: 33px;
+          }
+
+          .top-profile-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
 
             column-gap: 12px;
             row-gap: 18px;
           }
 
-          .top-profile-heading {
-            font-size: 31px;
+          .top-profile-item-wrapper
+          .luxury-profile-item {
+            border-radius: 16px;
           }
 
-          .top-profile-item-wrapper .profile-item-name {
-            font-size: 17px;
+          .top-profile-item-wrapper
+          .profile-item-details {
+            padding: 14px 12px;
+
+            gap: 8px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-name {
+            font-size: 18px;
+
+            line-height: 1.35;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-arrow {
+            width: 29px;
+            height: 29px;
+          }
+
+          .top-profile-divider-left,
+          .top-profile-divider-right {
+            width: 70px;
+          }
+
+          .top-profile-bottom-border {
+            margin-top: 32px;
           }
         }
 
+        /* ======================================
+           SMALL MOBILE TWO COLUMN LAYOUT
+        ====================================== */
+
         @media (max-width: 480px) {
+
           .premium-top-profile {
-            padding: 35px 10px;
+            padding: 38px 10px;
+          }
+
+          .top-profile-header {
+            margin-bottom: 24px;
+          }
+
+          .top-profile-heading {
+            font-size: 30px;
+
+            line-height: 1.4;
+
+            letter-spacing: -0.4px;
+          }
+
+          .top-profile-badge {
+            padding: 8px 15px;
+
+            margin-bottom: 16px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.4px;
+          }
+
+          .top-profile-divider {
+            margin-top: 18px;
+          }
+
+          .top-profile-divider-left,
+          .top-profile-divider-right {
+            width: 65px;
           }
 
           .top-profile-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
             column-gap: 10px;
             row-gap: 16px;
           }
 
-          .top-profile-item-wrapper .luxury-profile-item {
-            border-radius: 13px;
+          .top-profile-item-wrapper
+          .luxury-profile-item {
+            border-radius: 14px;
           }
 
-          .top-profile-item-wrapper .profile-item-details {
+          .top-profile-item-wrapper
+          .profile-item-details {
             padding: 12px 9px;
+
             gap: 6px;
           }
 
-          .top-profile-item-wrapper .profile-item-name {
+          .top-profile-item-wrapper
+          .profile-item-name {
             font-size: 16px;
+
+            line-height: 1.4;
           }
 
-          .top-profile-item-wrapper .profile-item-arrow {
+          .top-profile-item-wrapper
+          .profile-item-arrow {
             width: 26px;
             height: 26px;
           }
 
-          .top-profile-item-wrapper .profile-item-arrow svg {
+          .top-profile-item-wrapper
+          .profile-item-arrow svg {
             width: 13px;
             height: 13px;
           }
+
+          .top-profile-bottom-border {
+            margin-top: 28px;
+          }
         }
 
-        /* Extra Small Mobile */
+        /* ======================================
+           EXTRA SMALL MOBILE TWO COLUMNS
+        ====================================== */
 
         @media (max-width: 360px) {
+
           .premium-top-profile {
-            padding: 30px 8px;
+            padding: 32px 8px;
+          }
+
+          .top-profile-header {
+            margin-bottom: 22px;
           }
 
           .top-profile-heading {
-            font-size: 26px;
+            font-size: 27px;
           }
 
           .top-profile-badge {
+            padding: 8px 13px;
+
             font-size: 9px;
-            letter-spacing: 1.5px;
+
+            letter-spacing: 1.2px;
+          }
+
+          .top-profile-badge svg {
+            width: 15px;
+            height: 15px;
           }
 
           .top-profile-grid {
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
             column-gap: 8px;
             row-gap: 14px;
           }
 
-          .top-profile-item-wrapper .profile-item-name {
-            font-size: 14px;
+          .top-profile-item-wrapper
+          .luxury-profile-item {
+            border-radius: 12px;
           }
 
-          .top-profile-item-wrapper .profile-item-arrow {
-            width: 23px;
-            height: 23px;
+          .top-profile-item-wrapper
+          .profile-item-details {
+            padding: 11px 8px;
+
+            gap: 5px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-name {
+            font-size: 15px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-arrow {
+            width: 24px;
+            height: 24px;
+          }
+
+          .top-profile-item-wrapper
+          .profile-item-arrow svg {
+            width: 12px;
+            height: 12px;
+          }
+
+          .top-profile-divider-left,
+          .top-profile-divider-right {
+            width: 55px;
+          }
+
+          .top-profile-bottom-border {
+            margin-top: 25px;
           }
         }
 
-        /* Reduced Motion Accessibility */
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-top-profile *,
           .premium-top-profile *::before,
           .premium-top-profile *::after {
@@ -619,49 +977,74 @@ const TopProfile = () => {
             transition: none !important;
           }
         }
+
+        .premium-top-profile .top-profile-item-wrapper .profile-item-name {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          min-width: 0;
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 1.35;
+          letter-spacing: 0;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
+        .premium-top-profile .top-profile-item-wrapper .profile-item-name::before {
+          content: "";
+          flex: 0 0 0.9em;
+          height: 1.1em;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edc969' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        @media (max-width: 1023px) {
+          .premium-top-profile .top-profile-item-wrapper .profile-item-name { font-size: 14px; }
+        }
+        @media (max-width: 480px) {
+          .premium-top-profile .top-profile-item-wrapper .profile-item-name { font-size: 13px; }
+        }
+        @media (max-width: 380px) {
+          .premium-top-profile .top-profile-item-wrapper .profile-item-name { font-size: 12px; }
+        }
       `}</style>
 
-      {/* Main Premium Section */}
+      {/* ======================================
+          MAIN TOP PROFILE SECTION
+      ====================================== */}
 
-      <motion.div
+      <section
         className="premium-top-profile"
-        initial={{ opacity: 0.2, y: 100 }}
-        transition={{ duration: 1 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        aria-labelledby="top-profiles-heading"
       >
-
-        {/* Premium Golden Top Border */}
+        {/* Golden Top Border */}
 
         <div
           className="top-profile-border"
           aria-hidden="true"
-        ></div>
+        />
 
-        {/* Golden Ambient Background */}
+        {/* Golden Background Glow */}
 
         <div
           className="top-profile-center-glow"
           aria-hidden="true"
-        ></div>
+        />
 
         {/* Main Container */}
 
         <div className="top-profile-container">
 
-          {/* Premium Header */}
+          {/* ==================================
+              PREMIUM HEADER
+          ================================== */}
 
           <div className="top-profile-header">
 
-            {/* Premium Crown Badge */}
+            {/* Original Crown Badge */}
 
-            <motion.div
-              className="top-profile-badge"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
+            <div className="top-profile-badge">
+
               <svg
                 width="18"
                 height="18"
@@ -682,25 +1065,20 @@ const TopProfile = () => {
 
               <span>Premium Collection</span>
 
-            </motion.div>
+            </div>
 
-            {/* Premium Heading */}
+            {/* Original Heading */}
 
-            <motion.h2
+            <h2
+              id="top-profiles-heading"
               className="top-profile-heading"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.1,
-              }}
-              viewport={{ once: true }}
             >
               Top{" "}
+
               <span className="top-profile-gold-text">
                 Profiles
               </span>
-            </motion.h2>
+            </h2>
 
             {/* Premium Golden Divider */}
 
@@ -708,66 +1086,45 @@ const TopProfile = () => {
               className="top-profile-divider"
               aria-hidden="true"
             >
-              <div className="top-profile-divider-left"></div>
+              <div className="top-profile-divider-left" />
 
-              <div className="top-profile-diamond"></div>
+              <div className="top-profile-diamond" />
 
-              <div className="top-profile-divider-right"></div>
+              <div className="top-profile-divider-right" />
             </div>
 
           </div>
 
-          {/* Original Rendering Products */}
+          {/* ==================================
+              ORIGINAL 14 PROFILES
+          ================================== */}
 
-          <div
-            onClick={() => window.scrollTo(0, 0)}
-            className="top-profile-grid"
-          >
+          <ul className="top-profile-grid">
+
             {latestProfiles.map((item, index) => (
-              <motion.div
-                key={item._Id ?? index}
+              <li
+                key={item._Id ?? item._id ?? item.id ?? index}
                 className="top-profile-item-wrapper"
-                initial={{
-                  opacity: 0,
-                  y: 35,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: (index % 5) * 0.08,
-                  ease: "easeOut",
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.1,
-                }}
               >
-
-                {/* Original ProfileItem Component */}
-
                 <ProfileItem
-                  Id={item._Id}
+                  Id={item._Id ?? item._id ?? item.id}
                   image={item.image}
-                  name={item.name}
+                  name={areaLabels[index]}
                 />
-
-              </motion.div>
+              </li>
             ))}
-          </div>
+
+          </ul>
 
           {/* Bottom Golden Border */}
 
           <div
             className="top-profile-bottom-border"
             aria-hidden="true"
-          ></div>
+          />
 
         </div>
-
-      </motion.div>
+      </section>
     </>
   );
 };

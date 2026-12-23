@@ -2,7 +2,6 @@
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ProfileZ from "../../component/ProfilesZ";
-import { motion } from "framer-motion";
 import TopProfile from "../../component/TopProfile";
 
 const Kondapur = () => {
@@ -83,12 +82,8 @@ const Kondapur = () => {
               Kondapur is a busy and well-connected area in Hyderabad. With major IT parks, corporate offices, hotels, restaurants, and residential societies nearby, the demand for quality companion services has grown steadily. Whether you are staying in a hotel near Gachibowli, living in a society in Kondapur, or visiting for a short business trip, finding the right escort who matches your preference and respects your time is important. That is where a professional and verified escorts service makes a real difference.
             </p>
 
-            <motion.div
+            <div
               className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0.2, y: 100 }}
-              transition={{ duration: 1 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
               <a
                 href="tel:+91 9155740236"
@@ -125,7 +120,7 @@ const Kondapur = () => {
                 </svg>
                 WhatsApp
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

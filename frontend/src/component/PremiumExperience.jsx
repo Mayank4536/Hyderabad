@@ -1,604 +1,694 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { FaStar, FaShieldAlt, FaHeart } from "react-icons/fa";
+
+import {
+  FaStar,
+  FaShieldAlt,
+  FaHeart,
+} from "react-icons/fa";
+
+// ==========================================
+// ORIGINAL FEATURES CONTENT
+// ==========================================
+
+const features = [
+  {
+    id: 1,
+    icon: FaStar,
+    color: "#f97316",
+    title: "Premium Selection",
+    description:
+      "Curated collection of high-class companions",
+  },
+  {
+    id: 2,
+    icon: FaShieldAlt,
+    color: "#3b82f6",
+    title: "Verified Profiles",
+    description:
+      "100% genuine & discreet service guaranteed",
+  },
+  {
+    id: 3,
+    icon: FaHeart,
+    color: "#ec4899",
+    title: "Luxurious Experience",
+    description:
+      "Unforgettable moments with elite companions",
+  },
+];
+
+// ==========================================
+// PREMIUM EXPERIENCE COMPONENT
+// ==========================================
 
 const PremiumExperience = () => {
-  const features = [
-    {
-      icon: <FaStar className="w-8 h-8 mb-4 text-orange-500" />,
-      title: "Premium Selection",
-      description: "Curated collection of high-class companions",
-    },
-    {
-      icon: <FaShieldAlt className="w-8 h-8 mb-4 text-blue-500" />,
-      title: "Verified Profiles",
-      description: "100% genuine & discreet service guaranteed",
-    },
-    {
-      icon: <FaHeart className="w-8 h-8 mb-4 text-pink-500" />,
-      title: "Luxurious Experience",
-      description: "Unforgettable moments with elite companions",
-    },
-  ];
-
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
+
+        /* ======================================
+           MAIN PREMIUM SECTION
+        ====================================== */
+
         .premium-experience {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
 
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          display: block;
 
           width: 100%;
-          min-height: 100vh;
-          min-height: 100svh;
+          max-width: 100%;
 
-          padding: 85px 20px;
+          margin: 0;
+          padding: 75px 20px;
 
-          background: linear-gradient(
-            180deg,
-            #050505 0%,
-            #101010 50%,
-            #050505 100%
-          );
+          isolation: isolate;
+
+          box-sizing: border-box;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.085),
+              transparent 55%
+            ),
+            radial-gradient(
+              ellipse at 50% 100%,
+              rgba(212,175,55,0.035),
+              transparent 55%
+            ),
+            linear-gradient(
+              180deg,
+              #050505 0%,
+              #101010 50%,
+              #050505 100%
+            );
+
+          color: #ffffff;
         }
 
-        .premium-experience,
         .premium-experience *,
         .premium-experience *::before,
         .premium-experience *::after {
           box-sizing: border-box;
         }
 
-        /* Golden Ambient Background */
-
-        .premium-experience::before {
-          content: "";
-          position: absolute;
-          top: -300px;
-          left: -250px;
-
-          width: 750px;
-          height: 750px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.12),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .premium-experience::after {
-          content: "";
-          position: absolute;
-          bottom: -300px;
-          right: -250px;
-
-          width: 750px;
-          height: 750px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.10),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Center Golden Glow */
-
-        .experience-center-glow {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-
-          width: 900px;
-          max-width: 100%;
-          height: 500px;
-
-          background: radial-gradient(
-            ellipse,
-            rgba(212, 175, 55, 0.055),
-            transparent 70%
-          );
-
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        /* Premium Top Border */
+        /* ======================================
+           GOLDEN TOP BORDER
+        ====================================== */
 
         .experience-top-border {
           position: absolute;
-          top: 0;
-          left: 50%;
-          transform: translateX(-50%);
 
-          width: 85%;
+          top: 0;
+          left: 0;
+
+          width: 100%;
           height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.25),
-            #d4af37,
-            rgba(212, 175, 55, 0.25),
+            rgba(212,175,55,0.15),
+            rgba(245,215,121,0.65),
+            rgba(212,175,55,0.15),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Main Container */
+        /* ======================================
+           MAIN CONTAINER
+        ====================================== */
 
         .experience-container {
           position: relative;
+
           width: 100%;
-          max-width: 1200px;
+          max-width: 1250px;
+
           margin: 0 auto;
+          padding: 0;
+
           text-align: center;
+
           z-index: 1;
         }
 
-        /* Premium Badge */
+        /* ======================================
+           PREMIUM BADGE WRAPPER
+        ====================================== */
 
         .experience-badge-wrapper {
           display: flex;
+
           align-items: center;
           justify-content: center;
-          margin-bottom: 25px;
+
+          width: 100%;
+
+          margin-bottom: 24px;
         }
+
+        /* ======================================
+           PREMIUM GOLDEN BADGE
+        ====================================== */
 
         .experience-badge {
           display: inline-flex;
+
           align-items: center;
           justify-content: center;
-          gap: 12px;
 
-          padding: 11px 24px;
+          gap: 10px;
 
-          color: #f5d779;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 3px;
-          text-transform: uppercase;
+          padding: 11px 22px;
 
-          background: rgba(212, 175, 55, 0.075);
-
-          border: 1px solid rgba(212, 175, 55, 0.3);
           border-radius: 50px;
 
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
+          border: 1px solid
+            rgba(212,175,55,0.28);
+
+          background: linear-gradient(
+            135deg,
+            rgba(212,175,55,0.13),
+            rgba(212,175,55,0.035)
+          );
+
+          color: #efd17a;
+
+          font-size: 11px;
+          font-weight: 600;
+
+          line-height: 1.5;
+
+          letter-spacing: 2.2px;
+
+          text-transform: uppercase;
 
           box-shadow:
-            0 5px 18px rgba(212, 175, 55, 0.05);
+            inset 0 1px 0
+            rgba(255,255,255,0.04),
+            0 5px 18px
+            rgba(0,0,0,0.15);
         }
 
         .experience-badge svg {
-          color: #f5d779;
+          display: block;
+
           flex-shrink: 0;
 
-          animation: experienceSparkle 3s ease-in-out infinite;
+          color: #f5d779;
+
+          pointer-events: none;
         }
 
-        @keyframes experienceSparkle {
-          0%, 100% {
-            opacity: 0.7;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.15);
-          }
-        }
-
-        /* Main Heading */
+        /* ======================================
+           ORIGINAL MAIN HEADING
+        ====================================== */
 
         .experience-main-heading {
-          position: relative;
+          display: block;
 
-          max-width: 1050px;
+          width: 100%;
+          max-width: 1100px;
+
           margin: 0 auto;
+          padding: 0;
 
-          color: #ffffff;
+          color: #f6f2e9;
 
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(34px, 4.5vw, 62px);
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+          font-size: clamp(32px, 3.8vw, 50px);
+
           font-weight: 500;
 
-          line-height: 1.3;
-          letter-spacing: -1px;
+          line-height: 1.35;
+
+          letter-spacing: -0.6px;
 
           text-align: center;
+
           text-wrap: balance;
+
+          overflow-wrap: break-word;
         }
 
-        /* Premium Gradient Heading */
+        /* ======================================
+           GOLDEN HEADING
+        ====================================== */
 
         .experience-gold-heading {
           display: block;
-          margin-top: 18px;
 
-          font-size: clamp(22px, 2.8vw, 38px);
-          font-weight: 500;
-          line-height: 1.4;
-          letter-spacing: 2px;
+          margin-top: 8px;
 
           background: linear-gradient(
-            110deg,
-            #b98a27,
-            #f5d779,
-            #fff0b3,
-            #d4af37,
-            #f5d779
+            120deg,
+            #fff1b8 0%,
+            #f5d779 28%,
+            #d4af37 55%,
+            #f8df91 85%,
+            #fff0ad 100%
           );
 
-          background-size: 200% auto;
+          color: #e8c76a;
 
-          background-clip: text;
           -webkit-background-clip: text;
+          background-clip: text;
+
           -webkit-text-fill-color: transparent;
-
-          animation: experienceGoldShine 7s linear infinite;
         }
 
-        @keyframes experienceGoldShine {
-          from {
-            background-position: 0% center;
-          }
-
-          to {
-            background-position: 200% center;
-          }
-        }
-
-        /* Golden Decorative Divider */
+        /* ======================================
+           PREMIUM GOLDEN DIVIDER
+        ====================================== */
 
         .experience-divider {
           display: flex;
+
           align-items: center;
           justify-content: center;
+
+          width: 100%;
+
           gap: 14px;
 
-          margin: 30px auto;
+          margin: 28px auto;
+
+          pointer-events: none;
+        }
+
+        .experience-divider-left,
+        .experience-divider-right {
+          width: 95px;
+          height: 1px;
         }
 
         .experience-divider-left {
-          width: 130px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
             transparent,
-            #d4af37
+            rgba(212,175,55,0.85)
           );
         }
 
         .experience-divider-right {
-          width: 130px;
-          height: 1px;
-
           background: linear-gradient(
             90deg,
-            #d4af37,
+            rgba(212,175,55,0.85),
             transparent
           );
         }
 
         .experience-divider-diamond {
-          width: 9px;
-          height: 9px;
+          width: 10px;
+          height: 10px;
 
-          background: #f5d779;
+          flex-shrink: 0;
+
           transform: rotate(45deg);
 
+          background: linear-gradient(
+            135deg,
+            #fff0b0,
+            #d4af37
+          );
+
           box-shadow:
-            0 0 15px rgba(212, 175, 55, 0.65);
+            0 0 12px rgba(212,175,55,0.4);
         }
 
-        /* Main Description */
+        /* ======================================
+           ORIGINAL MAIN DESCRIPTION
+        ====================================== */
 
         .experience-main-description {
-          max-width: 780px;
-          margin: 0 auto 60px;
+          display: block;
 
-          color: #d1d1d1;
+          width: 100%;
+          max-width: 800px;
+
+          margin: 0 auto 48px;
+
+          padding: 0;
+
+          color: #d0d0d0;
 
           font-size: 18px;
+
           font-weight: 400;
+
           line-height: 1.9;
-          letter-spacing: 0.2px;
+
+          letter-spacing: 0.1px;
 
           text-align: center;
-          text-wrap: pretty;
+
+          overflow-wrap: break-word;
         }
 
-        /* Premium Features Grid */
+        /* ======================================
+           FEATURES GRID
+        ====================================== */
 
         .experience-features-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 26px;
+
+          grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+          align-items: stretch;
 
           width: 100%;
-          margin: 0 auto;
+
+          gap: 24px;
+
+          margin: 0;
+          padding: 0;
+
+          list-style: none;
         }
 
         .experience-feature-wrapper {
+          position: relative;
+
+          display: block;
+
+          width: 100%;
           min-width: 0;
-          height: 100%;
+
+          margin: 0;
+          padding: 0;
         }
 
-        /* Premium Feature Cards */
+        /* ======================================
+           PREMIUM FEATURE CARD
+        ====================================== */
 
         .experience-feature-card {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
 
           display: flex;
+
           flex-direction: column;
+
           align-items: center;
           justify-content: flex-start;
 
           width: 100%;
           height: 100%;
-          min-height: 325px;
 
-          padding: 45px 28px 35px;
+          min-height: 290px;
+
+          margin: 0;
+
+          padding: 38px 28px 34px;
+
+          border-radius: 22px;
+
+          border: 1px solid
+            rgba(212,175,55,0.19);
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.075),
+              transparent 65%
+            ),
+            linear-gradient(
+              145deg,
+              #181818,
+              #111111,
+              #0b0b0b
+            );
 
           text-align: center;
-          border-radius: 24px;
-
-          background: linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.065),
-            rgba(255, 255, 255, 0.015)
-          );
-
-          border: 1px solid rgba(212, 175, 55, 0.22);
-
-          backdrop-filter: blur(18px);
-          -webkit-backdrop-filter: blur(18px);
 
           box-shadow:
-            0 12px 35px rgba(0, 0, 0, 0.35),
-            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            0 10px 30px
+            rgba(0,0,0,0.22),
+            inset 0 1px 0
+            rgba(255,255,255,0.035);
 
           transition:
-            transform 0.45s ease,
-            border-color 0.45s ease,
-            box-shadow 0.45s ease;
+            transform 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
         }
 
-        .experience-feature-card:hover {
-          transform: translateY(-10px);
-
-          border-color: rgba(245, 215, 121, 0.7);
-
-          box-shadow:
-            0 25px 50px rgba(0, 0, 0, 0.55),
-            0 0 30px rgba(212, 175, 55, 0.12);
-        }
-
-        /* Card Golden Top Border */
+        /* ======================================
+           CARD TOP GOLDEN ACCENT
+        ====================================== */
 
         .experience-feature-card::before {
           content: "";
-          position: absolute;
-          top: 0;
-          left: 10%;
 
-          width: 80%;
-          height: 2px;
+          position: absolute;
+
+          top: 0;
+          left: 18%;
+          right: 18%;
+
+          height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            #b8860b,
-            #f5d779,
-            #b8860b,
+            rgba(245,215,121,0.75),
             transparent
           );
 
-          opacity: 0.6;
           pointer-events: none;
-
-          transition: opacity 0.4s ease;
         }
 
-        .experience-feature-card:hover::before {
-          opacity: 1;
-        }
-
-        /* Card Shine Effect */
+        /* ======================================
+           CARD BOTTOM GOLDEN ACCENT
+        ====================================== */
 
         .experience-feature-card::after {
           content: "";
-          position: absolute;
-          top: 0;
-          left: -150%;
 
-          width: 65%;
-          height: 100%;
+          position: absolute;
+
+          bottom: 0;
+          left: 30%;
+          right: 30%;
+
+          height: 1px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(255, 230, 150, 0.09),
+            rgba(212,175,55,0.4),
             transparent
           );
 
-          transform: skewX(-25deg);
-          transition: left 0.85s ease;
-
           pointer-events: none;
-          z-index: -1;
         }
 
-        .experience-feature-card:hover::after {
-          left: 160%;
-        }
-
-        /* Feature Content */
+        /* ======================================
+           FEATURE CONTENT
+        ====================================== */
 
         .experience-feature-content {
+          position: relative;
+
           display: flex;
+
           flex-direction: column;
+
           align-items: center;
+
           width: 100%;
+
+          margin: 0;
+          padding: 0;
+
+          z-index: 1;
         }
 
-        /* Premium Icon Wrapper */
+        /* ======================================
+           PREMIUM ICON WRAPPER
+        ====================================== */
 
         .experience-icon-wrapper {
           position: relative;
 
           display: flex;
+
           align-items: center;
           justify-content: center;
 
-          width: 110px;
-          height: 110px;
+          width: 100px;
+          height: 100px;
 
-          margin: 0 auto 28px;
           flex-shrink: 0;
-        }
 
-        /* Animated Outer Ring */
+          margin: 0 auto 24px;
 
-        .experience-icon-ring {
-          position: absolute;
-          inset: 0;
-
-          border-radius: 50%;
-          border: 1px dashed rgba(212, 175, 55, 0.45);
-
-          animation: experienceRingRotate 28s linear infinite;
           pointer-events: none;
         }
 
-        @keyframes experienceRingRotate {
-          from {
-            transform: rotate(0deg);
-          }
+        /* ======================================
+           STATIC GOLDEN OUTER RING
+        ====================================== */
 
-          to {
-            transform: rotate(360deg);
-          }
+        .experience-icon-ring {
+          position: absolute;
+
+          inset: 0;
+
+          border-radius: 50%;
+
+          border: 1px solid
+            rgba(212,175,55,0.29);
+
+          background:
+            rgba(212,175,55,0.025);
+
+          pointer-events: none;
         }
 
-        /* Circular Icon */
+        .experience-icon-ring::before {
+          content: "";
+
+          position: absolute;
+
+          inset: 5px;
+
+          border-radius: 50%;
+
+          border: 1px dashed
+            rgba(212,175,55,0.22);
+
+          pointer-events: none;
+        }
+
+        .experience-icon-ring::after {
+          content: "";
+
+          position: absolute;
+
+          top: -4px;
+          left: 50%;
+
+          width: 7px;
+          height: 7px;
+
+          transform:
+            translateX(-50%)
+            rotate(45deg);
+
+          background: #f5d779;
+
+          box-shadow:
+            0 0 8px rgba(212,175,55,0.4);
+
+          pointer-events: none;
+        }
+
+        /* ======================================
+           ORIGINAL FEATURE ICON
+        ====================================== */
 
         .experience-icon-circle {
           position: relative;
 
           display: flex;
+
           align-items: center;
           justify-content: center;
 
-          width: 90px;
-          height: 90px;
+          width: 76px;
+          height: 76px;
+
+          flex-shrink: 0;
+
           border-radius: 50%;
 
+          border: 1px solid
+            rgba(212,175,55,0.28);
+
           background: linear-gradient(
-            135deg,
-            rgba(212, 175, 55, 0.18),
-            rgba(212, 175, 55, 0.035)
+            145deg,
+            #29251a,
+            #191710,
+            #111111
           );
 
-          border: 1px solid rgba(212, 175, 55, 0.45);
-
           box-shadow:
-            0 0 28px rgba(212, 175, 55, 0.1),
-            inset 0 0 20px rgba(212, 175, 55, 0.05);
+            0 6px 18px
+            rgba(0,0,0,0.3),
+            inset 0 1px 4px
+            rgba(255,255,255,0.055);
 
           transition:
-            transform 0.45s ease,
-            box-shadow 0.45s ease,
-            border-color 0.45s ease;
+            transform 0.3s ease,
+            border-color 0.3s ease;
         }
 
         .experience-icon-circle svg {
-          width: 35px;
-          height: 35px;
+          display: block;
+
+          width: 32px;
+          height: 32px;
+
           margin: 0;
+          padding: 0;
 
-          color: #f5d779;
-
-          transition:
-            transform 0.4s ease,
-            color 0.4s ease;
+          flex-shrink: 0;
         }
 
-        .experience-feature-card:hover
-        .experience-icon-circle {
-          background: linear-gradient(
-            135deg,
-            #fff0b3,
-            #f5d779,
-            #d4af37
-          );
-
-          border-color: #f5d779;
-
-          transform: scale(1.08);
-
-          box-shadow:
-            0 12px 35px rgba(212, 175, 55, 0.3),
-            0 0 25px rgba(212, 175, 55, 0.15);
-        }
-
-        .experience-feature-card:hover
-        .experience-icon-circle svg {
-          color: #111111;
-          transform: scale(1.08) rotate(-5deg);
-        }
-
-        /* Feature Title */
+        /* ======================================
+           ORIGINAL FEATURE TITLE
+        ====================================== */
 
         .experience-feature-title {
+          display: block;
+
+          width: 100%;
+
           margin: 0;
+          padding: 0;
 
-          color: #ffffff;
+          color: #f3de9c;
 
-          font-family: Georgia, "Times New Roman", serif;
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
           font-size: 26px;
+
           font-weight: 500;
+
           line-height: 1.4;
-          letter-spacing: -0.2px;
 
-          transition: color 0.35s ease;
+          letter-spacing: -0.3px;
+
+          text-align: center;
+
+          overflow-wrap: break-word;
         }
 
-        .experience-feature-card:hover
-        .experience-feature-title {
-          color: #f5d779;
-        }
-
-        /* Small Golden Divider */
+        /* ======================================
+           SMALL GOLDEN DIVIDER
+        ====================================== */
 
         .experience-card-divider {
+          position: relative;
+
           width: 65px;
-          height: 2px;
+          height: 1px;
+
+          flex-shrink: 0;
 
           margin: 18px auto;
-
-          border-radius: 20px;
 
           background: linear-gradient(
             90deg,
@@ -607,75 +697,169 @@ const PremiumExperience = () => {
             transparent
           );
 
-          transition: width 0.4s ease;
+          pointer-events: none;
         }
 
-        .experience-feature-card:hover
-        .experience-card-divider {
-          width: 125px;
+        .experience-card-divider::before {
+          content: "";
+
+          position: absolute;
+
+          top: 50%;
+          left: 50%;
+
+          width: 5px;
+          height: 5px;
+
+          transform:
+            translate(-50%, -50%)
+            rotate(45deg);
+
+          background: #f5d779;
+
+          pointer-events: none;
         }
 
-        /* Feature Description */
+        /* ======================================
+           ORIGINAL FEATURE DESCRIPTION
+        ====================================== */
 
         .experience-feature-description {
-          max-width: 300px;
-          margin: 0 auto;
+          display: block;
 
-          color: #bfbfbf;
+          width: 100%;
+          max-width: 320px;
+
+          margin: 0 auto;
+          padding: 0;
+
+          color: #cccccc;
 
           font-size: 15px;
+
           font-weight: 400;
+
           line-height: 1.85;
-          letter-spacing: 0.15px;
+
+          letter-spacing: 0.1px;
 
           text-align: center;
-          text-wrap: pretty;
-          overflow-wrap: anywhere;
 
-          transition: color 0.35s ease;
+          overflow-wrap: break-word;
         }
 
-        .experience-feature-card:hover
-        .experience-feature-description {
-          color: #eeeeee;
+        /* ======================================
+           DESKTOP HOVER EFFECTS
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .experience-feature-card:hover {
+            transform: translateY(-5px);
+
+            border-color:
+              rgba(212,175,55,0.5);
+
+            box-shadow:
+              0 15px 35px
+              rgba(0,0,0,0.38),
+              0 0 22px
+              rgba(212,175,55,0.08);
+          }
+
+          .experience-feature-card:hover
+          .experience-icon-circle {
+            transform: scale(1.05);
+
+            border-color:
+              rgba(245,215,121,0.55);
+          }
+
+          .experience-feature-card:hover
+          .experience-feature-title {
+            color: #fff0b5;
+          }
+
+          .experience-feature-card:hover
+          .experience-icon-ring {
+            border-color:
+              rgba(212,175,55,0.5);
+          }
         }
 
-        /* Bottom Golden Border */
+        /* ======================================
+           BOTTOM GOLDEN BORDER
+        ====================================== */
 
         .experience-bottom-border {
+          position: relative;
+
           width: 100%;
           height: 1px;
 
-          margin-top: 60px;
+          margin: 50px auto 0;
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.2),
-            rgba(212, 175, 55, 0.65),
-            rgba(212, 175, 55, 0.2),
+            rgba(212,175,55,0.12),
+            rgba(212,175,55,0.65),
+            rgba(212,175,55,0.12),
             transparent
           );
+
+          pointer-events: none;
         }
 
-        /* Tablet Responsive */
+        /* ======================================
+           LAPTOP RESPONSIVE
+        ====================================== */
 
-        @media (max-width: 1023px) {
+        @media (max-width: 1150px) {
+
           .premium-experience {
             padding: 65px 20px;
           }
 
           .experience-main-heading {
-            font-size: 45px;
+            font-size: 42px;
           }
 
-          .experience-gold-heading {
-            font-size: 30px;
+          .experience-features-grid {
+            gap: 20px;
+          }
+
+          .experience-feature-card {
+            padding: 35px 22px 30px;
+          }
+
+          .experience-feature-title {
+            font-size: 24px;
+          }
+        }
+
+        /* ======================================
+           TABLET RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 1023px) {
+
+          .premium-experience {
+            padding: 55px 18px;
+          }
+
+          .experience-main-heading {
+            font-size: 37px;
+
+            line-height: 1.4;
           }
 
           .experience-main-description {
-            font-size: 17px;
-            margin-bottom: 45px;
+            max-width: 720px;
+
+            font-size: 16px;
+
+            margin-bottom: 38px;
           }
 
           .experience-features-grid {
@@ -683,25 +867,28 @@ const PremiumExperience = () => {
           }
 
           .experience-feature-card {
-            padding: 35px 18px;
-            min-height: 300px;
-            border-radius: 20px;
+            min-height: 270px;
+
+            padding: 30px 16px;
+
+            border-radius: 19px;
           }
 
           .experience-icon-wrapper {
-            width: 96px;
-            height: 96px;
-            margin-bottom: 24px;
+            width: 88px;
+            height: 88px;
+
+            margin-bottom: 20px;
           }
 
           .experience-icon-circle {
-            width: 78px;
-            height: 78px;
+            width: 67px;
+            height: 67px;
           }
 
           .experience-icon-circle svg {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
           }
 
           .experience-feature-title {
@@ -711,120 +898,178 @@ const PremiumExperience = () => {
           .experience-feature-description {
             font-size: 14px;
           }
-        }
 
-        /* Mobile Responsive */
-
-        @media (max-width: 767px) {
-          .premium-experience {
-            padding: 50px 15px;
+          .experience-card-divider {
+            margin: 16px auto;
           }
 
-          .experience-badge {
-            padding: 9px 17px;
-            gap: 8px;
-            font-size: 10px;
-            letter-spacing: 2px;
+          .experience-bottom-border {
+            margin-top: 38px;
+          }
+        }
+
+        /* ======================================
+           MOBILE RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 767px) {
+
+          .premium-experience {
+            padding: 45px 16px;
           }
 
           .experience-badge-wrapper {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+          }
+
+          .experience-badge {
+            padding: 9px 16px;
+
+            gap: 8px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.6px;
+          }
+
+          .experience-badge svg {
+            width: 16px;
+            height: 16px;
           }
 
           .experience-main-heading {
-            font-size: 32px;
+            font-size: 30px;
+
             line-height: 1.4;
-            letter-spacing: -0.5px;
+
+            letter-spacing: -0.4px;
           }
 
           .experience-gold-heading {
-            font-size: 23px;
-            letter-spacing: 1px;
-            margin-top: 12px;
+            margin-top: 6px;
           }
 
           .experience-divider {
-            margin: 24px auto;
+            gap: 11px;
+
+            margin: 23px auto;
           }
 
           .experience-divider-left,
           .experience-divider-right {
-            width: 80px;
+            width: 65px;
+          }
+
+          .experience-divider-diamond {
+            width: 8px;
+            height: 8px;
           }
 
           .experience-main-description {
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 35px;
+            font-size: 15px;
+
+            line-height: 1.85;
+
+            margin-bottom: 30px;
           }
 
           .experience-features-grid {
             grid-template-columns: 1fr;
-            gap: 20px;
+
+            gap: 17px;
           }
 
           .experience-feature-card {
-            padding: 35px 24px;
             min-height: auto;
-            border-radius: 20px;
+
+            padding: 29px 22px;
+
+            border-radius: 18px;
           }
 
           .experience-icon-wrapper {
-            width: 100px;
-            height: 100px;
-            margin-bottom: 24px;
+            width: 85px;
+            height: 85px;
+
+            margin-bottom: 18px;
           }
 
           .experience-icon-circle {
-            width: 82px;
-            height: 82px;
+            width: 65px;
+            height: 65px;
           }
 
           .experience-icon-circle svg {
-            width: 32px;
-            height: 32px;
+            width: 27px;
+            height: 27px;
           }
 
           .experience-feature-title {
-            font-size: 25px;
+            font-size: 24px;
+          }
+
+          .experience-feature-description {
+            max-width: 400px;
+
+            font-size: 15px;
+
+            line-height: 1.8;
           }
 
           .experience-card-divider {
             margin: 15px auto;
           }
 
-          .experience-feature-description {
-            font-size: 15px;
-            line-height: 1.8;
-          }
-
           .experience-bottom-border {
-            margin-top: 40px;
+            margin-top: 32px;
           }
         }
 
-        /* Small Mobile Devices */
+        /* ======================================
+           SMALL MOBILE RESPONSIVE
+        ====================================== */
 
-        @media (max-width: 380px) {
+        @media (max-width: 480px) {
+
           .premium-experience {
-            padding: 40px 12px;
+            padding: 38px 12px;
           }
 
           .experience-main-heading {
-            font-size: 27px;
-          }
+            font-size: 26px;
 
-          .experience-gold-heading {
-            font-size: 20px;
+            line-height: 1.4;
           }
 
           .experience-main-description {
             font-size: 14px;
+
+            line-height: 1.9;
+          }
+
+          .experience-features-grid {
+            gap: 14px;
           }
 
           .experience-feature-card {
-            padding: 28px 18px;
+            padding: 25px 18px;
+
             border-radius: 16px;
+          }
+
+          .experience-icon-wrapper {
+            width: 80px;
+            height: 80px;
+          }
+
+          .experience-icon-circle {
+            width: 61px;
+            height: 61px;
+          }
+
+          .experience-icon-circle svg {
+            width: 25px;
+            height: 25px;
           }
 
           .experience-feature-title {
@@ -834,51 +1079,79 @@ const PremiumExperience = () => {
           .experience-feature-description {
             font-size: 14px;
           }
+
+          .experience-bottom-border {
+            margin-top: 28px;
+          }
         }
 
-        /* Reduced Motion Accessibility */
+        /* ======================================
+           EXTRA SMALL MOBILE
+        ====================================== */
+
+        @media (max-width: 380px) {
+
+          .premium-experience {
+            padding: 32px 10px;
+          }
+
+          .experience-main-heading {
+            font-size: 23px;
+          }
+
+          .experience-badge {
+            font-size: 9px;
+
+            letter-spacing: 1.3px;
+          }
+
+          .experience-feature-card {
+            padding: 23px 16px;
+          }
+
+          .experience-feature-title {
+            font-size: 21px;
+          }
+
+          .experience-feature-description {
+            font-size: 14px;
+          }
+        }
+
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
-          .premium-experience *,
-          .premium-experience *::before,
-          .premium-experience *::after {
-            animation: none !important;
+
+          .experience-feature-card,
+          .experience-icon-circle {
             transition: none !important;
           }
 
           .experience-feature-card:hover,
           .experience-feature-card:hover
-          .experience-icon-circle,
-          .experience-feature-card:hover
-          .experience-icon-circle svg {
-            transform: none;
+          .experience-icon-circle {
+            transform: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Premium Section */}
+      {/* ======================================
+          MAIN PREMIUM SECTION
+      ====================================== */}
 
-      <motion.section
+      <section
         className="premium-experience"
-        initial={{ opacity: 0.2, y: 100 }}
-        transition={{ duration: 1 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        aria-labelledby="experience-main-heading"
       >
-
         {/* Golden Top Border */}
 
         <div
           className="experience-top-border"
           aria-hidden="true"
-        ></div>
-
-        {/* Golden Background Glow */}
-
-        <div
-          className="experience-center-glow"
-          aria-hidden="true"
-        ></div>
+        />
 
         {/* Original Background Image - Disabled */}
 
@@ -892,19 +1165,14 @@ const PremiumExperience = () => {
         </div>
         */}
 
-        {/* Main Content */}
-
         <div className="experience-container">
 
-          {/* Premium Badge */}
+          {/* ==================================
+              ORIGINAL PREMIUM BADGE
+          ================================== */}
 
-          <motion.div
-            className="experience-badge-wrapper"
-            initial={{ opacity: 0, y: 25 }}
-            transition={{ duration: 0.7 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div className="experience-badge-wrapper">
+
             <div className="experience-badge">
 
               <svg
@@ -921,29 +1189,30 @@ const PremiumExperience = () => {
                 <path
                   d="M2 4l5 6 5-7 5 7 5-6-2 13H4L2 4z"
                 />
+
                 <path d="M5 21h14" />
               </svg>
 
               <span>Premium Experience</span>
 
             </div>
-          </motion.div>
 
-          {/* Original Main Heading */}
+          </div>
 
-          <motion.h2
+          {/* ==================================
+              ORIGINAL MAIN HEADING
+          ================================== */}
+
+          <h2
+            id="experience-main-heading"
             className="experience-main-heading"
-            initial={{ opacity: 0.2, y: 100 }}
-            transition={{ duration: 1 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
           >
-            ENJOY THE FINEST ESCORTS EXPERIENCE WITH
+            ENJOY THE FINEST ESCORTS EXPERIENCE WITH{" "}
 
             <span className="experience-gold-heading">
               OUR HIGH PROFILE CALL GIRLS
             </span>
-          </motion.h2>
+          </h2>
 
           {/* Golden Divider */}
 
@@ -951,109 +1220,93 @@ const PremiumExperience = () => {
             className="experience-divider"
             aria-hidden="true"
           >
-            <div className="experience-divider-left"></div>
+            <div className="experience-divider-left" />
 
-            <div className="experience-divider-diamond"></div>
+            <div className="experience-divider-diamond" />
 
-            <div className="experience-divider-right"></div>
+            <div className="experience-divider-right" />
           </div>
 
-          {/* Original Description */}
+          {/* ==================================
+              ORIGINAL DESCRIPTION
+          ================================== */}
 
-          <motion.p
-            className="experience-main-description"
-            initial={{ opacity: 0.2, y: 100 }}
-            transition={{ duration: 1 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <p className="experience-main-description">
             Discover Hyderabad's most exclusive companionship service with
             sophisticated ladies offering premium entertainment and unforgettable
             moments.
-          </motion.p>
+          </p>
 
-          {/* Features Grid */}
+          {/* ==================================
+              ORIGINAL FEATURES GRID
+          ================================== */}
 
-          <motion.div
-            className="experience-features-grid"
-            initial={{ opacity: 0.2, y: 100 }}
-            transition={{ duration: 1 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                className="experience-feature-wrapper"
-                initial={{ opacity: 0.2, y: 100 }}
-                transition={{ duration: 1 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
+          <ul className="experience-features-grid">
 
-                {/* Premium Card */}
+            {features.map((feature) => {
+              const Icon = feature.icon;
 
-                <div className="experience-feature-card">
+              return (
+                <li
+                  key={feature.id}
+                  className="experience-feature-wrapper"
+                >
 
-                  <motion.div
-                    className="experience-feature-content"
-                    initial={{ opacity: 0.2, y: 100 }}
-                    transition={{ duration: 1 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                  >
+                  {/* Premium Card */}
 
-                    {/* Original Feature Icon */}
+                  <div className="experience-feature-card">
 
-                    <div
-                      className="experience-icon-wrapper"
-                      aria-hidden="true"
-                    >
-                      <div className="experience-icon-ring"></div>
+                    <div className="experience-feature-content">
 
-                      <div className="experience-icon-circle">
-                        {feature.icon}
+                      {/* Original Feature Icon */}
+
+                      <div
+                        className="experience-icon-wrapper"
+                        aria-hidden="true"
+                      >
+
+                        <div className="experience-icon-ring" />
+
+                        <div className="experience-icon-circle">
+
+                          <Icon
+                            size={32}
+                            color={feature.color}
+                            aria-hidden="true"
+                          />
+
+                        </div>
+
                       </div>
+
+                      {/* Original Feature Title */}
+
+                      <h3 className="experience-feature-title">
+                        {feature.title}
+                      </h3>
+
+                      {/* Small Golden Divider */}
+
+                      <div
+                        className="experience-card-divider"
+                        aria-hidden="true"
+                      />
+
+                      {/* Original Feature Description */}
+
+                      <p className="experience-feature-description">
+                        {feature.description}
+                      </p>
+
                     </div>
 
-                    {/* Original Feature Title */}
+                  </div>
 
-                    <motion.h3
-                      className="experience-feature-title"
-                      initial={{ opacity: 0.2, y: 100 }}
-                      transition={{ duration: 1 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                    >
-                      {feature.title}
-                    </motion.h3>
+                </li>
+              );
+            })}
 
-                    {/* Small Golden Divider */}
-
-                    <div
-                      className="experience-card-divider"
-                      aria-hidden="true"
-                    ></div>
-
-                    {/* Original Feature Description */}
-
-                    <motion.p
-                      className="experience-feature-description"
-                      initial={{ opacity: 0.2, y: 100 }}
-                      transition={{ duration: 1 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                    >
-                      {feature.description}
-                    </motion.p>
-
-                  </motion.div>
-
-                </div>
-
-              </motion.div>
-            ))}
-          </motion.div>
+          </ul>
 
           {/* Original Book Now Button - Disabled */}
 
@@ -1069,10 +1322,10 @@ const PremiumExperience = () => {
           <div
             className="experience-bottom-border"
             aria-hidden="true"
-          ></div>
+          />
 
         </div>
-      </motion.section>
+      </section>
     </>
   );
 };

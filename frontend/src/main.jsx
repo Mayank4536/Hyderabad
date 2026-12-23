@@ -1,6 +1,14 @@
-import React, { StrictMode } from "react";
+import React, {
+  StrictMode,
+  useLayoutEffect,
+} from "react";
+
 import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+
+import {
+  BrowserRouter,
+  useLocation,
+} from "react-router-dom";
 
 import App from "./App.jsx";
 import AppContextProvider from "./context/AppContext.jsx";
@@ -41,6 +49,40 @@ const migrateOldURL = () => {
 migrateOldURL();
 
 // ==========================================
+// BROWSER SCROLL RESTORATION
+// ==========================================
+
+if ("scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
+// ==========================================
+// AUTOMATIC PAGE SCROLL TO TOP
+// ==========================================
+
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    // Preserve internal anchor links
+
+    if (hash) {
+      return;
+    }
+
+    // Reset scroll position on page change
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [pathname, hash]);
+
+  return null;
+};
+
+// ==========================================
 // REACT ROOT
 // ==========================================
 
@@ -57,11 +99,17 @@ if (!rootElement) {
 ReactDOM.createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter>
+
+      {/* Automatic Scroll Management */}
+
+      <ScrollToTop />
+
       <AppContextProvider>
         <div className="min-h-screen bg-black">
           <App />
         </div>
       </AppContextProvider>
+
     </BrowserRouter>
   </StrictMode>
 );

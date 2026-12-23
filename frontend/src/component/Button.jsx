@@ -1,4 +1,9 @@
-import { useState, useRef, useEffect } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import {
   FaPhoneAlt,
   FaWhatsapp,
@@ -9,843 +14,1493 @@ import {
   FaChevronRight,
 } from "react-icons/fa";
 
-export default function FloatingSidebar() {
+// ==========================================
+// ORIGINAL CONTACT CONFIGURATION
+// ==========================================
+
+const PHONE_NUMBER = "+919155740236";
+
+const WHATSAPP_URL = "https://walink.me/87l1ee";
+
+// ==========================================
+// CONTACT BUTTON COMPONENT
+// ==========================================
+
+export default function Button() {
   const [isOpen, setIsOpen] = useState(false);
+
   const sidebarRef = useRef(null);
 
+  const toggleRef = useRef(null);
+
+  // ========================================
+  // CLOSE CONTACT PANEL
+  // ========================================
+
+  const closePanel = () => {
+    setIsOpen(false);
+  };
+
+  // ========================================
+  // TOGGLE CONTACT PANEL
+  // ========================================
+
+  const togglePanel = () => {
+    setIsOpen((previous) => !previous);
+  };
+
+  // ========================================
+  // OUTSIDE CLICK AND ESCAPE SUPPORT
+  // ========================================
+
   useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
+    if (!isOpen) {
+      return;
+    }
+
+    const handleOutsideClick = (event) => {
+      if (
+        sidebarRef.current &&
+        !sidebarRef.current.contains(event.target)
+      ) {
         setIsOpen(false);
       }
     };
 
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
 
-    return () =>
-      document.removeEventListener("mousedown", handleClickOutside);
+        toggleRef.current?.focus({
+          preventScroll: true,
+        });
+      }
+    };
+
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    document.addEventListener(
+      "keydown",
+      handleEscape
+    );
+
+    document.addEventListener(
+      "focusin",
+      handleOutsideClick
+    );
+
+    return () => {
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick
+      );
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape
+      );
+
+      document.removeEventListener(
+        "focusin",
+        handleOutsideClick
+      );
+    };
   }, [isOpen]);
+
+  // ========================================
+  // CLOSE DESKTOP PANEL ON MOBILE
+  // ========================================
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(
+      "(max-width: 768px)"
+    );
+
+    const handleResize = (event) => {
+      if (event.matches) {
+        setIsOpen(false);
+      }
+    };
+
+    mediaQuery.addEventListener(
+      "change",
+      handleResize
+    );
+
+    return () => {
+      mediaQuery.removeEventListener(
+        "change",
+        handleResize
+      );
+    };
+  }, []);
 
   return (
     <>
-      {/* Premium Custom CSS */}
-
       <style>{`
-        .premium-floating-sidebar {
-          position: fixed;
-          top: 160px;
-          left: 16px;
-          z-index: 40;
-          pointer-events: none;
+
+        /* ======================================
+           CONTACT DESIGN CONFIGURATION
+        ====================================== */
+
+        :root {
+          --contact-gold: #e8c76a;
+          --contact-light-gold: #fff0b3;
+          --contact-dark-gold: #b88a25;
+
+          --contact-black: #090909;
+          --contact-green: #087c47;
+
+          --contact-bar-height: 0px;
         }
 
+        .premium-floating-sidebar,
         .premium-floating-sidebar *,
         .premium-floating-sidebar *::before,
-        .premium-floating-sidebar *::after {
+        .premium-floating-sidebar *::after,
+        .mobile-contact-bar,
+        .mobile-contact-bar *,
+        .mobile-contact-bar *::before,
+        .mobile-contact-bar *::after {
           box-sizing: border-box;
         }
 
-        /* Floating Toggle Button */
+        /* ======================================
+           DESKTOP FLOATING SIDEBAR
+        ====================================== */
+
+        .premium-floating-sidebar {
+          position: fixed;
+
+          top: 160px;
+          left: 18px;
+
+          display: flex;
+          flex-direction: column;
+
+          align-items: flex-start;
+
+          width: max-content;
+
+          max-width: calc(100vw - 36px);
+
+          margin: 0;
+          padding: 0;
+
+          z-index: 40;
+
+          isolation: isolate;
+
+          pointer-events: none;
+        }
+
+        /* ======================================
+           DESKTOP CONTACT TOGGLE
+        ====================================== */
 
         .floating-toggle {
           position: relative;
-          isolation: isolate;
 
-          display: flex;
+          display: inline-flex;
+
           align-items: center;
           justify-content: center;
 
           width: 58px;
           height: 58px;
-          border-radius: 50%;
 
-          color: #111111;
+          flex-shrink: 0;
+
+          margin: 0;
+          padding: 0;
+
+          border: 1px solid
+            rgba(255,225,145,0.65);
+
+          border-radius: 17px;
 
           background: linear-gradient(
             135deg,
-            #fff0b3,
-            #f5d779,
-            #c89628
+            #fff0b3 0%,
+            #f1d27a 30%,
+            #d4af37 70%,
+            #bc902d 100%
           );
 
-          border: 1px solid rgba(255, 236, 180, 0.85);
-
-          box-shadow:
-            0 8px 25px rgba(212, 175, 55, 0.3),
-            0 4px 15px rgba(0, 0, 0, 0.4),
-            inset 0 2px 3px rgba(255, 255, 255, 0.3);
+          color: #171208;
 
           cursor: pointer;
+
           pointer-events: auto;
 
+          box-shadow:
+            0 10px 28px rgba(0,0,0,0.45),
+            0 0 18px rgba(212,175,55,0.16),
+            inset 0 2px 3px
+            rgba(255,255,255,0.4);
+
           transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease,
-            background 0.35s ease;
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            background 0.25s ease;
+
+          -webkit-tap-highlight-color:
+            transparent;
+
+          touch-action: manipulation;
         }
 
-        .floating-toggle:hover {
-          transform: translateY(-4px) scale(1.06);
+        /* Inner Golden Border */
 
-          box-shadow:
-            0 12px 35px rgba(212, 175, 55, 0.45),
-            0 0 25px rgba(212, 175, 55, 0.2);
-        }
-
-        .floating-toggle:active {
-          transform: scale(0.94);
-        }
-
-        /* Golden Pulse Animation */
-
-        .floating-toggle::before,
-        .floating-toggle::after {
+        .floating-toggle::before {
           content: "";
+
           position: absolute;
-          inset: 0;
 
-          border-radius: 50%;
-          border: 1.5px solid rgba(245, 215, 121, 0.6);
+          inset: 4px;
 
-          z-index: -1;
+          border: 1px solid
+            rgba(70,45,0,0.22);
+
+          border-radius: 13px;
+
           pointer-events: none;
-
-          animation: floatingPulse 2.8s ease-out infinite;
-        }
-
-        .floating-toggle::after {
-          animation-delay: 1.4s;
-        }
-
-        @keyframes floatingPulse {
-          0% {
-            transform: scale(1);
-            opacity: 0.8;
-          }
-
-          100% {
-            transform: scale(1.55);
-            opacity: 0;
-          }
-        }
-
-        /* Open Button State */
-
-        .floating-toggle.toggle-open {
-          background: linear-gradient(
-            135deg,
-            #242424,
-            #0b0b0b
-          );
-
-          color: #f5d779;
-
-          border-color: rgba(212, 175, 55, 0.7);
-
-          box-shadow:
-            0 8px 25px rgba(0, 0, 0, 0.5),
-            0 0 18px rgba(212, 175, 55, 0.15);
-        }
-
-        .floating-toggle.toggle-open::before,
-        .floating-toggle.toggle-open::after {
-          animation: none;
-          opacity: 0;
         }
 
         /* Toggle Icon */
 
         .floating-toggle-icon {
-          display: flex;
+          position: relative;
+
+          display: inline-flex;
+
           align-items: center;
           justify-content: center;
 
-          transition: transform 0.4s ease;
+          width: 100%;
+          height: 100%;
+
+          pointer-events: none;
+
+          z-index: 1;
         }
 
-        .floating-toggle:hover .floating-toggle-icon {
-          transform: rotate(-10deg);
+        .floating-toggle-icon svg {
+          display: block;
+
+          flex-shrink: 0;
         }
 
-        .floating-toggle.toggle-open .floating-toggle-icon {
-          transform: rotate(90deg);
+        /* ======================================
+           OPEN TOGGLE STATE
+        ====================================== */
+
+        .floating-toggle.toggle-open {
+          color: #f5d779;
+
+          background: linear-gradient(
+            145deg,
+            #252119,
+            #101010
+          );
+
+          border-color:
+            rgba(212,175,55,0.55);
+
+          box-shadow:
+            0 10px 30px rgba(0,0,0,0.55),
+            0 0 18px rgba(212,175,55,0.12);
         }
 
-        /* Small Online Indicator */
+        .floating-toggle.toggle-open::before {
+          border-color:
+            rgba(212,175,55,0.18);
+        }
+
+        /* ======================================
+           GREEN STATUS INDICATOR
+        ====================================== */
 
         .floating-status-dot {
           position: absolute;
-          top: 1px;
-          right: 1px;
+
+          top: -3px;
+          right: -3px;
 
           width: 14px;
           height: 14px;
 
-          background: #22c55e;
-          border: 2.5px solid #101010;
+          border: 3px solid #111111;
+
           border-radius: 50%;
 
+          background: #25d366;
+
           box-shadow:
-            0 0 10px rgba(34, 197, 94, 0.6);
+            0 0 8px rgba(37,211,102,0.35);
+
+          pointer-events: none;
+
+          z-index: 2;
         }
 
-        /* Main Contact Panel */
+        /* ======================================
+           PREMIUM DESKTOP CONTACT PANEL
+        ====================================== */
 
         .floating-contact-panel {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
 
-          width: 295px;
-          max-width: calc(100vw - 32px);
-          margin-top: 16px;
+          width: 315px;
+          max-width: calc(100vw - 36px);
 
-          color: #ffffff;
+          max-height:
+            calc(100dvh - 255px);
 
-          border-radius: 22px;
+          margin-top: 14px;
 
-          background: linear-gradient(
-            145deg,
-            rgba(29, 29, 29, 0.98),
-            rgba(10, 10, 10, 0.98)
-          );
+          padding: 0;
 
-          border: 1px solid rgba(212, 175, 55, 0.35);
+          overflow-x: hidden;
+          overflow-y: auto;
 
-          backdrop-filter: blur(22px);
-          -webkit-backdrop-filter: blur(22px);
+          border: 1px solid
+            rgba(212,175,55,0.32);
+
+          border-radius: 21px;
+
+          background:
+            radial-gradient(
+              ellipse at 50% 0%,
+              rgba(212,175,55,0.1),
+              transparent 65%
+            ),
+            linear-gradient(
+              145deg,
+              rgba(27,25,21,0.98),
+              rgba(10,10,10,0.99)
+            );
+
+          -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
 
           box-shadow:
-            0 25px 65px rgba(0, 0, 0, 0.65),
-            0 0 35px rgba(212, 175, 55, 0.08),
-            inset 0 1px 0 rgba(255, 255, 255, 0.05);
-
-          transform-origin: top left;
+            0 25px 70px rgba(0,0,0,0.65),
+            0 5px 20px rgba(0,0,0,0.35),
+            inset 0 1px 0
+            rgba(255,255,255,0.05);
 
           opacity: 0;
           visibility: hidden;
+
+          transform:
+            translateY(-10px)
+            scale(0.97);
+
+          transform-origin: top left;
+
           pointer-events: none;
 
-          transform: translateX(-25px)
-            translateY(-12px) scale(0.93);
-
           transition:
-            transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.3s ease,
-            visibility 0.3s ease;
+            opacity 0.25s ease,
+            visibility 0.25s ease,
+            transform 0.25s ease;
+
+          scrollbar-width: thin;
+
+          scrollbar-color:
+            #8b7135
+            #111111;
         }
+
+        /* Panel Open */
 
         .floating-contact-panel.panel-open {
           opacity: 1;
           visibility: visible;
-          pointer-events: auto;
 
-          transform: translateX(0)
-            translateY(0) scale(1);
+          transform:
+            translateY(0)
+            scale(1);
+
+          pointer-events: auto;
         }
 
         /* Golden Top Border */
 
         .floating-contact-panel::before {
           content: "";
+
           position: absolute;
+
           top: 0;
-          left: 50%;
+          left: 0;
 
-          transform: translateX(-50%);
-
-          width: 80%;
+          width: 100%;
           height: 2px;
 
           background: linear-gradient(
             90deg,
             transparent,
-            #b8860b,
-            #f5d779,
-            #b8860b,
+            #d4af37,
+            #fff0b3,
+            #d4af37,
             transparent
           );
 
-          box-shadow:
-            0 0 18px rgba(212, 175, 55, 0.4);
-
           pointer-events: none;
         }
 
-        /* Background Golden Glow */
-
-        .floating-contact-panel::after {
-          content: "";
-          position: absolute;
-          top: -150px;
-          right: -100px;
-
-          width: 300px;
-          height: 300px;
-          border-radius: 50%;
-
-          background: radial-gradient(
-            circle,
-            rgba(212, 175, 55, 0.12),
-            transparent 70%
-          );
-
-          z-index: -1;
-          pointer-events: none;
-        }
-
-        /* Panel Header */
+        /* ======================================
+           CONTACT PANEL HEADER
+        ====================================== */
 
         .floating-panel-header {
-          padding: 22px 20px 18px;
-
-          border-bottom:
-            1px solid rgba(212, 175, 55, 0.15);
-        }
-
-        .floating-online {
           display: flex;
-          align-items: center;
+
+          flex-direction: column;
+
+          align-items: flex-start;
+
           gap: 9px;
+
+          padding: 23px 22px 20px;
+
+          border-bottom: 1px solid
+            rgba(212,175,55,0.14);
         }
 
-        .floating-online-icon {
-          position: relative;
+        .floating-panel-title {
+          margin: 0;
+          padding: 0;
 
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
 
-          width: 15px;
-          height: 15px;
+          font-size: 28px;
+          font-weight: 500;
 
-          color: #22c55e;
-          font-size: 9px;
-        }
+          line-height: 1.25;
 
-        .floating-online-icon::before {
-          content: "";
-          position: absolute;
-          inset: 0;
+          letter-spacing: -0.4px;
 
-          background: rgba(34, 197, 94, 0.25);
-          border-radius: 50%;
-
-          animation: floatingOnline 2s ease-in-out infinite;
-        }
-
-        @keyframes floatingOnline {
-          0%, 100% {
-            opacity: 0.5;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.35);
-          }
-        }
-
-        .floating-online-text {
-          color: #4ade80;
-          font-size: 14px;
-          font-weight: 600;
-          letter-spacing: 0.4px;
+          color: #f3d88d;
         }
 
         .floating-availability {
-          margin: 7px 0 0;
+          display: inline-flex;
 
-          color: #b5b5b5;
+          align-items: center;
+
+          gap: 8px;
+
+          color: #c7c7c7;
+
           font-size: 12px;
-          font-weight: 400;
-          line-height: 1.6;
-          letter-spacing: 0.2px;
+          font-weight: 500;
+
+          letter-spacing: 0.4px;
+
+          line-height: 1.5;
         }
 
-        /* Action Container */
+        .floating-availability svg {
+          color: #25d366;
+
+          flex-shrink: 0;
+        }
+
+        /* ======================================
+           CONTACT ACTIONS
+        ====================================== */
 
         .floating-actions {
           display: flex;
+
           flex-direction: column;
-          gap: 13px;
 
-          padding: 18px;
+          gap: 12px;
+
+          padding: 18px 16px;
         }
-
-        /* Common Action Button */
 
         .floating-action {
           position: relative;
-          isolation: isolate;
-          overflow: hidden;
 
           display: flex;
+
           align-items: center;
+
           gap: 13px;
 
           width: 100%;
-          padding: 14px;
 
-          border-radius: 15px;
+          min-height: 74px;
+
+          padding: 13px;
+
+          border-radius: 14px;
+
           text-decoration: none;
 
+          cursor: pointer;
+
+          overflow: hidden;
+
           transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease,
-            border-color 0.35s ease;
+            background 0.25s ease,
+            border-color 0.25s ease,
+            transform 0.25s ease;
+
+          -webkit-tap-highlight-color:
+            transparent;
+
+          touch-action: manipulation;
         }
 
-        /* Button Shine Effect */
-
-        .floating-action::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -130%;
-
-          width: 70%;
-          height: 100%;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(255, 255, 255, 0.22),
-            transparent
-          );
-
-          transform: skewX(-25deg);
-
-          transition: left 0.7s ease;
-          pointer-events: none;
-          z-index: -1;
-        }
-
-        .floating-action:hover::before {
-          left: 150%;
-        }
-
-        .floating-action:hover {
-          transform: translateY(-3px);
-        }
-
-        .floating-action:active {
-          transform: scale(0.97);
-        }
-
-        /* Premium Call Button */
+        /* ======================================
+           DESKTOP CALL BUTTON
+        ====================================== */
 
         .floating-call {
-          color: #111111;
-
           background: linear-gradient(
-            120deg,
-            #d4af37,
-            #f5d779,
-            #c99b32
+            135deg,
+            rgba(212,175,55,0.13),
+            rgba(212,175,55,0.035)
           );
 
-          border: 1px solid rgba(255, 230, 152, 0.6);
-
-          box-shadow:
-            0 5px 18px rgba(212, 175, 55, 0.15);
-        }
-
-        .floating-call:hover {
-          box-shadow:
-            0 8px 25px rgba(212, 175, 55, 0.32);
-        }
-
-        /* Premium WhatsApp Button */
-
-        .floating-whatsapp {
-          color: #ffffff;
-
-          background: linear-gradient(
-            120deg,
-            #116b3d,
-            #15803d,
-            #126b38
-          );
-
-          border: 1px solid rgba(74, 222, 128, 0.4);
-
-          box-shadow:
-            0 5px 18px rgba(34, 197, 94, 0.15);
-        }
-
-        .floating-whatsapp:hover {
-          box-shadow:
-            0 8px 25px rgba(34, 197, 94, 0.3);
-        }
-
-        /* Action Icon */
-
-        .floating-action-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-
-          width: 42px;
-          height: 42px;
-          border-radius: 12px;
-
-          transition: transform 0.35s ease;
+          border: 1px solid
+            rgba(212,175,55,0.24);
         }
 
         .floating-call .floating-action-icon {
-          background: rgba(0, 0, 0, 0.1);
-          border: 1px solid rgba(0, 0, 0, 0.08);
+          color: #201705;
+
+          background: linear-gradient(
+            135deg,
+            #fff0b3,
+            #e8c76a,
+            #c69a31
+          );
+
+          box-shadow:
+            0 5px 14px
+            rgba(212,175,55,0.16);
+        }
+
+        .floating-call .floating-action-title {
+          color: #f5d779;
+        }
+
+        .floating-call .floating-action-arrow {
+          color: #d4af37;
+        }
+
+        /* ======================================
+           DESKTOP WHATSAPP BUTTON
+        ====================================== */
+
+        .floating-whatsapp {
+          background: linear-gradient(
+            135deg,
+            rgba(37,211,102,0.12),
+            rgba(37,211,102,0.03)
+          );
+
+          border: 1px solid
+            rgba(37,211,102,0.23);
         }
 
         .floating-whatsapp .floating-action-icon {
-          background: rgba(255, 255, 255, 0.13);
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          color: #ffffff;
+
+          background: linear-gradient(
+            135deg,
+            #159953,
+            #087c47
+          );
+
+          box-shadow:
+            0 5px 14px
+            rgba(37,211,102,0.14);
         }
 
-        .floating-action:hover .floating-action-icon {
-          transform: scale(1.08) rotate(-6deg);
+        .floating-whatsapp .floating-action-title {
+          color: #62e49b;
         }
 
-        /* Action Text */
+        .floating-whatsapp .floating-action-arrow {
+          color: #46d986;
+        }
+
+        /* ======================================
+           CONTACT ACTION ICON
+        ====================================== */
+
+        .floating-action-icon {
+          display: inline-flex;
+
+          align-items: center;
+          justify-content: center;
+
+          width: 45px;
+          height: 45px;
+
+          flex-shrink: 0;
+
+          border-radius: 13px;
+
+          pointer-events: none;
+        }
+
+        .floating-action-icon svg {
+          display: block;
+
+          flex-shrink: 0;
+        }
+
+        /* ======================================
+           ACTION TEXT
+        ====================================== */
 
         .floating-action-content {
+          display: flex;
+
+          flex-direction: column;
+
+          gap: 4px;
+
           flex: 1;
+
           min-width: 0;
+
+          pointer-events: none;
         }
 
         .floating-action-title {
-          margin: 0;
-          font-size: 14px;
-          font-weight: 700;
-          line-height: 1.4;
-          letter-spacing: 0.2px;
+          font-size: 16px;
+
+          font-weight: 600;
+
+          line-height: 1.3;
+
+          letter-spacing: 0.1px;
         }
 
         .floating-action-subtitle {
-          margin: 3px 0 0;
-          font-size: 11px;
-          font-weight: 500;
-          line-height: 1.4;
-        }
+          font-size: 12px;
 
-        .floating-call .floating-action-subtitle {
-          color: #433510;
-        }
+          font-weight: 400;
 
-        .floating-whatsapp .floating-action-subtitle {
-          color: #dcfce7;
-        }
+          line-height: 1.5;
 
-        /* Arrow Icon */
+          color: #bdbdbd;
+        }
 
         .floating-action-arrow {
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          display: block;
+
           flex-shrink: 0;
 
-          font-size: 12px;
-          opacity: 0.7;
+          margin-right: 3px;
+
+          pointer-events: none;
 
           transition:
-            transform 0.3s ease,
-            opacity 0.3s ease;
+            transform 0.25s ease;
         }
 
-        .floating-action:hover .floating-action-arrow {
-          transform: translateX(3px);
-          opacity: 1;
-        }
-
-        /* Panel Footer */
+        /* ======================================
+           PANEL FOOTER
+        ====================================== */
 
         .floating-panel-footer {
           display: flex;
+
           align-items: center;
           justify-content: center;
+
           gap: 8px;
 
-          padding: 15px 12px;
+          padding: 15px 12px 17px;
 
-          border-top:
-            1px solid rgba(212, 175, 55, 0.15);
+          border-top: 1px solid
+            rgba(212,175,55,0.13);
 
-          background: rgba(0, 0, 0, 0.15);
+          color: #bcb6a7;
 
-          color: #b5b5b5;
           font-size: 11px;
+
           font-weight: 500;
-          letter-spacing: 0.5px;
+
+          letter-spacing: 0.45px;
+
+          text-align: center;
         }
 
         .floating-panel-footer svg {
           color: #d4af37;
-          font-size: 12px;
+
+          flex-shrink: 0;
         }
 
-        /* Keyboard Accessibility */
+        /* ======================================
+           DESKTOP HOVER EFFECTS
+        ====================================== */
+
+        @media (hover: hover) and (pointer: fine) {
+
+          .floating-toggle:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+              0 14px 35px rgba(0,0,0,0.55),
+              0 0 25px rgba(212,175,55,0.25);
+          }
+
+          .floating-action:hover {
+            transform: translateY(-2px);
+          }
+
+          .floating-call:hover {
+            border-color:
+              rgba(212,175,55,0.55);
+
+            background: linear-gradient(
+              135deg,
+              rgba(212,175,55,0.2),
+              rgba(212,175,55,0.07)
+            );
+          }
+
+          .floating-whatsapp:hover {
+            border-color:
+              rgba(37,211,102,0.45);
+
+            background: linear-gradient(
+              135deg,
+              rgba(37,211,102,0.18),
+              rgba(37,211,102,0.06)
+            );
+          }
+
+          .floating-action:hover
+          .floating-action-arrow {
+            transform: translateX(3px);
+          }
+
+          .mobile-contact-button:hover {
+            filter: brightness(1.06);
+          }
+        }
+
+        /* ======================================
+           BUTTON CLICK EFFECT
+        ====================================== */
+
+        .floating-toggle:active {
+          transform: scale(0.95);
+        }
+
+        .floating-action:active {
+          transform: scale(0.98);
+        }
+
+        /* ======================================
+           KEYBOARD ACCESSIBILITY
+        ====================================== */
 
         .floating-toggle:focus-visible,
-        .floating-action:focus-visible {
+        .floating-action:focus-visible,
+        .mobile-contact-button:focus-visible {
           outline: 2px solid #f5d779;
-          outline-offset: 4px;
+
+          outline-offset: 3px;
         }
 
-        /* Mobile Responsive */
+        /* ======================================
+           SHORT DESKTOP SCREEN
+        ====================================== */
 
-        @media (max-width: 768px) {
-          .premium-floating-sidebar {
-            left: 12px;
-            top: 160px;
-          }
+        @media (min-width: 769px)
+        and (max-height: 620px) {
 
-          .floating-toggle {
-            width: 52px;
-            height: 52px;
-          }
-
-          .floating-toggle-icon svg {
-            width: 21px;
-            height: 21px;
-          }
-
-          .floating-contact-panel {
-            width: 275px;
-            max-width: calc(100vw - 24px);
-            margin-top: 14px;
-            border-radius: 19px;
-          }
-
-          .floating-panel-header {
-            padding: 18px 17px 15px;
-          }
-
-          .floating-actions {
-            padding: 15px;
-            gap: 12px;
-          }
-
-          .floating-action {
-            padding: 13px;
-            gap: 12px;
-          }
-
-          .floating-action-icon {
-            width: 39px;
-            height: 39px;
-          }
-
-          .floating-status-dot {
-            width: 13px;
-            height: 13px;
-          }
-        }
-
-        /* Small Mobile Devices */
-
-        @media (max-width: 380px) {
-          .premium-floating-sidebar {
-            left: 10px;
-          }
-
-          .floating-toggle {
-            width: 48px;
-            height: 48px;
-          }
-
-          .floating-contact-panel {
-            width: 260px;
-            max-width: calc(100vw - 20px);
-          }
-
-          .floating-action-title {
-            font-size: 13px;
-          }
-
-          .floating-action-subtitle {
-            font-size: 11px;
-          }
-
-          .floating-availability {
-            font-size: 11px;
-          }
-        }
-
-        /* Small Height Screens */
-
-        @media (max-height: 600px) {
           .premium-floating-sidebar {
             top: 70px;
           }
 
           .floating-contact-panel {
-            max-height: calc(100dvh - 155px);
-            overflow-y: auto;
+            max-height: calc(100dvh - 160px);
+          }
+
+          .floating-panel-header {
+            padding: 17px 20px;
+          }
+
+          .floating-actions {
+            padding: 14px;
+
+            gap: 10px;
           }
         }
 
-        /* Reduced Motion */
+        /* ======================================
+           MOBILE BAR HIDDEN ON DESKTOP
+        ====================================== */
+
+        .mobile-contact-bar {
+          display: none;
+        }
+
+        .mobile-contact-space {
+          display: none;
+        }
+
+        /* ======================================
+           MOBILE FIXED CONTACT BAR
+        ====================================== */
+
+        @media (max-width: 768px) {
+
+          :root {
+            --contact-bar-height: 74px;
+          }
+
+          /* Hide Desktop Contact Panel */
+
+          .premium-floating-sidebar {
+            display: none;
+          }
+
+          /* Footer Content Spacing */
+
+          .mobile-contact-space {
+            display: block;
+
+            width: 100%;
+
+            height: calc(
+              var(--contact-bar-height) +
+              env(safe-area-inset-bottom, 0px)
+            );
+
+            flex-shrink: 0;
+
+            pointer-events: none;
+
+            background: #080808;
+          }
+
+          /* Fixed Bottom Navigation */
+
+          .mobile-contact-bar {
+            position: fixed;
+
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            display: grid;
+
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
+
+            align-items: center;
+
+            gap: 12px;
+
+            width: 100%;
+
+            min-height: calc(
+              var(--contact-bar-height) +
+              env(safe-area-inset-bottom, 0px)
+            );
+
+            margin: 0;
+
+            padding:
+              11px
+              max(14px, env(safe-area-inset-right, 0px))
+              calc(
+                11px +
+                env(safe-area-inset-bottom, 0px)
+              )
+              max(14px, env(safe-area-inset-left, 0px));
+
+            background: linear-gradient(
+              180deg,
+              rgba(20,19,16,0.98),
+              rgba(7,7,7,0.99)
+            );
+
+            border-top: 1px solid
+              rgba(212,175,55,0.25);
+
+            box-shadow:
+              0 -8px 30px rgba(0,0,0,0.42);
+
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+
+            z-index: 40;
+
+            isolation: isolate;
+          }
+
+          /* Premium Top Golden Line */
+
+          .mobile-contact-bar::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 1px;
+
+            background: linear-gradient(
+              90deg,
+              transparent,
+              rgba(212,175,55,0.4),
+              rgba(245,215,121,0.9),
+              rgba(212,175,55,0.4),
+              transparent
+            );
+
+            pointer-events: none;
+          }
+
+          /* ====================================
+             MOBILE CONTACT BUTTONS
+          ==================================== */
+
+          .mobile-contact-button {
+            position: relative;
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            width: 100%;
+
+            min-width: 0;
+
+            height: 51px;
+
+            margin: 0;
+            padding: 0 12px;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            line-height: 1.3;
+
+            letter-spacing: 0.15px;
+
+            white-space: nowrap;
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            user-select: none;
+
+            -webkit-user-select: none;
+
+            -webkit-tap-highlight-color:
+              transparent;
+
+            touch-action: manipulation;
+
+            transition:
+              transform 0.2s ease,
+              filter 0.2s ease,
+              box-shadow 0.2s ease;
+          }
+
+          .mobile-contact-button svg {
+            display: block;
+
+            flex-shrink: 0;
+
+            pointer-events: none;
+          }
+
+          .mobile-contact-button span {
+            pointer-events: none;
+          }
+
+          /* ====================================
+             MOBILE GOLDEN CALL BUTTON
+          ==================================== */
+
+          .mobile-call-button {
+            color: #1b1405;
+
+            background: linear-gradient(
+              125deg,
+              #fff0b3 0%,
+              #f2d37b 30%,
+              #e3be55 65%,
+              #c99c32 100%
+            );
+
+            border: 1px solid
+              rgba(255,230,160,0.65);
+
+            box-shadow:
+              0 5px 15px
+              rgba(212,175,55,0.15),
+              inset 0 1px 2px
+              rgba(255,255,255,0.35);
+          }
+
+          .mobile-call-button svg {
+            color: #211706;
+          }
+
+          /* ====================================
+             MOBILE WHATSAPP BUTTON
+          ==================================== */
+
+          .mobile-whatsapp-button {
+            color: #ffffff;
+
+            background: linear-gradient(
+              125deg,
+              #10844b 0%,
+              #087a45 55%,
+              #056438 100%
+            );
+
+            border: 1px solid
+              rgba(87,230,143,0.35);
+
+            box-shadow:
+              0 5px 15px
+              rgba(0,145,75,0.16),
+              inset 0 1px 2px
+              rgba(255,255,255,0.12);
+          }
+
+          .mobile-whatsapp-button svg {
+            color: #ffffff;
+          }
+
+          /* Mobile Press Effect */
+
+          .mobile-contact-button:active {
+            transform: scale(0.97);
+
+            filter: brightness(0.95);
+          }
+
+          /* ====================================
+             GO TO TOP BUTTON POSITION FIX
+          ==================================== */
+
+          .Wrapper .top-btn {
+            bottom: calc(
+              var(--contact-bar-height) +
+              14px +
+              env(safe-area-inset-bottom, 0px)
+            );
+
+            right: 14px;
+          }
+        }
+
+        /* ======================================
+           SMALL MOBILE RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 480px) {
+
+          :root {
+            --contact-bar-height: 68px;
+          }
+
+          .mobile-contact-bar {
+            gap: 10px;
+
+            padding-top: 9px;
+
+            padding-right:
+              max(11px, env(safe-area-inset-right, 0px));
+
+            padding-bottom: calc(
+              9px +
+              env(safe-area-inset-bottom, 0px)
+            );
+
+            padding-left:
+              max(11px, env(safe-area-inset-left, 0px));
+          }
+
+          .mobile-contact-button {
+            height: 49px;
+
+            gap: 8px;
+
+            padding: 0 10px;
+
+            border-radius: 11px;
+
+            font-size: 15px;
+
+            font-weight: 600;
+          }
+
+          .mobile-call-button svg {
+            width: 16px;
+            height: 16px;
+          }
+
+          .mobile-whatsapp-button svg {
+            width: 21px;
+            height: 21px;
+          }
+
+          .Wrapper .top-btn {
+            right: 12px;
+          }
+        }
+
+        /* ======================================
+           EXTRA SMALL MOBILE
+        ====================================== */
+
+        @media (max-width: 380px) {
+
+          :root {
+            --contact-bar-height: 64px;
+          }
+
+          .mobile-contact-bar {
+            gap: 8px;
+
+            padding-top: 8px;
+
+            padding-right:
+              max(9px, env(safe-area-inset-right, 0px));
+
+            padding-bottom: calc(
+              8px +
+              env(safe-area-inset-bottom, 0px)
+            );
+
+            padding-left:
+              max(9px, env(safe-area-inset-left, 0px));
+          }
+
+          .mobile-contact-button {
+            height: 47px;
+
+            gap: 7px;
+
+            font-size: 14px;
+
+            border-radius: 10px;
+
+            padding: 0 7px;
+          }
+
+          .mobile-call-button svg {
+            width: 15px;
+            height: 15px;
+          }
+
+          .mobile-whatsapp-button svg {
+            width: 20px;
+            height: 20px;
+          }
+        }
+
+        /* ======================================
+           VERY SMALL MOBILE
+        ====================================== */
+
+        @media (max-width: 320px) {
+
+          .mobile-contact-button {
+            font-size: 13px;
+
+            gap: 5px;
+
+            padding: 0 5px;
+          }
+
+          .mobile-contact-bar {
+            gap: 7px;
+          }
+        }
+
+        /* ======================================
+           REDUCED MOTION SUPPORT
+        ====================================== */
 
         @media (prefers-reduced-motion: reduce) {
-          .premium-floating-sidebar *,
-          .premium-floating-sidebar *::before,
-          .premium-floating-sidebar *::after {
+
+          .floating-toggle,
+          .floating-contact-panel,
+          .floating-action,
+          .floating-action-arrow,
+          .mobile-contact-button {
             animation: none !important;
+
             transition: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Floating Sidebar */}
+      {/* ====================================
+          DESKTOP FLOATING CONTACT PANEL
+      ==================================== */}
 
       <div
         ref={sidebarRef}
         className="premium-floating-sidebar"
       >
-        {/* Toggle Button */}
+        {/* Contact Toggle */}
 
         <button
+          ref={toggleRef}
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsOpen(!isOpen);
-          }}
+          onClick={togglePanel}
           className={`floating-toggle ${
             isOpen ? "toggle-open" : ""
           }`}
           aria-label={
-            isOpen ? "Close contact panel" : "Open contact panel"
+            isOpen
+              ? "Close contact panel"
+              : "Open contact panel"
           }
           aria-expanded={isOpen}
           aria-controls="floating-contact-panel"
         >
           <span className="floating-toggle-icon">
             {isOpen ? (
-              <FaTimes size={22} />
+              <FaTimes
+                size={21}
+                aria-hidden="true"
+              />
             ) : (
-              <FaCommentDots size={24} />
+              <FaCommentDots
+                size={25}
+                aria-hidden="true"
+              />
             )}
           </span>
-
-          {/* Online Indicator */}
 
           {!isOpen && (
             <span
               className="floating-status-dot"
               aria-hidden="true"
-            ></span>
+            />
           )}
         </button>
 
-        {/* Sidebar Panel */}
+        {/* ==================================
+            CONTACT PANEL
+        ================================== */}
 
         <div
           id="floating-contact-panel"
-          onClick={(e) => e.stopPropagation()}
           className={`floating-contact-panel ${
             isOpen ? "panel-open" : ""
           }`}
           aria-hidden={!isOpen}
         >
-          {/* Header */}
+          {/* Original Header */}
 
           <div className="floating-panel-header">
 
-            <div className="floating-online">
+            <div className="floating-panel-title">
+              Contact Us
+            </div>
 
-              <span className="floating-online-icon">
-                <FaCircle />
-              </span>
+            <div className="floating-availability">
 
-              <span className="floating-online-text">
-                Online Now
-              </span>
+              <FaCircle
+                size={8}
+                aria-hidden="true"
+              />
+
+              <span>Get in Touch</span>
 
             </div>
 
-            <p className="floating-availability">
-              Available 24/7 • Instant Response
-            </p>
-
           </div>
 
-          {/* Actions */}
+          {/* Contact Options */}
 
           <div className="floating-actions">
 
-            {/* Call Now Button */}
+            {/* Desktop Call Now */}
 
             <a
-              href="tel:+919155740236"
+              href={`tel:${PHONE_NUMBER}`}
               className="floating-action floating-call"
+              aria-label="Call Now"
+              tabIndex={isOpen ? 0 : -1}
+              onClick={closePanel}
             >
-              <div className="floating-action-icon">
-                <FaPhoneAlt size={18} />
-              </div>
+              <span className="floating-action-icon">
 
-              <div className="floating-action-content">
+                <FaPhoneAlt
+                  size={18}
+                  aria-hidden="true"
+                />
 
-                <p className="floating-action-title">
+              </span>
+
+              <span className="floating-action-content">
+
+                <span className="floating-action-title">
                   Call Now
-                </p>
+                </span>
 
-                <p className="floating-action-subtitle">
-                  Direct Support
-                </p>
+                <span className="floating-action-subtitle">
+                  Contact us by phone
+                </span>
 
-              </div>
+              </span>
 
-              <div className="floating-action-arrow">
-                <FaChevronRight />
-              </div>
+              <FaChevronRight
+                size={12}
+                className="floating-action-arrow"
+                aria-hidden="true"
+              />
+
             </a>
 
-            {/* WhatsApp Button */}
+            {/* Desktop WhatsApp */}
 
             <a
-              href="https://walink.me/87l1ee"
-              rel="noopener noreferrer"
+              href={WHATSAPP_URL}
               target="_blank"
+              rel="noopener noreferrer"
               className="floating-action floating-whatsapp"
+              aria-label="Contact on WhatsApp"
+              tabIndex={isOpen ? 0 : -1}
+              onClick={closePanel}
             >
-              <div className="floating-action-icon">
-                <FaWhatsapp size={23} />
-              </div>
+              <span className="floating-action-icon">
 
-              <div className="floating-action-content">
+                <FaWhatsapp
+                  size={24}
+                  aria-hidden="true"
+                />
 
-                <p className="floating-action-title">
-                  WhatsApp Chat
-                </p>
+              </span>
 
-                <p className="floating-action-subtitle">
-                  Fast Reply
-                </p>
+              <span className="floating-action-content">
 
-              </div>
+                <span className="floating-action-title">
+                  WhatsApp
+                </span>
 
-              <div className="floating-action-arrow">
-                <FaChevronRight />
-              </div>
+                <span className="floating-action-subtitle">
+                  Send a message
+                </span>
+
+              </span>
+
+              <FaChevronRight
+                size={12}
+                className="floating-action-arrow"
+                aria-hidden="true"
+              />
+
             </a>
 
           </div>
 
-          {/* Footer */}
+          {/* Original Contact Footer */}
 
           <div className="floating-panel-footer">
 
-            <FaLock />
+            <FaLock
+              size={11}
+              aria-hidden="true"
+            />
 
             <span>Private & Confidential</span>
 
           </div>
+
         </div>
+
       </div>
+
+      {/* ====================================
+          MOBILE FOOTER SPACING
+      ==================================== */}
+
+      <div
+        className="mobile-contact-space"
+        aria-hidden="true"
+      />
+
+      {/* ====================================
+          MOBILE FIXED BOTTOM CONTACT BAR
+      ==================================== */}
+
+      <nav
+        className="mobile-contact-bar"
+        aria-label="Contact options"
+      >
+        {/* Mobile Call Now */}
+
+        <a
+          href={`tel:${PHONE_NUMBER}`}
+          className="mobile-contact-button mobile-call-button"
+          aria-label="Call Now"
+        >
+          <FaPhoneAlt
+            size={17}
+            aria-hidden="true"
+          />
+
+          <span>Call Now</span>
+
+        </a>
+
+        {/* Mobile WhatsApp */}
+
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mobile-contact-button mobile-whatsapp-button"
+          aria-label="Contact on WhatsApp"
+        >
+          <FaWhatsapp
+            size={22}
+            aria-hidden="true"
+          />
+
+          <span>WhatsApp</span>
+
+        </a>
+
+      </nav>
     </>
   );
 }

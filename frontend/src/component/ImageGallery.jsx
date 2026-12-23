@@ -1,6 +1,5 @@
 import React from "react";
 import { assets } from "../assets/assets";
-import { motion } from "framer-motion";
 
 const ResponsiveContent = () => {
   return (
@@ -582,15 +581,11 @@ const ResponsiveContent = () => {
 
         {/* Original Main Heading */}
 
-        <motion.h2
+        <h2
           className="responsive-main-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Our Female Escorts in Hyderabad Will Fulfill All Your Fantasies
-        </motion.h2>
+        </h2>
 
         {/* Premium Golden Divider */}
 
@@ -607,12 +602,8 @@ const ResponsiveContent = () => {
 
         {/* Original First Paragraph */}
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Some men have women who don't please their sensual desires due to social
           or religious inhibitions. Therefore, they have never fulfilled their
@@ -621,32 +612,24 @@ const ResponsiveContent = () => {
           all your fantasies. They love having sensual fun with their clients.
           These companions are the most adventurous, understanding, and easy-going
           women. Moreover, they are open-minded and yearn to have fun as you want.
-        </motion.p>
+        </p>
 
         {/* Original Second Paragraph */}
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Hiring our companions is the best way to fulfill all your fetishes or
           sensual fantasies. They will help you explore and enjoy your sexuality
           to the fullest. The temptresses you book will gladly try different
           things to ensure your satisfaction. Your encounter with them will be
           your most memorable sensual adventure, and nobody will judge you.
-        </motion.p>
+        </p>
 
         {/* Original Third Paragraph */}
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Hanging out with our courtesans is the best way to explore your
           sexuality and experience sensual pleasure beyond your imagination. They
@@ -654,7 +637,7 @@ const ResponsiveContent = () => {
           So, stop holding back your fantasies because you're unlucky to find a
           woman in your circle ready to help you fulfill them. Instead, contact us
           to hire the best Hyderabad escorts for all your erotic needs.
-        </motion.p>
+        </p>
 
         {/* Premium Image Gallery */}
 
@@ -700,22 +683,13 @@ const ResponsiveContent = () => {
 
         {/* Original Second Heading */}
 
-        <motion.h2
+        <h2
           className="responsive-section-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           WHY CHOOSE OUR Hyderabad CALL GIRLS?
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <p
         >
           Maybe you’ve seen many agencies purporting to have the best escort in
           Hyderabad. You may wonder what makes our courtesans the best in town.{" "}
@@ -730,26 +704,18 @@ const ResponsiveContent = () => {
           our companions based on their beauty and personality, we train them to
           ensure they provide the best services to our clients. Here's why you
           should choose our escorts.
-        </motion.p>
+        </p>
 
         {/* Original Third Heading */}
 
-        <motion.h2
+        <h2
           className="responsive-section-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Professionalism Women Offering Escort Services
-        </motion.h2>
+        </h2>
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           You may need a beautiful call girl to accompany you to a corporate or
           family event. Maybe you're a high-profile or VIP person whose public
@@ -765,26 +731,18 @@ const ResponsiveContent = () => {
           how to dress and behave on every occasion to help the client make a
           fantastic impression. So, if you need a professional companion to
           accompany you to any event, book our models.
-        </motion.p>
+        </p>
 
         {/* Original Fourth Heading */}
 
-        <motion.h2
+        <h2
           className="responsive-section-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           EMOTIONAL SUPPORT AND FRIENDSHIP- SAFE AND SECURE SERVICE AVAILABLE
-        </motion.h2>
+        </h2>
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Most men like professionals escorts for emotional support. Our models
           create an engaging and warm atmosphere. Even if you're going through a
@@ -794,26 +752,18 @@ const ResponsiveContent = () => {
           intellectual conversations will make you forget all your worries and
           indulge in your enjoyment and exploration of the city. With these
           models, you'll never endure boredom or loneliness.
-        </motion.p>
+        </p>
 
         {/* Original Fifth Heading */}
 
-        <motion.h2
+        <h2
           className="responsive-section-heading"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Open-Mindedness
-        </motion.h2>
+        </h2>
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Nothing is as satisfying as having fun with an open-minded, beautiful
           woman. Our models are eager to go on a sensual adventure with you. They
@@ -824,14 +774,10 @@ const ResponsiveContent = () => {
           desire to make love in a particular setting, have fun with a woman in a
           specific dress code, or a role-playing scenario, our escort will make
           your dream a reality.
-        </motion.p>
+        </p>
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Many men hold back their sensual desires because they never get a chance
           to express them. They fear their partners will judge them or share their
@@ -839,20 +785,16 @@ const ResponsiveContent = () => {
           worry. These seductresses know the essence of discretion and privacy for
           men seeking sensual satisfaction. Your interactions and explorations
           with these models will remain confidential.
-        </motion.p>
+        </p>
 
-        <motion.p
+        <p
           className="responsive-description"
-          initial={{ opacity: 0.2, y: 100 }}
-          transition={{ duration: 1 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
         >
           Once you hire our babes, feel free to explore and fulfill even your
           wildest sexual needs. Your encounters and personal details will remain
           confidential once you choose our models. So, hire our escorts and enjoy
           the experience without fear or concern
-        </motion.p>
+        </p>
 
         {/* Bottom Golden Border */}
 

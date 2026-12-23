@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ProfileZ from "../../component/ProfilesZ";
-import { motion } from "framer-motion";
 import TopProfile from "../../component/TopProfile";
 
 const Mallampet = () => {
@@ -82,12 +81,8 @@ const Mallampet = () => {
               Full nudity stays the whole time. She walks naked, sits on your face, grinds her wet clit on your tongue, and rides until both of you are sweating. You can suck her tits, bite, finger her deep, or hold her down and pound. Dirty talk, spanking, and aggressive fucking are welcome. These Mallampet Nagar girls enjoy being used and left dripping.
             </p>
 
-            <motion.div
+            <div
               className="mt-8 flex flex-wrap gap-3"
-              initial={{ opacity: 0.2, y: 100 }}
-              transition={{ duration: 1 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
             >
               <a
                 href="tel:+91 9155740236"
@@ -124,7 +119,7 @@ const Mallampet = () => {
                 </svg>
                 WhatsApp
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

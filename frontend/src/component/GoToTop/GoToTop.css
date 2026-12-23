@@ -1,417 +1,454 @@
-/* =========================================
-   PREMIUM GO TO TOP BUTTON
-========================================= */
+/* ==========================================
+   PREMIUM RECTANGULAR GO TO TOP
+========================================== */
 
-.Wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+.luxury-top-button {
+  position: fixed;
+
+  right: 26px;
+  bottom: 26px;
+
+  width: 60px;
+  height: 70px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0;
+  margin: 0;
+
+  background: rgba(13, 13, 13, 0.94);
+
+  border: 1px solid rgba(224, 187, 91, 0.48);
+
+  border-radius: 14px;
+
+  color: #f3d58a;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  box-sizing: border-box;
+
+  z-index: 45;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(212, 175, 55, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform: translateY(12px);
+
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  -webkit-tap-highlight-color: transparent;
+
+  touch-action: manipulation;
 }
 
-/* Main Button */
+/* ==========================================
+   VISIBLE STATE
+========================================== */
 
-.top-btn {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
+.luxury-top-button.luxury-top-visible {
+  opacity: 1;
 
-    width: 56px;
-    height: 56px;
+  visibility: visible;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  pointer-events: auto;
 
-    padding: 0;
-    margin: 0;
-
-    border: none;
-    border-radius: 50%;
-
-    background: #101010;
-    color: #ffffff;
-
-    cursor: pointer;
-    z-index: 45;
-
-    isolation: isolate;
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.55),
-        0 0 20px rgba(212, 175, 55, 0.16);
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-
-    animation: topButtonEntry 0.45s ease-out;
-
-    -webkit-tap-highlight-color: transparent;
+  transform: translateY(0);
 }
 
-/* =========================================
-   GOLDEN SCROLL PROGRESS RING
-========================================= */
+/* ==========================================
+   PREMIUM BLACK GOLD BACKGROUND
+========================================== */
 
-.top-btn-ring {
-    position: absolute;
-    inset: 0;
+.luxury-top-background {
+  position: absolute;
 
-    border-radius: 50%;
+  inset: 0;
 
-    background: conic-gradient(
-        #f9e29b 0deg,
-        #d4af37 var(--scroll-progress, 0deg),
-        #343027 var(--scroll-progress, 0deg),
-        #343027 360deg
+  background: linear-gradient(
+    145deg,
+    rgba(222, 183, 84, 0.12) 0%,
+    rgba(30, 27, 21, 0.35) 35%,
+    rgba(10, 10, 10, 0.85) 100%
+  );
+
+  z-index: -1;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   DECORATIVE TOP GOLD LINE
+========================================== */
+
+.luxury-top-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 15%;
+
+  width: 70%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f4d98b,
+    transparent
+  );
+
+  opacity: 0.8;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   PREMIUM SHINE EFFECT
+========================================== */
+
+.luxury-top-shine {
+  position: absolute;
+
+  top: -30%;
+  left: 0;
+
+  width: 35%;
+  height: 160%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 232, 165, 0.15),
+    transparent
+  );
+
+  transform:
+    translateX(-250%)
+    skewX(-22deg);
+
+  pointer-events: none;
+
+  transition: transform 0.7s ease;
+
+  z-index: 0;
+}
+
+/* ==========================================
+   GOLDEN ARROW
+========================================== */
+
+.luxury-top-icon {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: #f5d889;
+
+  z-index: 2;
+
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+.luxury-top-icon svg {
+  width: 23px;
+  height: 23px;
+
+  stroke-width: 1.6;
+
+  filter:
+    drop-shadow(
+      0 0 6px rgba(212, 175, 55, 0.22)
     );
-
-    z-index: -1;
-    pointer-events: none;
 }
 
-/* Inner Dark Border */
+/* ==========================================
+   PREMIUM TOP TEXT
+========================================== */
 
-.top-btn::before {
-    content: "";
+.luxury-top-text {
+  position: relative;
 
-    position: absolute;
-    inset: 3px;
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
 
-    border-radius: 50%;
-    background: #0c0c0c;
+  font-size: 9px;
 
-    z-index: 0;
-    pointer-events: none;
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 2px;
+
+  padding-left: 2px;
+
+  color: #e9cb82;
+
+  text-transform: uppercase;
+
+  z-index: 2;
+
+  transition:
+    color 0.35s ease,
+    letter-spacing 0.35s ease;
 }
 
-/* =========================================
-   INNER PREMIUM GOLD BUTTON
-========================================= */
+/* ==========================================
+   HORIZONTAL SCROLL PROGRESS
+========================================== */
 
-.top-btn-inner {
-    position: relative;
+.luxury-progress-track {
+  position: absolute;
 
-    width: 44px;
-    height: 44px;
+  bottom: 0;
+  left: 0;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
+  height: 3px;
 
-    border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
 
-    background: linear-gradient(
-        135deg,
-        #fff0b3 0%,
-        #e8c76a 30%,
-        #d4af37 65%,
-        #b88a25 100%
-    );
+  overflow: hidden;
 
-    border: 1px solid rgba(255, 235, 170, 0.6);
-
-    box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.35),
-        inset 0 -3px 6px rgba(100, 65, 0, 0.2),
-        0 4px 12px rgba(212, 175, 55, 0.2);
-
-    overflow: hidden;
-    z-index: 1;
-
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
+  pointer-events: none;
 }
 
-/* =========================================
-   GOLDEN SHINE EFFECT
-========================================= */
+.luxury-progress-fill {
+  display: block;
 
-.top-btn-inner::before {
-    content: "";
+  width: var(--top-progress, 0%);
 
-    position: absolute;
-    top: -50%;
-    left: -120%;
+  height: 100%;
 
-    width: 45%;
-    height: 200%;
+  background: linear-gradient(
+    90deg,
+    #ad7624,
+    #e6bd58,
+    #fff1b5
+  );
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.55),
-        transparent
-    );
-
-    transform: rotate(25deg);
-
-    animation: goldenShine 5s ease-in-out infinite;
-
-    pointer-events: none;
+  box-shadow:
+    0 0 10px rgba(236, 197, 91, 0.5);
 }
 
-/* =========================================
-   ARROW ICON
-========================================= */
-
-.top-btn-icon {
-    position: relative;
-
-    width: 17px;
-    height: 17px;
-
-    color: #171208;
-
-    z-index: 2;
-
-    animation: gototop 1.8s ease-in-out infinite;
-
-    transition: color 0.3s ease;
-}
-
-/* =========================================
-   HOVER EFFECTS
-========================================= */
+/* ==========================================
+   DESKTOP HOVER EFFECT
+========================================== */
 
 @media (hover: hover) and (pointer: fine) {
-    .top-btn:hover {
-        transform: translateY(-5px);
 
-        box-shadow:
-            0 14px 35px rgba(0, 0, 0, 0.65),
-            0 0 25px rgba(212, 175, 55, 0.35),
-            0 0 45px rgba(212, 175, 55, 0.12);
-    }
+  .luxury-top-button.luxury-top-visible:hover {
+    transform: translateY(-5px);
 
-    .top-btn:hover .top-btn-inner {
-        transform: scale(1.06);
+    border-color: rgba(245, 215, 132, 0.85);
 
-        background: linear-gradient(
-            135deg,
-            #fff4c9,
-            #f8d878,
-            #d4af37
-        );
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.65),
+      0 0 25px rgba(212, 175, 55, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
 
-        box-shadow:
-            inset 0 2px 5px rgba(255, 255, 255, 0.45),
-            0 0 18px rgba(212, 175, 55, 0.4);
-    }
+  .luxury-top-button:hover
+  .luxury-top-icon {
+    transform: translateY(-3px);
 
-    .top-btn:hover .top-btn-icon {
-        color: #000000;
-    }
+    color: #fff1c1;
+  }
 
-    .top-btn:hover .top-btn-tooltip {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(-50%) translateX(0);
-    }
+  .luxury-top-button:hover
+  .luxury-top-text {
+    color: #ffffff;
+
+    letter-spacing: 2.5px;
+  }
+
+  .luxury-top-button:hover
+  .luxury-top-shine {
+    transform:
+      translateX(450%)
+      skewX(-22deg);
+  }
 }
 
-/* Click Effect */
+/* ==========================================
+   CLICK EFFECT
+========================================== */
 
-.top-btn:active {
-    transform: scale(0.92);
+.luxury-top-button.luxury-top-visible:active {
+  transform: scale(0.94);
 }
 
-/* Keyboard Accessibility */
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
 
-.top-btn:focus-visible {
-    outline: 2px solid #f5d67b;
-    outline-offset: 5px;
+.luxury-top-button:focus-visible {
+  outline: 2px solid #f5d779;
+
+  outline-offset: 4px;
 }
 
-/* =========================================
-   PREMIUM TOOLTIP
-========================================= */
-
-.top-btn-tooltip {
-    position: absolute;
-
-    right: calc(100% + 14px);
-    top: 50%;
-
-    transform: translateY(-50%) translateX(8px);
-
-    background: linear-gradient(
-        135deg,
-        #1c1912,
-        #0d0d0d
-    );
-
-    color: #f1d58a;
-
-    border: 1px solid rgba(212, 175, 55, 0.3);
-
-    border-radius: 8px;
-
-    padding: 9px 15px;
-
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-
-    white-space: nowrap;
-
-    opacity: 0;
-    visibility: hidden;
-
-    pointer-events: none;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-
-    transition:
-        opacity 0.3s ease,
-        visibility 0.3s ease,
-        transform 0.3s ease;
-}
-
-/* Tooltip Arrow */
-
-.top-btn-tooltip::after {
-    content: "";
-
-    position: absolute;
-
-    top: 50%;
-    right: -5px;
-
-    width: 8px;
-    height: 8px;
-
-    background: #10100e;
-
-    border-top: 1px solid rgba(212, 175, 55, 0.3);
-    border-right: 1px solid rgba(212, 175, 55, 0.3);
-
-    transform: translateY(-50%) rotate(45deg);
-}
-
-/* =========================================
-   FLOATING ARROW ANIMATION
-========================================= */
-
-@keyframes gototop {
-    0%,
-    100% {
-        transform: translateY(2px);
-    }
-
-    50% {
-        transform: translateY(-3px);
-    }
-}
-
-/* =========================================
-   BUTTON ENTRY ANIMATION
-========================================= */
-
-@keyframes topButtonEntry {
-    0% {
-        opacity: 0;
-        transform: translateY(25px) scale(0.6);
-    }
-
-    70% {
-        opacity: 1;
-        transform: translateY(-3px) scale(1.05);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* =========================================
-   GOLD SHINE ANIMATION
-========================================= */
-
-@keyframes goldenShine {
-    0% {
-        left: -120%;
-    }
-
-    18% {
-        left: 160%;
-    }
-
-    100% {
-        left: 160%;
-    }
-}
-
-/* =========================================
+/* ==========================================
    TABLET RESPONSIVE
-========================================= */
+========================================== */
 
 @media (max-width: 768px) {
-    .top-btn {
-        width: 52px;
-        height: 52px;
 
-        right: 18px;
-        bottom: 24px;
-    }
+  .luxury-top-button {
+    width: 54px;
+    height: 62px;
 
-    .top-btn-inner {
-        width: 40px;
-        height: 40px;
-    }
+    border-radius: 12px;
 
-    .top-btn-icon {
-        width: 16px;
-        height: 16px;
-    }
+    right: calc(
+      16px + env(safe-area-inset-right, 0px)
+    );
 
-    .top-btn-tooltip {
-        display: none;
-    }
+    bottom: calc(
+      var(
+        --contact-bar-height,
+        calc(78px + env(safe-area-inset-bottom, 0px))
+      ) + 16px
+    );
+  }
+
+  .luxury-top-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .luxury-top-text {
+    font-size: 9px;
+  }
 }
 
-/* =========================================
+/* ==========================================
    MOBILE RESPONSIVE
-========================================= */
+========================================== */
 
 @media (max-width: 540px) {
-    .top-btn {
-        width: 48px;
-        height: 48px;
 
-        right: 14px;
-        bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+  .luxury-top-button {
+    width: 48px;
+    height: 56px;
 
-        box-shadow:
-            0 6px 20px rgba(0, 0, 0, 0.5),
-            0 0 15px rgba(212, 175, 55, 0.18);
-    }
+    gap: 4px;
 
-    .top-btn-inner {
-        width: 37px;
-        height: 37px;
-    }
+    border-radius: 11px;
 
-    .top-btn-icon {
-        width: 15px;
-        height: 15px;
-    }
+    right: calc(
+      14px + env(safe-area-inset-right, 0px)
+    );
+
+    bottom: calc(
+      var(
+        --contact-bar-height,
+        calc(76px + env(safe-area-inset-bottom, 0px))
+      ) + 14px
+    );
+
+    background: rgba(12, 12, 12, 0.96);
+
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.5),
+      0 0 15px rgba(212, 175, 55, 0.10);
+  }
+
+  .luxury-top-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .luxury-top-text {
+    font-size: 8px;
+
+    letter-spacing: 1.8px;
+  }
+
+  .luxury-progress-track {
+    height: 2px;
+  }
 }
 
-/* =========================================
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .luxury-top-button {
+    width: 44px;
+    height: 52px;
+
+    border-radius: 10px;
+
+    right: calc(
+      10px + env(safe-area-inset-right, 0px)
+    );
+
+    bottom: calc(
+      var(
+        --contact-bar-height,
+        calc(70px + env(safe-area-inset-bottom, 0px))
+      ) + 12px
+    );
+  }
+
+  .luxury-top-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .luxury-top-text {
+    font-size: 8px;
+  }
+}
+
+/* ==========================================
    REDUCED MOTION SUPPORT
-========================================= */
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .top-btn,
-    .top-btn-inner,
-    .top-btn-inner::before,
-    .top-btn-icon,
-    .top-btn-tooltip {
-        animation: none;
-        transition: none;
-    }
+
+  .luxury-top-button,
+  .luxury-top-icon,
+  .luxury-top-text,
+  .luxury-top-shine,
+  .luxury-progress-fill {
+    animation: none !important;
+
+    transition: none !important;
+  }
 }
