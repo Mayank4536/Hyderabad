@@ -3,158 +3,273 @@
 ========================================= */
 
 .premium-map-section {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+  position: relative;
 
-    width: 100%;
+  display: block;
 
-    padding: 70px 20px;
+  isolation: isolate;
 
-    background: linear-gradient(
-        180deg,
-        #000000 0%,
-        #0c0b08 50%,
-        #000000 100%
-    );
+  width: 100%;
+  max-width: 100%;
 
-    border-top: 1px solid rgba(212, 175, 55, 0.18);
+  margin: 0;
+  padding: 70px 20px;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(212, 175, 55, 0.075),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(212, 175, 55, 0.035),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #050505 0%, #101010 50%, #050505 100%);
 }
 
-.premium-map-section * {
-    box-sizing: border-box;
+.premium-map-section,
+.premium-map-section *,
+.premium-map-section *::before,
+.premium-map-section *::after {
+  box-sizing: border-box;
 }
 
 /* =========================================
-   BACKGROUND GOLDEN GLOW
+   PREMIUM TOP BORDER
+========================================= */
+
+.map-section-top-border {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.15),
+    rgba(245, 215, 121, 0.65),
+    rgba(212, 175, 55, 0.15),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   GOLDEN BACKGROUND GLOW
 ========================================= */
 
 .map-background-glow {
-    position: absolute;
+  position: absolute;
 
-    top: 0;
-    left: 50%;
+  top: 0;
+  left: 50%;
 
-    transform: translateX(-50%);
+  width: 100%;
+  max-width: 1050px;
 
-    width: min(900px, 100%);
-    height: 500px;
+  height: 500px;
 
-    background: radial-gradient(
-        ellipse at center,
-        rgba(212, 175, 55, 0.09),
-        transparent 70%
-    );
+  transform: translateX(-50%);
 
-    pointer-events: none;
-    z-index: -1;
+  background: radial-gradient(
+    ellipse at center top,
+    rgba(212, 175, 55, 0.055),
+    transparent 70%
+  );
+
+  pointer-events: none;
+
+  z-index: 0;
 }
 
 /* =========================================
-   MAIN CONTAINER
+   MAIN MAP CONTAINER
 ========================================= */
 
 .premium-map-container {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    max-width: 1200px;
+  width: 100%;
+  max-width: 1240px;
 
-    margin: 0 auto;
+  margin: 0 auto;
+  padding: 0;
 
-    z-index: 1;
+  z-index: 1;
 }
 
 /* =========================================
-   HEADING SECTION
+   PREMIUM HEADER
 ========================================= */
 
 .premium-map-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  position: relative;
 
-    text-align: center;
+  display: flex;
 
-    margin-bottom: 38px;
-}
+  flex-direction: column;
 
-/* Location Badge */
+  align-items: center;
+  justify-content: center;
 
-.map-location-badge {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+  width: 100%;
 
-    gap: 8px;
+  margin: 0 auto 42px;
+  padding: 0;
 
-    padding: 9px 18px;
-
-    border-radius: 50px;
-
-    background: linear-gradient(
-        135deg,
-        rgba(212, 175, 55, 0.12),
-        rgba(212, 175, 55, 0.03)
-    );
-
-    border: 1px solid rgba(212, 175, 55, 0.28);
-
-    color: #e8ca7b;
-
-    font-size: 11px;
-    font-weight: 600;
-
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-
-    margin-bottom: 18px;
-}
-
-.map-location-badge svg {
-    color: #f3d580;
-    flex-shrink: 0;
+  text-align: center;
 }
 
 /* =========================================
-   PREMIUM TITLE
+   LOCATION BADGE
+========================================= */
+
+.map-location-badge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  max-width: 100%;
+
+  margin-bottom: 22px;
+
+  padding: 11px 22px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(212, 175, 55, 0.3);
+
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.14),
+    rgba(212, 175, 55, 0.035)
+  );
+
+  color: #efd17a;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  letter-spacing: 2.2px;
+
+  text-transform: uppercase;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.map-location-badge svg {
+  display: block;
+
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  color: #f5d779;
+}
+
+/* =========================================
+   ORIGINAL MAP TITLE
 ========================================= */
 
 .premium-map-title {
-    position: relative;
+  display: flex;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  align-items: center;
+  justify-content: center;
 
-    width: 100%;
+  width: 100%;
 
-    color: #ffffff;
+  margin: 0 auto;
+  padding: 0;
 
-    font-size: clamp(26px, 4vw, 44px);
-    font-weight: 600;
-    line-height: 1.3;
+  font-family: Georgia, "Times New Roman", serif;
 
-    letter-spacing: -0.5px;
+  font-size: clamp(34px, 4vw, 52px);
+
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.7px;
+
+  color: #f6f2e9;
+
+  text-align: center;
+
+  overflow-wrap: break-word;
 }
 
-.premium-map-title p {
-    color: #ffffff;
-    margin: 0;
+.premium-map-title > div {
+  max-width: 100%;
+
+  margin: 0;
+
+  font-size: inherit;
+  font-family: inherit;
 }
+
+.premium-map-title p,
+.premium-map-title h2 {
+  margin: 0;
+  padding: 0;
+
+  font-family: inherit;
+
+  font-size: inherit;
+
+  font-weight: 500;
+
+  line-height: 1.35;
+
+  color: #f6f2e9;
+
+  text-align: center;
+}
+
+/* Golden Title Text */
 
 .premium-map-title span {
-    background: linear-gradient(
-        90deg,
-        #c69a38,
-        #ffe9a6,
-        #d4af37
-    );
+  color: #efd17a;
 
-    background-clip: text;
+  font-family: inherit;
 
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  font-size: inherit;
+
+  font-weight: 500;
+
+  background: linear-gradient(
+    120deg,
+    #fff1b8 0%,
+    #f5d779 28%,
+    #d4af37 55%,
+    #f8df91 85%,
+    #fff0ad 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
 }
 
 /* =========================================
@@ -162,83 +277,105 @@
 ========================================= */
 
 .map-heading-divider {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
 
-    gap: 12px;
+  align-items: center;
+  justify-content: center;
 
-    margin-top: 20px;
+  width: 100%;
+
+  gap: 14px;
+
+  margin: 25px auto 0;
+
+  pointer-events: none;
+}
+
+.map-line-left,
+.map-line-right {
+  width: 105px;
+  max-width: 35%;
+
+  height: 1px;
 }
 
 .map-line-left {
-    width: 90px;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #d4af37
-    );
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85));
 }
 
 .map-line-right {
-    width: 90px;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        #d4af37,
-        transparent
-    );
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.85), transparent);
 }
 
 .map-diamond {
-    width: 8px;
-    height: 8px;
+  width: 9px;
+  height: 9px;
 
-    background: #e3c16c;
+  flex-shrink: 0;
 
-    transform: rotate(45deg);
+  transform: rotate(45deg);
 
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+  background: linear-gradient(135deg, #fff0b0, #d4af37);
+
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.45);
 }
 
 /* =========================================
-   PREMIUM MAP FRAME
+   PREMIUM GOOGLE MAP FRAME
 ========================================= */
 
 .premium-map-frame {
-    position: relative;
+  position: relative;
 
-    width: 100%;
+  width: 100%;
+  max-width: 100%;
 
-    padding: 1px;
+  margin: 0 auto;
+  padding: 0;
 
-    border-radius: 26px;
+  overflow: hidden;
 
-    overflow: hidden;
+  border-radius: 24px;
 
-    background: linear-gradient(
-        135deg,
-        #9c7732,
-        #f2d98c,
-        #44351b,
-        #18150d,
-        #a47e36
-    );
+  border: 1px solid rgba(212, 175, 55, 0.3);
 
-    box-shadow:
-        0 25px 65px rgba(0, 0, 0, 0.65),
-        0 0 35px rgba(212, 175, 55, 0.06);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(212, 175, 55, 0.065),
+      transparent 60%
+    ),
+    linear-gradient(145deg, #191919, #101010, #090909);
 
-    transition: box-shadow 0.5s ease;
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(212, 175, 55, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
 }
 
-.premium-map-frame:hover {
-    box-shadow:
-        0 25px 70px rgba(0, 0, 0, 0.75),
-        0 0 35px rgba(212, 175, 55, 0.13);
+/* Golden Frame Top Border */
+
+.map-frame-top-border {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.45),
+    #fff0b3,
+    rgba(212, 175, 55, 0.45),
+    transparent
+  );
+
+  pointer-events: none;
+
+  z-index: 2;
 }
 
 /* =========================================
@@ -246,161 +383,216 @@
 ========================================= */
 
 .map-frame-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  position: relative;
 
-    gap: 16px;
+  display: flex;
 
-    padding: 20px 26px;
+  align-items: center;
+  justify-content: space-between;
 
-    background: linear-gradient(
-        120deg,
-        #1b1914,
-        #101010,
-        #16140f
-    );
+  gap: 18px;
 
-    border-radius: 25px 25px 0 0;
+  width: 100%;
 
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 24px 28px;
+
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
 }
 
 .map-header-left {
-    display: flex;
-    align-items: center;
+  display: flex;
 
-    gap: 14px;
+  align-items: center;
 
-    min-width: 0;
-}
+  gap: 16px;
 
-/* Location Icon */
-
-.map-pin-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 46px;
-    height: 46px;
-
-    flex-shrink: 0;
-
-    border-radius: 14px;
-
-    color: #e7c877;
-
-    background: linear-gradient(
-        135deg,
-        rgba(212, 175, 55, 0.17),
-        rgba(212, 175, 55, 0.04)
-    );
-
-    border: 1px solid rgba(212, 175, 55, 0.28);
-
-    box-shadow:
-        inset 0 1px 4px rgba(255, 255, 255, 0.04);
-
-    transition: transform 0.35s ease;
-}
-
-.premium-map-frame:hover .map-pin-icon {
-    transform: translateY(-2px);
-}
-
-/* Location Details */
-
-.map-location-details {
-    text-align: left;
-}
-
-.map-location-details h3 {
-    margin: 0;
-
-    color: #f8f5ed;
-
-    font-size: 19px;
-    font-weight: 600;
-    line-height: 1.4;
-
-    letter-spacing: 0.2px;
-}
-
-.map-location-details p {
-    margin: 3px 0 0;
-
-    color: #aaa79f;
-
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.5;
+  min-width: 0;
 }
 
 /* =========================================
-   OPEN MAP BUTTON
+   PREMIUM LOCATION ICON
+========================================= */
+
+.map-pin-icon {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  border-radius: 15px;
+
+  border: 1px solid rgba(212, 175, 55, 0.32);
+
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.18),
+    rgba(212, 175, 55, 0.045)
+  );
+
+  color: #f5d779;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.map-pin-icon svg {
+  display: block;
+
+  width: 25px;
+  height: 25px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   LOCATION DETAILS
+========================================= */
+
+.map-location-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.map-location-details h3 {
+  margin: 0;
+  padding: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 26px;
+
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.3px;
+
+  color: #f4d78b;
+
+  overflow-wrap: break-word;
+}
+
+.map-location-details p {
+  margin: 0;
+  padding: 0;
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.25px;
+
+  color: #bdbdbd;
+}
+
+/* =========================================
+   OPEN MAPS GOLDEN BUTTON
 ========================================= */
 
 .map-open-button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+  position: relative;
 
-    gap: 8px;
+  display: inline-flex;
 
-    flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
 
-    padding: 12px 20px;
+  gap: 10px;
 
-    border-radius: 50px;
+  flex-shrink: 0;
 
-    background: linear-gradient(
-        135deg,
-        #f6df9a,
-        #d4af37,
-        #bd9131
-    );
+  min-height: 46px;
 
-    border: 1px solid rgba(255, 233, 166, 0.5);
+  margin: 0;
 
-    color: #171208;
+  padding: 13px 23px;
 
-    font-size: 13px;
-    font-weight: 600;
+  border-radius: 12px;
 
-    text-decoration: none;
-    white-space: nowrap;
+  border: 1px solid rgba(255, 230, 160, 0.65);
 
-    cursor: pointer;
+  background: linear-gradient(
+    125deg,
+    #fff0b3 0%,
+    #f2d37b 30%,
+    #e3be55 65%,
+    #c99c32 100%
+  );
 
-    box-shadow: 0 4px 14px rgba(212, 175, 55, 0.12);
+  color: #191204;
 
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 18px rgba(212, 175, 55, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.35);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+
+  -webkit-tap-highlight-color: transparent;
+
+  touch-action: manipulation;
 }
 
 .map-open-button svg {
-    transition: transform 0.3s ease;
-}
+  display: block;
 
-.map-open-button:hover {
-    transform: translateY(-3px);
+  width: 18px;
+  height: 18px;
 
-    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
-}
+  flex-shrink: 0;
 
-.map-open-button:hover svg {
-    transform: translate(2px, -2px);
+  transition: transform 0.25s ease;
 }
 
 .map-open-button:active {
-    transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .map-open-button:focus-visible {
-    outline: 2px solid #f3d580;
-    outline-offset: 4px;
+  outline: 2px solid #f5d779;
+
+  outline-offset: 4px;
+}
+
+/* =========================================
+   GOOGLE MAP OUTER CONTAINER
+========================================= */
+
+.map-iframe-container {
+  position: relative;
+
+  width: 100%;
+
+  padding: 12px;
 }
 
 /* =========================================
@@ -408,34 +600,57 @@
 ========================================= */
 
 .premium-map-section .responsive-map {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    height: clamp(380px, 55vh, 550px);
+  display: block;
 
-    overflow: hidden;
+  width: 100%;
+  max-width: 100%;
 
-    padding: 0;
+  height: clamp(380px, 42vw, 520px);
 
-    background-color: #171717;
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  border-radius: 15px;
+
+  border: 1px solid rgba(212, 175, 55, 0.22);
+
+  background: #191919;
+
+  isolation: isolate;
 }
 
+/* Original Interactive Google Maps */
+
 .premium-map-section .responsive-map iframe {
-    position: absolute;
-    inset: 0;
+  position: absolute;
 
-    display: block;
+  inset: 0;
 
-    width: 100%;
-    height: 100%;
+  display: block;
 
-    border: none;
-    outline: none;
+  width: 100%;
+  max-width: 100%;
+
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  pointer-events: auto;
+
+  z-index: 1;
 }
 
 .premium-map-section .responsive-map iframe:focus-visible {
-    outline: 3px solid #d4af37;
-    outline-offset: -3px;
+  outline: 2px solid #d4af37;
+
+  outline-offset: -3px;
 }
 
 /* =========================================
@@ -443,78 +658,150 @@
 ========================================= */
 
 .map-frame-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
 
-    gap: 12px;
+  align-items: center;
+  justify-content: space-between;
 
-    padding: 16px 26px;
+  flex-wrap: wrap;
 
-    border-radius: 0 0 25px 25px;
+  gap: 14px;
 
-    background: linear-gradient(
-        120deg,
-        #161510,
-        #0e0e0e,
-        #15130e
-    );
+  width: 100%;
 
-    border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 12px 28px 23px;
 }
+
+/* Footer Location */
 
 .map-footer-location {
-    display: flex;
-    align-items: center;
+  display: inline-flex;
 
-    gap: 9px;
+  align-items: center;
 
-    font-size: 13px;
-    font-weight: 400;
+  gap: 10px;
 
-    color: #d3cebe;
+  min-width: 0;
+
+  font-size: 14px;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: #d5d5d5;
 }
 
+/* Golden Status Dot */
+
 .map-gold-dot {
-    width: 7px;
-    height: 7px;
+  display: inline-block;
 
-    flex-shrink: 0;
+  width: 8px;
+  height: 8px;
 
-    border-radius: 50%;
+  flex-shrink: 0;
 
-    background: #e0bf6a;
+  border-radius: 50%;
 
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  background: #e8c76a;
 
-    animation: mapGoldPulse 2.5s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+/* Interactive Map */
+
+.map-footer-interactive {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 7px 13px;
+
+  border-radius: 30px;
+
+  border: 1px solid rgba(212, 175, 55, 0.18);
+
+  background: rgba(212, 175, 55, 0.065);
+
+  color: #e8c76a;
+}
+
+.map-footer-interactive svg {
+  display: block;
+
+  flex-shrink: 0;
 }
 
 .map-footer-text {
-    color: #c8ae72;
+  font-size: 12px;
 
-    font-size: 11px;
-    font-weight: 500;
+  font-weight: 500;
 
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+  line-height: 1.5;
+
+  letter-spacing: 0.2px;
 }
 
 /* =========================================
-   GOLDEN DOT ANIMATION
+   DESKTOP HOVER EFFECTS
 ========================================= */
 
-@keyframes mapGoldPulse {
-    0%,
-    100% {
-        opacity: 0.7;
-        box-shadow: 0 0 5px rgba(212, 175, 55, 0.25);
-    }
+@media (hover: hover) and (pointer: fine) {
+  .map-open-button:hover {
+    transform: translateY(-3px);
 
-    50% {
-        opacity: 1;
-        box-shadow: 0 0 14px rgba(212, 175, 55, 0.65);
-    }
+    filter: brightness(1.06);
+
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+  }
+
+  .map-open-button:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1440px) {
+  .premium-map-container {
+    max-width: 1320px;
+  }
+
+  .premium-map-section .responsive-map {
+    height: 540px;
+  }
+}
+
+/* =========================================
+   LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1150px) {
+  .premium-map-section {
+    padding: 60px 18px;
+  }
+
+  .premium-map-header {
+    margin-bottom: 38px;
+  }
+
+  .premium-map-title {
+    font-size: 44px;
+  }
+
+  .map-frame-header {
+    padding: 21px 23px;
+  }
+
+  .map-location-details h3 {
+    font-size: 24px;
+  }
 }
 
 /* =========================================
@@ -522,35 +809,112 @@
 ========================================= */
 
 @media (max-width: 768px) {
-    .premium-map-section {
-        padding: 50px 16px;
-    }
+  .premium-map-section {
+    padding: 48px 15px;
+  }
 
-    .premium-map-header {
-        margin-bottom: 28px;
-    }
+  .premium-map-header {
+    margin-bottom: 30px;
+  }
 
-    .premium-map-title {
-        font-size: 30px;
-    }
+  .premium-map-title {
+    font-size: 37px;
+  }
 
-    .premium-map-frame {
-        border-radius: 21px;
-    }
+  .map-location-badge {
+    padding: 9px 17px;
 
-    .map-frame-header {
-        padding: 17px 20px;
-        border-radius: 20px 20px 0 0;
-    }
+    margin-bottom: 18px;
 
-    .premium-map-section .responsive-map {
-        height: 380px;
-    }
+    gap: 8px;
 
-    .map-frame-footer {
-        padding: 15px 20px;
-        border-radius: 0 0 20px 20px;
-    }
+    font-size: 10px;
+
+    letter-spacing: 1.6px;
+  }
+
+  .map-location-badge svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .map-heading-divider {
+    margin-top: 21px;
+
+    gap: 11px;
+  }
+
+  .map-line-left,
+  .map-line-right {
+    width: 80px;
+  }
+
+  .map-diamond {
+    width: 8px;
+    height: 8px;
+  }
+
+  .premium-map-frame {
+    border-radius: 19px;
+  }
+
+  .map-frame-header {
+    padding: 18px;
+  }
+
+  .map-header-left {
+    gap: 12px;
+  }
+
+  .map-pin-icon {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 13px;
+  }
+
+  .map-pin-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .map-location-details h3 {
+    font-size: 22px;
+  }
+
+  .map-location-details p {
+    font-size: 13px;
+  }
+
+  .map-open-button {
+    min-height: 44px;
+
+    padding: 11px 16px;
+
+    font-size: 13px;
+
+    gap: 7px;
+
+    border-radius: 11px;
+  }
+
+  .map-iframe-container {
+    padding: 9px;
+  }
+
+  .premium-map-section .responsive-map {
+    height: 380px;
+
+    border-radius: 13px;
+  }
+
+  .map-frame-footer {
+    padding: 10px 18px 19px;
+  }
+
+  .map-footer-location {
+    font-size: 13px;
+  }
 }
 
 /* =========================================
@@ -558,135 +922,199 @@
 ========================================= */
 
 @media (max-width: 540px) {
-    .premium-map-section {
-        padding: 40px 12px;
-    }
+  .premium-map-section {
+    padding: 38px 10px;
+  }
 
-    .premium-map-header {
-        margin-bottom: 24px;
-    }
+  .premium-map-header {
+    margin-bottom: 25px;
+  }
 
-    .map-location-badge {
-        padding: 8px 14px;
+  .premium-map-title {
+    font-size: 30px;
 
-        font-size: 10px;
-        letter-spacing: 1.8px;
+    line-height: 1.4;
 
-        margin-bottom: 14px;
-    }
+    letter-spacing: -0.4px;
+  }
 
-    .premium-map-title {
-        font-size: 25px;
-    }
+  .map-location-badge {
+    padding: 8px 15px;
 
-    .map-heading-divider {
-        margin-top: 15px;
-    }
+    margin-bottom: 16px;
 
-    .map-line-left,
-    .map-line-right {
-        width: 65px;
-    }
+    font-size: 10px;
 
-    .map-diamond {
-        width: 6px;
-        height: 6px;
-    }
+    letter-spacing: 1.4px;
+  }
 
-    .premium-map-frame {
-        border-radius: 17px;
-    }
+  .map-heading-divider {
+    margin-top: 18px;
+  }
 
-    .map-frame-header {
-        padding: 14px;
+  .map-line-left,
+  .map-line-right {
+    width: 65px;
+  }
 
-        gap: 8px;
+  .premium-map-frame {
+    border-radius: 16px;
+  }
 
-        border-radius: 16px 16px 0 0;
-    }
+  .map-frame-header {
+    padding: 15px 13px;
 
-    .map-header-left {
-        gap: 9px;
-    }
+    gap: 10px;
+  }
 
-    .map-pin-icon {
-        width: 37px;
-        height: 37px;
+  .map-header-left {
+    gap: 10px;
+  }
 
-        border-radius: 11px;
-    }
+  .map-pin-icon {
+    width: 40px;
+    height: 40px;
 
-    .map-pin-icon svg {
-        width: 18px;
-        height: 18px;
-    }
+    border-radius: 11px;
+  }
 
-    .map-location-details h3 {
-        font-size: 16px;
-    }
+  .map-pin-icon svg {
+    width: 20px;
+    height: 20px;
+  }
 
-    .map-location-details p {
-        font-size: 11px;
-    }
+  .map-location-details {
+    gap: 2px;
+  }
 
-    .map-open-button {
-        padding: 10px 13px;
+  .map-location-details h3 {
+    font-size: 20px;
+  }
 
-        font-size: 11px;
+  .map-location-details p {
+    font-size: 12px;
 
-        gap: 5px;
-    }
+    letter-spacing: 0;
+  }
 
-    .map-open-button svg {
-        width: 14px;
-        height: 14px;
-    }
+  .map-open-button {
+    min-height: 41px;
 
-    .premium-map-section .responsive-map {
-        height: 330px;
-    }
+    padding: 10px 13px;
 
-    .map-frame-footer {
-        padding: 14px;
+    gap: 5px;
 
-        border-radius: 0 0 16px 16px;
-    }
+    font-size: 12px;
 
-    .map-footer-location {
-        font-size: 11px;
-    }
+    border-radius: 10px;
+  }
 
-    .map-footer-text {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
+  .map-open-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .map-iframe-container {
+    padding: 7px;
+  }
+
+  .premium-map-section .responsive-map {
+    height: 325px;
+
+    border-radius: 11px;
+  }
+
+  .map-frame-footer {
+    padding: 10px 13px 15px;
+
+    gap: 10px;
+  }
+
+  .map-footer-location {
+    font-size: 12px;
+
+    gap: 7px;
+  }
+
+  .map-gold-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .map-footer-interactive {
+    padding: 6px 9px;
+
+    gap: 5px;
+  }
+
+  .map-footer-interactive svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .map-footer-text {
+    font-size: 11px;
+
+    letter-spacing: 0;
+  }
 }
 
 /* =========================================
-   SMALL MOBILE DEVICES
+   EXTRA SMALL MOBILE
 ========================================= */
 
-@media (max-width: 360px) {
-    .map-open-button span {
-        display: none;
-    }
+@media (max-width: 380px) {
+  .premium-map-section {
+    padding: 32px 8px;
+  }
 
-    .map-open-button {
-        width: 38px;
-        height: 38px;
+  .premium-map-title {
+    font-size: 27px;
+  }
 
-        padding: 0;
+  .map-frame-header {
+    padding: 13px 10px;
+  }
 
-        border-radius: 50%;
-    }
+  .map-header-left {
+    gap: 8px;
+  }
 
-    .map-footer-text {
-        display: none;
-    }
+  .map-pin-icon {
+    width: 35px;
+    height: 35px;
+  }
 
-    .premium-map-section .responsive-map {
-        height: 290px;
-    }
+  .map-pin-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .map-location-details h3 {
+    font-size: 18px;
+  }
+
+  .map-location-details p {
+    font-size: 11px;
+  }
+
+  .map-open-button {
+    padding: 9px 10px;
+
+    font-size: 11px;
+  }
+
+  .premium-map-section .responsive-map {
+    height: 290px;
+  }
+
+  .map-footer-location {
+    font-size: 11px;
+  }
+
+  .map-footer-text {
+    font-size: 10px;
+  }
 }
 
 /* =========================================
@@ -694,10 +1122,11 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    .premium-map-section *,
-    .premium-map-section *::before,
-    .premium-map-section *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+  .premium-map-section *,
+  .premium-map-section *::before,
+  .premium-map-section *::after {
+    animation: none !important;
+
+    transition: none !important;
+  }
 }

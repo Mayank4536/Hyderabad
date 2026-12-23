@@ -1,7 +1,4 @@
-import React, {
-  useContext,
-  useMemo,
-} from "react";
+import React, { useContext, useMemo } from "react";
 
 import { AppContext } from "../context/AppContext";
 
@@ -10,6 +7,16 @@ import ProfileItem from "./ProfileItem";
 // ==========================================
 // MAIN RELATED PROFILE COMPONENT
 // ==========================================
+
+// Display labels by card position, not verified profile locations.
+const relatedAreas = [
+  "Jubilee Hills",
+  "Gachibowli",
+  "Jubilee Hills",
+  "Kondapur",
+  "Gachibowli",
+  "Begumpet",
+];
 
 const RelatedProfile = ({ category }) => {
   const { profiles } = useContext(AppContext);
@@ -24,11 +31,8 @@ const RelatedProfile = ({ category }) => {
     }
 
     return profiles
-      .filter(
-        (item) =>
-          item && item.category === category
-      )
-      .slice(0, 6);
+      .filter((item) => item && item.category === category)
+      .slice(0, relatedAreas.length);
   }, [profiles, category]);
 
   return (
@@ -913,6 +917,22 @@ const RelatedProfile = ({ category }) => {
           }
         }
 
+        .premium-related-section .related-profile-item .profile-item-name {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          min-width: 0;
+          font-size: clamp(13px, 1.6vw, 16px);
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
+        .premium-related-section .related-profile-item .profile-item-name::before {
+          content: "";
+          flex: 0 0 1em;
+          height: 1.15em;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23edc969' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
       `}</style>
 
       {/* ======================================
@@ -925,32 +945,23 @@ const RelatedProfile = ({ category }) => {
       >
         {/* Original Golden Top Border */}
 
-        <div
-          className="related-top-border"
-          aria-hidden="true"
-        />
+        <div className="related-top-border" aria-hidden="true" />
 
         {/* Center Golden Glow */}
 
-        <div
-          className="related-center-glow"
-          aria-hidden="true"
-        />
+        <div className="related-center-glow" aria-hidden="true" />
 
         {/* Main Container */}
 
         <div className="related-premium-container">
-
           {/* ==================================
               PREMIUM HEADER
           ================================== */}
 
           <div className="related-premium-header">
-
             {/* Original Premium Badge */}
 
             <div className="related-premium-badge">
-
               <svg
                 width="17"
                 height="17"
@@ -962,9 +973,7 @@ const RelatedProfile = ({ category }) => {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M12 2L14.7 9.3L22 12L14.7 14.7L12 22L9.3 14.7L2 12L9.3 9.3L12 2Z"
-                />
+                <path d="M12 2L14.7 9.3L22 12L14.7 14.7L12 22L9.3 14.7L2 12L9.3 9.3L12 2Z" />
               </svg>
 
               <span>Explore More</span>
@@ -980,11 +989,8 @@ const RelatedProfile = ({ category }) => {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path
-                  d="M12 2L14.7 9.3L22 12L14.7 14.7L12 22L9.3 14.7L2 12L9.3 9.3L12 2Z"
-                />
+                <path d="M12 2L14.7 9.3L22 12L14.7 14.7L12 22L9.3 14.7L2 12L9.3 9.3L12 2Z" />
               </svg>
-
             </div>
 
             {/* Original Heading */}
@@ -993,27 +999,18 @@ const RelatedProfile = ({ category }) => {
               id="related-profiles-heading"
               className="related-premium-heading"
             >
-              RELATED{" "}
-
-              <span className="related-golden-text">
-                PROFILES
-              </span>
-
+              RELATED <span className="related-golden-text">PROFILES</span>
             </h2>
 
             {/* Premium Golden Divider */}
 
-            <div
-              className="related-premium-divider"
-              aria-hidden="true"
-            >
+            <div className="related-premium-divider" aria-hidden="true">
               <div className="related-divider-left" />
 
               <div className="related-divider-diamond" />
 
               <div className="related-divider-right" />
             </div>
-
           </div>
 
           {/* ==================================
@@ -1021,38 +1018,23 @@ const RelatedProfile = ({ category }) => {
           ================================== */}
 
           <ul className="related-premium-grid">
-
             {related.map((item, index) => (
               <li
-                key={
-                  item._Id ??
-                  item._id ??
-                  item.id ??
-                  index
-                }
+                key={item._Id ?? item._id ?? item.id ?? index}
                 className="related-profile-item"
               >
                 <ProfileItem
-                  Id={
-                    item._Id ??
-                    item._id ??
-                    item.id
-                  }
-                  name={item.name}
+                  Id={item._Id ?? item._id ?? item.id}
+                  name={relatedAreas[index]}
                   image={item.image}
                 />
               </li>
             ))}
-
           </ul>
 
           {/* Bottom Golden Border */}
 
-          <div
-            className="related-premium-bottom"
-            aria-hidden="true"
-          />
-
+          <div className="related-premium-bottom" aria-hidden="true" />
         </div>
       </section>
     </>
