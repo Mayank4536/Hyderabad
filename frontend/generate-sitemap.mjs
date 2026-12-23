@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { chromium } from "playwright-core";
 
 import {
   seoData,
@@ -92,7 +93,7 @@ const cleanHTML = originalHTML
   );
 
 // ==========================================
-// VALIDATE REACT ROOT ELEMENT
+// VALIDATE REACT ROOT
 // ==========================================
 
 const rootPattern =
@@ -100,13 +101,13 @@ const rootPattern =
 
 if (!rootPattern.test(cleanHTML)) {
   throw new Error(
-    'Empty <div id="root"></div> not found in index.html.'
+    'Empty <div id="root"></div> not found.'
   );
 }
 
 if (!/<\/head>/i.test(cleanHTML)) {
   throw new Error(
-    "Closing head tag not found in index.html."
+    "Closing head tag not found."
   );
 }
 
@@ -137,22 +138,7 @@ const schemaJSON = JSON.stringify(
 ).replaceAll("<", "\\u003c");
 
 // ==========================================
-// PROFILE PAGE FALLBACK
-// ==========================================
-
-const profileHTML = insertHead(`
-  <title>${escapeHTML(SITE_NAME)} | Profile</title>
-`);
-
-saveFile(
-  "profile-shell.html",
-  profileHTML
-);
-
-console.log("Profile shell generated successfully");
-
-// ==========================================
-// GET ALL SEO ROUTES
+// GET ALL WEBSITE ROUTES
 // ==========================================
 
 const routes = Object.keys(seoData);
@@ -165,45 +151,450 @@ if (routes.length === 0) {
   );
 }
 
-console.log("--------------------------------");
-console.log("Starting SEO page generation");
-console.log("--------------------------------");
+// ==========================================
+// BROWSER CONFIGURATION
+// WINDOWS AND VERCEL SUPPORT
+// ==========================================
+
+const launchBrowser = async () => {
+  // Custom browser installation
+
+  if (process.env.CHROME_PATH) {
+    return chromium.launch({
+      executablePath: process.env.CHROME_PATH,
+      headless: true,
+    });
+  }
+
+  // Vercel / Linux
+
+  if (process.platform === "linux") {
+    const { default: chrome } = await import(
+      "@sparticuz/chromium"
+    );
+
+    return chromium.launch({
+      args: chrome.args,
+      executablePath: await chrome.executablePath(),
+      headless: true,
+    });
+  }
+
+  // Windows / macOS
+
+  return chromium.launch({
+    channel: "chrome",
+    headless: true,
+  });
+};
 
 // ==========================================
-// GENERATE INDIVIDUAL HTML PAGES
+// AUTOMATIC REACT CONTENT EXTRACTION
+// ==========================================
+
+const extractReactPages = async () => {
+  console.log("--------------------------------");
+  console.log("Starting automatic SEO extraction");
+  console.log("--------------------------------");
+
+  const browser = await launchBrowser();
+
+  const extractedPages = new Map();
+
+  try {
+    const browserPage = await browser.newPage({
+      reducedMotion: "reduce",
+
+      serviceWorkers: "block",
+
+      viewport: {
+        width: 1366,
+        height: 900,
+      },
+    });
+
+    // ======================================
+    // BROWSER ERROR REPORT
+    // ======================================
+
+    browserPage.on("pageerror", (error) => {
+      console.warn(
+        "React page error:",
+        error.message
+      );
+    });
+
+    // ======================================
+    // LOAD LOCAL VITE BUILD
+    // ======================================
+
+    await browserPage.route(
+      "**/*",
+      async (request) => {
+        const req = request.request();
+
+        const url = new URL(req.url());
+
+        // Prevent external requests during build.
+
+        if (
+          url.origin !== "http://localhost:4173"
+        ) {
+          return request.abort();
+        }
+
+        // Serve React entry HTML.
+
+        if (req.resourceType() === "document") {
+          if (
+            req.frame() !== browserPage.mainFrame()
+          ) {
+            return request.abort();
+          }
+
+          return request.fulfill({
+            contentType: "text/html",
+            body: originalHTML,
+          });
+        }
+
+        // Serve built assets.
+
+        const requestedFile = path.resolve(
+          distDirectory,
+          "." + decodeURIComponent(url.pathname)
+        );
+
+        if (
+          !requestedFile.startsWith(
+            distDirectory + path.sep
+          )
+        ) {
+          return request.abort();
+        }
+
+        const fileInfo = fs.statSync(
+          requestedFile,
+          {
+            throwIfNoEntry: false,
+          }
+        );
+
+        if (!fileInfo?.isFile()) {
+          return request.fulfill({
+            status: 404,
+            body: "",
+          });
+        }
+
+        return request.fulfill({
+          path: requestedFile,
+        });
+      }
+    );
+
+    // ======================================
+    // READ INDIVIDUAL REACT PAGES
+    // ======================================
+
+    for (const route of routes) {
+      console.log(`Reading page: ${route}`);
+
+      await browserPage.goto(
+        `http://localhost:4173${route}`,
+        {
+          waitUntil: "domcontentloaded",
+          timeout: 15000,
+        }
+      );
+
+      // ====================================
+      // EXTRACT H1 AND DESCRIPTION
+      // ====================================
+
+      const result = await browserPage
+        .waitForFunction(
+          () => {
+            const root =
+              document.getElementById("root");
+
+            if (!root) {
+              return false;
+            }
+
+            // Clean unnecessary whitespace.
+
+            const cleanText = (element) => {
+              return element.textContent
+                .replace(/\s+/g, " ")
+                .trim();
+            };
+
+            // Check visible website content.
+
+            const isVisible = (element) => {
+              if (!element) {
+                return false;
+              }
+
+              if (
+                element.closest(
+                  "nav, footer, aside, [hidden], [aria-hidden='true'], [role='dialog']"
+                )
+              ) {
+                return false;
+              }
+
+              const style =
+                window.getComputedStyle(element);
+
+              return (
+                style.display !== "none" &&
+                style.visibility !== "hidden" &&
+                element.getClientRects().length > 0
+              );
+            };
+
+            // Find visible element.
+
+            const findElement = (selector) => {
+              return Array.from(
+                root.querySelectorAll(selector)
+              ).find(
+                (element) =>
+                  isVisible(element) &&
+                  cleanText(element).length > 0
+              );
+            };
+
+            // ==================================
+            // AUTOMATIC H1 TITLE
+            // ==================================
+
+            const headingElement =
+              findElement("h1[data-seo-title]") ||
+              findElement("h1");
+
+            if (!headingElement) {
+              return false;
+            }
+
+            const heading =
+              cleanText(headingElement);
+
+            // ==================================
+            // AUTOMATIC PAGE DESCRIPTION
+            // ==================================
+
+            let paragraph =
+              findElement("[data-seo-description]");
+
+            if (!paragraph) {
+              const paragraphs = Array.from(
+                root.querySelectorAll("p")
+              );
+
+              paragraph = paragraphs.find(
+                (element) => {
+                  if (!isVisible(element)) {
+                    return false;
+                  }
+
+                  const text = cleanText(element);
+
+                  if (text.length < 50) {
+                    return false;
+                  }
+
+                  const position =
+                    headingElement.compareDocumentPosition(
+                      element
+                    );
+
+                  return Boolean(
+                    position &
+                      Node.DOCUMENT_POSITION_FOLLOWING
+                  );
+                }
+              );
+            }
+
+            if (!paragraph) {
+              return false;
+            }
+
+            // ==================================
+            // FORMAT META DESCRIPTION
+            // ==================================
+
+            const fullDescription =
+              cleanText(paragraph);
+
+            let description = fullDescription;
+
+            const maxLength = 160;
+
+            if (
+              fullDescription.length > maxLength
+            ) {
+              const shortened =
+                fullDescription.slice(
+                  0,
+                  maxLength - 1
+                );
+
+              const lastSpace =
+                shortened.lastIndexOf(" ");
+
+              description =
+                shortened
+                  .slice(
+                    0,
+                    lastSpace > 0
+                      ? lastSpace
+                      : shortened.length
+                  )
+                  .replace(/[.,;:!?-]+$/, "") +
+                "…";
+            }
+
+            return {
+              heading,
+              title: heading,
+              description,
+            };
+          },
+
+          undefined,
+
+          {
+            timeout: 8000,
+          }
+        )
+        .catch((error) => {
+          throw new Error(
+            `SEO extraction failed for ${route}. ` +
+              "Check the visible H1 and description paragraph. " +
+              error.message
+          );
+        });
+
+      // ====================================
+      // VALIDATE CURRENT ROUTE
+      // ====================================
+
+      const currentURL = new URL(
+        browserPage.url()
+      );
+
+      if (currentURL.pathname !== route) {
+        throw new Error(
+          `Unexpected redirect on ${route}`
+        );
+      }
+
+      const extractedData =
+        await result.jsonValue();
+
+      await result.dispose();
+
+      // ====================================
+      // SAVE EXTRACTED SEO INFORMATION
+      // ====================================
+
+      extractedPages.set(
+        route,
+        extractedData
+      );
+
+      console.log(
+        `Title extracted: ${extractedData.title}`
+      );
+
+      console.log(
+        `Description extracted: ${extractedData.description}`
+      );
+
+      console.log(
+        `SEO extraction successful: ${route}`
+      );
+
+      console.log("--------------------------------");
+    }
+
+    return extractedPages;
+
+  } finally {
+    await browser.close();
+  }
+};
+
+// ==========================================
+// START AUTOMATIC EXTRACTION
+// ==========================================
+
+const extractedPages =
+  await extractReactPages();
+
+// ==========================================
+// PROFILE PAGE FALLBACK
+// ==========================================
+
+const profileHTML = insertHead(`
+  <title>${escapeHTML(SITE_NAME)} | Profile</title>
+`);
+
+saveFile(
+  "profile-shell.html",
+  profileHTML
+);
+
+console.log(
+  "Profile shell generated successfully"
+);
+
+// ==========================================
+// GENERATE STATIC HTML PAGES
 // ==========================================
 
 for (const route of routes) {
   const page = getPageSEO(route);
 
-  if (!page) {
+  const extracted =
+    extractedPages.get(route);
+
+  if (!page || !extracted) {
     throw new Error(
-      `SEO information missing for ${route}`
+      `Missing SEO information for ${route}`
     );
   }
 
   // ========================================
-  // PAGE SEO INFORMATION
+  // ACTUAL WEBSITE CONTENT
   // ========================================
 
-  const title = escapeHTML(page.title);
+  const title = escapeHTML(
+    extracted.title
+  );
+
+  const heading = escapeHTML(
+    extracted.heading
+  );
 
   const description = escapeHTML(
-    page.description
+    extracted.description
   );
 
   const canonical = escapeHTML(
     page.canonical
   );
 
-  const heading = escapeHTML(
-    page.heading || page.title.split("|")[0].trim()
+  const siteName = escapeHTML(
+    SITE_NAME
   );
 
-  const siteName = escapeHTML(SITE_NAME);
-
   // ========================================
-  // SEO META TAGS
+  // AUTOMATIC SEO META TAGS
   // ========================================
 
   const metaTags = `
@@ -280,14 +671,14 @@ for (const route of routes) {
   `;
 
   // ========================================
-  // INTERNAL NAVIGATION LINKS
+  // INTERNAL LINKS
   // ========================================
 
   const defaultLinks = [
     ["/", "Home"],
     ["/locations", "All Locations"],
     ["/all-profile", "Profiles"],
-    ["/about", "About"],
+    ["/about", "About Us"],
     ["/faqs", "FAQs"],
     ["/privacy-policy", "Privacy Policy"],
   ];
@@ -322,7 +713,7 @@ for (const route of routes) {
     .join("\n");
 
   // ========================================
-  // STATIC PUBLIC HTML CONTENT
+  // STATIC HTML CONTENT
   // ========================================
 
   const publicContent = `
@@ -384,50 +775,6 @@ for (const route of routes) {
 
         </header>
 
-        <!-- Age Restriction Notice -->
-
-        <section
-          style="
-            padding: 20px;
-            margin: 24px auto;
-            border: 1px solid #645325;
-            border-radius: 16px;
-            background: #141414;
-          "
-        >
-
-          <h2
-            style="
-              color: #e8c675;
-              font-size: 20px;
-              margin-bottom: 10px;
-            "
-          >
-            Age Verification Required
-          </h2>
-
-          <p
-            style="
-              color: #cccccc;
-              font-size: 14px;
-            "
-          >
-            This website is restricted to adults aged
-            18 years and above. Age confirmation is
-            required to access restricted content.
-          </p>
-
-          <noscript>
-            <p>
-              Please enable JavaScript to complete
-              age verification.
-            </p>
-          </noscript>
-
-        </section>
-
-        <!-- Public Directory Navigation -->
-
         <nav
           aria-label="Directory navigation"
           style="
@@ -448,7 +795,7 @@ for (const route of routes) {
   `;
 
   // ========================================
-  // INSERT STATIC HTML INTO REACT ROOT
+  // INSERT STATIC HTML INTO ROOT
   // ========================================
 
   const pageHTML = insertHead(metaTags)
@@ -464,7 +811,7 @@ for (const route of routes) {
     );
 
   // ========================================
-  // GENERATE OUTPUT FILE NAME
+  // OUTPUT FILE NAME
   // ========================================
 
   const fileName =
@@ -473,13 +820,13 @@ for (const route of routes) {
       : `${route.slice(1)}.html`;
 
   // ========================================
-  // SAVE INDIVIDUAL HTML PAGE
+  // SAVE PAGE
   // ========================================
 
   saveFile(fileName, pageHTML);
 
   // ========================================
-  // ADD URL TO SITEMAP
+  // ADD SITEMAP URL
   // ========================================
 
   sitemapURLs.push(`
@@ -491,7 +838,7 @@ for (const route of routes) {
 }
 
 // ==========================================
-// GENERATE XML SITEMAP
+// GENERATE AUTOMATIC XML SITEMAP
 // ==========================================
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -503,10 +850,13 @@ ${sitemapURLs.join("\n")}
 // SAVE SITEMAP
 // ==========================================
 
-saveFile("sitemap.xml", sitemap);
+saveFile(
+  "sitemap.xml",
+  sitemap
+);
 
 // ==========================================
-// SUCCESS MESSAGE
+// BUILD SUCCESS
 // ==========================================
 
 console.log("--------------------------------");
@@ -514,6 +864,10 @@ console.log("--------------------------------");
 console.log("SEO pages generated successfully");
 
 console.log(`Total pages: ${routes.length}`);
+
+console.log("Automatic H1 extraction successful");
+
+console.log("Automatic description extraction successful");
 
 console.log("Static HTML generated successfully");
 

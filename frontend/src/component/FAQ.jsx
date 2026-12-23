@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 
+import { useLocation } from "react-router-dom";
+
 const FAQ = () => {
+  const { pathname } = useLocation();
+  const isFAQPage = pathname.replace(/\/+$/, "") === "/faqs";
+  const HeadingTag = isFAQPage ? "h1" : "h2";
+
   const faqs = [
     {
       question: "Hydrabad call girl service is Available at any Time?",
@@ -784,13 +790,14 @@ const FAQ = () => {
                 <path d="M12 17h.01" />
               </svg>
 
-              <span>Help Center</span>
+              <span data-seo-description={isFAQPage ? "true" : undefined}>Help Center</span>
 
             </div>
 
             {/* Original Heading */}
 
-            <h2
+            <HeadingTag
+              data-seo-title={isFAQPage ? "true" : undefined}
               id="faq-main-heading"
               className="luxury-faq-heading"
             >
@@ -798,7 +805,7 @@ const FAQ = () => {
               <span className="luxury-faq-gold">
                 Questions
               </span>
-            </h2>
+            </HeadingTag>
 
             {/* Golden Divider */}
 

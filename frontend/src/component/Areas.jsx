@@ -1,9 +1,34 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { MapPin, ArrowUpRight, Sparkles } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+
+import {
+  MapPin,
+  ArrowUpRight,
+  Sparkles,
+} from "lucide-react";
 
 const Areas = () => {
-  // List of Hyderabad local areas
+  // ==========================================
+  // AUTOMATIC PAGE DETECTION
+  // ==========================================
+
+  const { pathname } = useLocation();
+
+  const currentPath =
+    pathname.replace(/\/+$/, "") || "/";
+
+  const isLocationPage =
+    currentPath === "/locations";
+
+  // Homepage = H2
+  // Locations Page = H1
+
+  const HeadingTag = isLocationPage ? "h1" : "h2";
+
+  // ==========================================
+  // HYDERABAD LOCAL AREAS
+  // ==========================================
+
   const areas = [
     { name: "Jubilee Hills", slug: "jubilee-hills" },
     { name: "Amberpet", slug: "amberpet" },
@@ -33,9 +58,14 @@ const Areas = () => {
 
   return (
     <>
-      {/* Premium Custom CSS */}
+      {/* ======================================
+          PREMIUM CUSTOM CSS
+      ====================================== */}
 
       <style>{`
+
+        /* MAIN SECTION */
+
         .premium-areas {
           position: relative;
           width: 100%;
@@ -57,7 +87,7 @@ const Areas = () => {
           box-sizing: border-box;
         }
 
-        /* Golden Background Glow */
+        /* PREMIUM BACKGROUND GLOW */
 
         .premium-areas::before {
           content: "";
@@ -72,7 +102,7 @@ const Areas = () => {
 
           background: radial-gradient(
             circle,
-            rgba(212, 175, 55, 0.09),
+            rgba(212,175,55,0.09),
             transparent 70%
           );
         }
@@ -90,12 +120,12 @@ const Areas = () => {
 
           background: radial-gradient(
             circle,
-            rgba(212, 175, 55, 0.08),
+            rgba(212,175,55,0.08),
             transparent 70%
           );
         }
 
-        /* Main Container */
+        /* MAIN CONTAINER */
 
         .areas-container {
           position: relative;
@@ -105,7 +135,7 @@ const Areas = () => {
           z-index: 1;
         }
 
-        /* Section Header */
+        /* HEADER SECTION */
 
         .areas-header {
           text-align: center;
@@ -113,27 +143,25 @@ const Areas = () => {
           animation: areasFadeUp 0.7s ease both;
         }
 
-        /* Premium Badge */
+        /* GOLDEN BADGE */
 
         .areas-badge {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 10px;
-
           padding: 9px 20px;
           margin-bottom: 20px;
-
           color: #f5d779;
           font-size: 11px;
           font-weight: 600;
           letter-spacing: 3px;
           text-transform: uppercase;
-
           border-radius: 50px;
-          border: 1px solid rgba(212, 175, 55, 0.3);
 
-          background: rgba(212, 175, 55, 0.07);
+          border: 1px solid rgba(212,175,55,0.3);
+
+          background: rgba(212,175,55,0.07);
 
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
@@ -156,12 +184,11 @@ const Areas = () => {
           }
         }
 
-        /* Premium Heading */
+        /* MAIN HEADING */
 
         .areas-heading {
           margin: 0;
           color: #ffffff;
-
           font-family: Georgia, "Times New Roman", serif;
           font-size: clamp(32px, 4vw, 52px);
           font-weight: 500;
@@ -199,7 +226,22 @@ const Areas = () => {
           }
         }
 
-        /* Golden Divider */
+        /* LOCATION PAGE DESCRIPTION */
+
+        .areas-description {
+          max-width: 768px;
+          margin: 20px auto 0;
+          padding: 0 16px;
+          color: #d6d3d1;
+          font-size: 18px;
+          font-weight: 400;
+          line-height: 32px;
+          text-align: center;
+          letter-spacing: 0.2px;
+          overflow-wrap: anywhere;
+        }
+
+        /* GOLDEN DIVIDER */
 
         .areas-divider {
           display: flex;
@@ -238,18 +280,16 @@ const Areas = () => {
           transform: rotate(45deg);
 
           box-shadow:
-            0 0 12px rgba(212, 175, 55, 0.65);
+            0 0 12px rgba(212,175,55,0.65);
         }
 
-        /* Location Grid */
+        /* LOCATIONS GRID */
 
         .areas-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 18px;
         }
-
-        /* Card Entrance Animation */
 
         .areas-card-wrapper {
           min-width: 0;
@@ -268,42 +308,38 @@ const Areas = () => {
           }
         }
 
-        /* Premium Location Card */
+        /* LOCATION CARD */
 
         .areas-card {
           position: relative;
           isolation: isolate;
           overflow: hidden;
-
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-
           width: 100%;
           height: 100%;
           min-height: 82px;
-
           padding: 18px 20px;
           border-radius: 16px;
-
           text-decoration: none;
           color: #eeeeee;
 
           background: linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.065),
-            rgba(255, 255, 255, 0.018)
+            rgba(255,255,255,0.065),
+            rgba(255,255,255,0.018)
           );
 
-          border: 1px solid rgba(212, 175, 55, 0.17);
+          border: 1px solid rgba(212,175,55,0.17);
 
           backdrop-filter: blur(15px);
           -webkit-backdrop-filter: blur(15px);
 
           box-shadow:
-            0 5px 18px rgba(0, 0, 0, 0.22),
-            inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            0 5px 18px rgba(0,0,0,0.22),
+            inset 0 1px 0 rgba(255,255,255,0.03);
 
           transition:
             transform 0.35s ease,
@@ -311,8 +347,6 @@ const Areas = () => {
             box-shadow 0.35s ease,
             background-color 0.35s ease;
         }
-
-        /* Golden Hover Background */
 
         .areas-card::before {
           content: "";
@@ -324,14 +358,12 @@ const Areas = () => {
 
           background: linear-gradient(
             120deg,
-            rgba(212, 175, 55, 0.16),
-            rgba(212, 175, 55, 0.025)
+            rgba(212,175,55,0.16),
+            rgba(212,175,55,0.025)
           );
 
           transition: opacity 0.4s ease;
         }
-
-        /* Shine Effect */
 
         .areas-card::after {
           content: "";
@@ -342,27 +374,27 @@ const Areas = () => {
           height: 100%;
           z-index: -1;
           pointer-events: none;
-
           transform: skewX(-25deg);
 
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(255, 224, 130, 0.11),
+            rgba(255,224,130,0.11),
             transparent
           );
 
           transition: left 0.7s ease;
         }
 
+        /* CARD HOVER EFFECT */
+
         .areas-card:hover {
           transform: translateY(-5px);
-
-          border-color: rgba(212, 175, 55, 0.65);
+          border-color: rgba(212,175,55,0.65);
 
           box-shadow:
-            0 12px 35px rgba(0, 0, 0, 0.4),
-            0 0 22px rgba(212, 175, 55, 0.09);
+            0 12px 35px rgba(0,0,0,0.4),
+            0 0 22px rgba(212,175,55,0.09);
         }
 
         .areas-card:hover::before {
@@ -382,7 +414,7 @@ const Areas = () => {
           outline-offset: 4px;
         }
 
-        /* Card Content */
+        /* CARD CONTENT */
 
         .areas-card-content {
           display: flex;
@@ -391,27 +423,25 @@ const Areas = () => {
           min-width: 0;
         }
 
-        /* Location Icon */
+        /* LOCATION ICON */
 
         .areas-icon {
           display: flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-
           width: 44px;
           height: 44px;
           border-radius: 13px;
-
           color: #f5d779;
 
           background: linear-gradient(
             135deg,
-            rgba(212, 175, 55, 0.15),
-            rgba(212, 175, 55, 0.04)
+            rgba(212,175,55,0.15),
+            rgba(212,175,55,0.04)
           );
 
-          border: 1px solid rgba(212, 175, 55, 0.19);
+          border: 1px solid rgba(212,175,55,0.19);
 
           transition: all 0.35s ease;
         }
@@ -426,14 +456,13 @@ const Areas = () => {
           );
 
           border-color: #f5d779;
-
           transform: scale(1.08);
 
           box-shadow:
-            0 4px 18px rgba(212, 175, 55, 0.25);
+            0 4px 18px rgba(212,175,55,0.25);
         }
 
-        /* Location Name */
+        /* LOCATION NAME */
 
         .areas-name {
           color: #e8e8e8;
@@ -442,7 +471,6 @@ const Areas = () => {
           line-height: 1.5;
           letter-spacing: 0.2px;
           overflow-wrap: anywhere;
-
           transition: color 0.3s ease;
         }
 
@@ -450,14 +478,13 @@ const Areas = () => {
           color: #f5d779;
         }
 
-        /* Arrow Icon */
+        /* LOCATION ARROW */
 
         .areas-arrow {
           display: flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-
           color: #888888;
 
           transition:
@@ -470,7 +497,7 @@ const Areas = () => {
           transform: translate(3px, -3px);
         }
 
-        /* Bottom Decorative Border */
+        /* BOTTOM GOLDEN BORDER */
 
         .areas-bottom-border {
           width: 100%;
@@ -480,22 +507,31 @@ const Areas = () => {
           background: linear-gradient(
             90deg,
             transparent,
-            rgba(212, 175, 55, 0.15),
-            rgba(212, 175, 55, 0.55),
-            rgba(212, 175, 55, 0.15),
+            rgba(212,175,55,0.15),
+            rgba(212,175,55,0.55),
+            rgba(212,175,55,0.15),
             transparent
           );
         }
 
-        /* Tablet Responsive */
+        /* ====================================
+           TABLET RESPONSIVE
+        ==================================== */
 
         @media (max-width: 1023px) {
+
           .premium-areas {
             padding: 60px 20px;
           }
 
+          .areas-description {
+            font-size: 16px;
+            line-height: 30px;
+          }
+
           .areas-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns:
+              repeat(3, minmax(0, 1fr));
             gap: 15px;
           }
 
@@ -518,9 +554,12 @@ const Areas = () => {
           }
         }
 
-        /* Mobile Responsive */
+        /* ====================================
+           MOBILE RESPONSIVE
+        ==================================== */
 
         @media (max-width: 767px) {
+
           .premium-areas {
             padding: 48px 15px;
           }
@@ -533,6 +572,14 @@ const Areas = () => {
             font-size: 32px;
             line-height: 1.35;
             letter-spacing: -0.5px;
+          }
+
+          .areas-description {
+            margin-top: 16px;
+            padding: 0 8px;
+            font-size: 15px;
+            line-height: 27px;
+            letter-spacing: 0;
           }
 
           .areas-badge {
@@ -553,7 +600,8 @@ const Areas = () => {
           }
 
           .areas-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns:
+              repeat(2, minmax(0, 1fr));
             gap: 12px;
           }
 
@@ -595,9 +643,12 @@ const Areas = () => {
           }
         }
 
-        /* Small Mobile Devices */
+        /* ====================================
+           SMALL MOBILE
+        ==================================== */
 
         @media (max-width: 480px) {
+
           .premium-areas {
             padding: 40px 12px;
           }
@@ -608,6 +659,12 @@ const Areas = () => {
 
           .areas-heading {
             font-size: 28px;
+          }
+
+          .areas-description {
+            font-size: 14px;
+            line-height: 26px;
+            padding: 0 5px;
           }
 
           .areas-card {
@@ -639,7 +696,12 @@ const Areas = () => {
           }
         }
 
+        /* ====================================
+           EXTRA SMALL MOBILE
+        ==================================== */
+
         @media (max-width: 350px) {
+
           .areas-card {
             padding: 10px 8px;
           }
@@ -656,11 +718,19 @@ const Areas = () => {
           .areas-name {
             font-size: 11px;
           }
+
+          .areas-description {
+            font-size: 13px;
+            line-height: 24px;
+          }
         }
 
-        /* Reduced Motion Accessibility */
+        /* ====================================
+           REDUCED MOTION SUPPORT
+        ==================================== */
 
         @media (prefers-reduced-motion: reduce) {
+
           .premium-areas *,
           .premium-areas *::before,
           .premium-areas *::after {
@@ -668,9 +738,12 @@ const Areas = () => {
             transition: none !important;
           }
         }
+
       `}</style>
 
-      {/* Main Areas Section */}
+      {/* ======================================
+          MAIN AREAS SECTION
+      ====================================== */}
 
       <section
         className="premium-areas"
@@ -678,56 +751,92 @@ const Areas = () => {
       >
         <div className="areas-container">
 
-          {/* Premium Heading Section */}
+          {/* ====================================
+              PREMIUM HEADING SECTION
+          ==================================== */}
 
           <div className="areas-header">
 
-            {/* Location Badge */}
+            {/* Original Golden Badge */}
 
             <div className="areas-badge">
-              <Sparkles
-                size={15}
-                className="areas-badge-icon"
-                aria-hidden="true"
-              />
-
-              <span>Explore Locations</span>
 
               <Sparkles
                 size={15}
                 className="areas-badge-icon"
                 aria-hidden="true"
               />
+
+              <span>
+                Explore Locations
+              </span>
+
+              <Sparkles
+                size={15}
+                className="areas-badge-icon"
+                aria-hidden="true"
+              />
+
             </div>
 
-            {/* Original Heading */}
+            {/* ==================================
+                AUTOMATIC SEO HEADING
 
-            <h2
+                HOMEPAGE = H2
+                LOCATIONS PAGE = H1
+            ================================== */}
+
+            <HeadingTag
               id="areas-heading"
               className="areas-heading"
+              data-seo-title={
+                isLocationPage ? "true" : undefined
+              }
             >
-              Popular Service Areas in{" "}
+              Popular Escorts Service Areas in{" "}
+
               <span className="areas-heading-gold">
                 Hyderabad
               </span>
-            </h2>
 
-            {/* Decorative Golden Divider */}
+            </HeadingTag>
+
+            {/* ==================================
+                LOCATION PAGE SEO DESCRIPTION
+            ================================== */}
+
+            {isLocationPage && (
+              <p
+                data-seo-description
+                className="areas-description"
+              >
+                Explore Hyderabad escort service listings
+                across {areas.length} locations, including
+                Jubilee Hills, Gachibowli, Kukatpally and
+                Hitech City. Browse profiles by area.
+              </p>
+            )}
+
+            {/* Golden Divider */}
 
             <div
               className="areas-divider"
               aria-hidden="true"
             >
+
               <div className="areas-divider-left"></div>
 
               <div className="areas-divider-diamond"></div>
 
               <div className="areas-divider-right"></div>
+
             </div>
 
           </div>
 
-          {/* Hyderabad Areas Grid */}
+          {/* ====================================
+              HYDERABAD AREAS GRID
+          ==================================== */}
 
           <div className="areas-grid">
 
@@ -739,6 +848,7 @@ const Areas = () => {
                   animationDelay: `${index * 0.035}s`,
                 }}
               >
+
                 <Link
                   to={`/locations/${item.slug}`}
                   className="areas-card"
@@ -749,11 +859,13 @@ const Areas = () => {
                   <div className="areas-card-content">
 
                     <div className="areas-icon">
+
                       <MapPin
                         size={21}
                         strokeWidth={1.7}
                         aria-hidden="true"
                       />
+
                     </div>
 
                     <span className="areas-name">
@@ -765,20 +877,25 @@ const Areas = () => {
                   {/* Animated Arrow */}
 
                   <div className="areas-arrow">
+
                     <ArrowUpRight
                       size={19}
                       strokeWidth={1.8}
                       aria-hidden="true"
                     />
+
                   </div>
 
                 </Link>
+
               </div>
             ))}
 
           </div>
 
-          {/* Bottom Golden Border */}
+          {/* ====================================
+              BOTTOM GOLDEN BORDER
+          ==================================== */}
 
           <div
             className="areas-bottom-border"
@@ -786,6 +903,7 @@ const Areas = () => {
           ></div>
 
         </div>
+
       </section>
     </>
   );

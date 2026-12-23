@@ -1,5 +1,14 @@
+// ==========================================
+// WEBSITE CONFIGURATION
+// ==========================================
+
 export const SITE_URL = "https://www.4uescort.in";
+
 export const SITE_NAME = "4uescort";
+
+// ==========================================
+// HYDERABAD LOCATIONS
+// ==========================================
 
 export const locations = [
   "Jubilee Hills",
@@ -26,78 +35,228 @@ export const locations = [
   "Shahbaad",
   "Dhoolpet",
   "Jam Bagh",
-].map((name) => ({ name, slug: name.toLowerCase().replaceAll(" ", "-") }));
+].map((name) => ({
+  name,
 
-const page = (heading, description, title = heading + " | " + SITE_NAME) => ({
-  heading,
-  description,
-  title,
-});
+  slug: name
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, "-"),
+}));
 
-export const seoData = {
-  "/": page(
-    "Hyderabad Escorts Service",
-    "Browse the 4uescort directory by area or explore all profiles after age verification. The area index covers 24 locations, including Jubilee Hills and Kukatpally.",
-  ),
-  "/locations": page(
-    "Hyderabad Escorts Service Locations & Area Directory",
-    "Choose an area from the Hyderabad Call girls directory. Each link opens the corresponding area page. Profiles require age confirmation.",
-  ),
-  "/all-profile": page(
-    "All Escorts Service Profiles in Hyderabad",
-    "This is the citywide profile directory. To narrow your search to one area, use the Hyderabad locations index.",
-  ),
-  "/about": page(
-    "About 4uescort",
-    "Learn how the Hyderabad call girls directory is organised and where to find information about listings and privacy.",
-    "About Us | 4uescort Hyderabad",
-  ),
-  "/faqs": page(
-    "Frequently Asked Questions",
-    "Find answers about the Escorts services directory, profile listings and privacy. For information about data handling, see the privacy policy.",
-  ),
-  "/privacy-policy": page(
-    "Privacy Policy",
-    "Read how 4uescort handles cookies and personal data. The age check stores today's date in your browser session when storage is available.",
-  ),
+// ==========================================
+// MAIN WEBSITE ROUTES
+// ==========================================
+
+export const mainRoutes = [
+  {
+    name: "Home",
+    path: "/",
+  },
+  {
+    name: "All Profiles",
+    path: "/all-profile",
+  },
+  {
+    name: "Locations",
+    path: "/locations",
+  },
+  {
+    name: "About Us",
+    path: "/about",
+  },
+  {
+    name: "Frequently Asked Questions",
+    path: "/faqs",
+  },
+  {
+    name: "Privacy Policy",
+    path: "/privacy-policy",
+  },
+];
+
+// ==========================================
+// AUTOMATIC LOCATION ROUTES
+// ==========================================
+
+export const locationRoutes = locations.map(
+  ({ name, slug }) => ({
+    name,
+    path: `/locations/${slug}`,
+  })
+);
+
+// ==========================================
+// ALL WEBSITE ROUTES
+// ==========================================
+
+export const allRoutes = [
+  ...mainRoutes,
+  ...locationRoutes,
+];
+
+// ==========================================
+// AUTOMATIC PAGE DATA
+// ==========================================
+
+export const seoData = Object.fromEntries(
+  allRoutes.map(({ name, path }) => [
+    path,
+    {
+      name,
+
+      path,
+
+      // Static HTML fallback
+      heading: name,
+
+      title:
+        path === "/"
+          ? SITE_NAME
+          : `${name} | ${SITE_NAME}`,
+
+      // Actual description handled by SEOManager
+      description: "",
+
+      canonical: `${SITE_URL}${path}`,
+    },
+  ])
+);
+
+// ==========================================
+// CLEAN PAGE PATH
+// ==========================================
+
+export const normalizePath = (pathname = "/") => {
+  return (
+    pathname
+      .split("?")[0]
+      .split("#")[0]
+      .replace(/\/+$/, "") || "/"
+  );
 };
 
-for (const { name, slug } of locations) {
-  seoData["/locations/" + slug] = page(
-    name + " · Hyderabad Escorts Service",
-    "You’re viewing the " +
-      name +
-      " section of the Hyderabad call girls escorts directory. Confirm your age to open this section or choose another area from the locations index.",
-    name + ", Hyderabad | Area Directory | " + SITE_NAME,
-  );
-}
+// ==========================================
+// AUTOMATIC CANONICAL URL
+// ==========================================
 
-export function getPageSEO(pathname) {
-  const route = pathname.replace(/\/+$/, "") || "/";
-  if (!Object.hasOwn(seoData, route)) return null;
-  const links =
-    route === "/locations"
-      ? [...locations]
-          .sort((a, b) => a.name.localeCompare(b.name, "en"))
-          .map(({ name, slug }) => ["/locations/" + slug, name])
-      : route === "/"
-        ? [
-            ["/locations/jubilee-hills", "Jubilee Hills"],
-            ["/locations/kukatpally", "Kukatpally"],
-          ]
-        : [];
+export const getCanonicalURL = (pathname) => {
+  const cleanPath = normalizePath(pathname);
+
+  return `${SITE_URL}${cleanPath}`;
+};
+
+// ==========================================
+// AUTOMATIC INTERNAL LINKS
+// ==========================================
+
+export const getInternalLinks = (pathname) => {
+  const route = normalizePath(pathname);
+
+  const links = [];
+
+  // Homepage location links
+
+  if (route === "/") {
+    links.push(
+      ["/locations/jubilee-hills", "Jubilee Hills"],
+      ["/locations/kukatpally", "Kukatpally"],
+      ["/locations/gachibowli", "Gachibowli"],
+      ["/locations/hitech-city", "Hitech City"],
+      ["/locations/kondapur", "Kondapur"],
+      ["/locations/begumpet", "Begumpet"]
+    );
+  }
+
+  // All location links
+
+  if (route === "/locations") {
+    const sortedLocations = [...locations].sort(
+      (a, b) => a.name.localeCompare(b.name, "en")
+    );
+
+    sortedLocations.forEach(({ name, slug }) => {
+      links.push([
+        `/locations/${slug}`,
+        name,
+      ]);
+    });
+  }
+
+  // Main navigation links
+
   links.push(
     ["/", "Home"],
-    ["/locations", "All areas"],
+    ["/locations", "All Areas"],
     ["/all-profile", "Profiles"],
-    ["/about", "About"],
+    ["/about", "About Us"],
     ["/faqs", "FAQs"],
-    ["/privacy-policy", "Privacy"],
+    ["/privacy-policy", "Privacy Policy"]
   );
+
+  // Remove current page link
+
+  const filteredLinks = links.filter(
+    ([url]) => url !== route
+  );
+
+  // Remove duplicate links
+
+  return Array.from(
+    new Map(filteredLinks).entries()
+  );
+};
+
+// ==========================================
+// GET PAGE SEO
+// ==========================================
+
+export function getPageSEO(pathname) {
+  const route = normalizePath(pathname);
+
+  if (!Object.hasOwn(seoData, route)) {
+    return null;
+  }
+
+  const page = seoData[route];
+
   return {
-    ...seoData[route],
-    canonical: SITE_URL + route,
-    links: links.filter(([url]) => url !== route),
+    ...page,
+
+    canonical: getCanonicalURL(route),
+
+    links: getInternalLinks(route),
   };
 }
+
+// ==========================================
+// GET ALL SITEMAP URLS
+// ==========================================
+
+export const getSitemapURLs = () => {
+  return allRoutes.map(({ path }) => {
+    return getCanonicalURL(path);
+  });
+};
+
+// ==========================================
+// CHECK VALID PAGE
+// ==========================================
+
+export const isValidPage = (pathname) => {
+  const route = normalizePath(pathname);
+
+  return Object.hasOwn(seoData, route);
+};
+
+// ==========================================
+// TOTAL SEO PAGES
+// ==========================================
+
+export const TOTAL_PAGES = allRoutes.length;
+
+// ==========================================
+// DEFAULT EXPORT
+// ==========================================
+
 export default seoData;

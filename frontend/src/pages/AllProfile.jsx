@@ -1198,18 +1198,18 @@ const AllProfile = () => {
                 <path d="M5 21h14" />
               </svg>
 
-              <span>Profile Collection</span>
+              <span data-seo-description>Sexy & hot independent call girls services available in hyderabad. see our 500+ profiles in our 4uescort website.</span>
 
             </div>
 
             {/* Original Heading */}
 
-            <h2 className="all-profiles-heading">
-              ALL{" "}
+            <h1 data-seo-title className="all-profiles-heading">
+              Hyderabad Escorts call girls service{" "}
               <span className="all-profiles-gold">
-                PROFILES
+                Verified Profiles
               </span>
-            </h2>
+            </h1>
 
             {/* Golden Divider */}
 
