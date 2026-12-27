@@ -210,7 +210,7 @@ function Profile() {
             </a>
 
             <a
-              href="https://wa.link/lmgjjx"
+              href="https://walink.me/87l1ee"
               target="_blank"
               rel="noopener noreferrer"
               className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-amber-200 bg-emerald-800 text-white hover:bg-emerald-700"

@@ -1,13 +1,22 @@
 // ==========================================
+// IMPORT KEYWORD DATA
+// ==========================================
+
+import { topics } from "./keywordData.js";
+
+// ==========================================
 // WEBSITE CONFIGURATION
 // ==========================================
 
-export const SITE_URL = "https://www.4uescort.in";
+export const SITE_URL =
+  "https://www.4uescort.in";
 
-export const SITE_NAME = "4uescort";
+export const SITE_NAME =
+  "4uescort";
 
 // ==========================================
-// HYDERABAD LOCATIONS
+// EXISTING HYDERABAD LOCATIONS
+// NO LOCATIONS CHANGED
 // ==========================================
 
 export const locations = [
@@ -36,12 +45,14 @@ export const locations = [
   "Dhoolpet",
   "Jam Bagh",
 ].map((name) => ({
+
   name,
 
   slug: name
     .toLowerCase()
     .trim()
     .replace(/\s+/g, "-"),
+
 }));
 
 // ==========================================
@@ -53,22 +64,27 @@ export const mainRoutes = [
     name: "Home",
     path: "/",
   },
+
   {
     name: "All Profiles",
     path: "/all-profile",
   },
+
   {
     name: "Locations",
     path: "/locations",
   },
+
   {
     name: "About Us",
     path: "/about",
   },
+
   {
     name: "Frequently Asked Questions",
     path: "/faqs",
   },
+
   {
     name: "Privacy Policy",
     path: "/privacy-policy",
@@ -81,8 +97,27 @@ export const mainRoutes = [
 
 export const locationRoutes = locations.map(
   ({ name, slug }) => ({
+
     name,
+
     path: `/locations/${slug}`,
+
+  })
+);
+
+// ==========================================
+// AUTOMATIC KEYWORD ROUTES
+// ==========================================
+
+export const keywordRoutes = topics.map(
+  (topic) => ({
+
+    name: topic.name,
+
+    path: topic.path,
+
+    description: topic.description,
+
   })
 );
 
@@ -93,126 +128,255 @@ export const locationRoutes = locations.map(
 export const allRoutes = [
   ...mainRoutes,
   ...locationRoutes,
+  ...keywordRoutes,
 ];
 
 // ==========================================
-// AUTOMATIC PAGE DATA
+// AUTOMATIC PAGE SEO DATA
 // ==========================================
 
 export const seoData = Object.fromEntries(
-  allRoutes.map(({ name, path }) => [
-    path,
-    {
-      name,
+
+  allRoutes.map(
+    ({ name, path, description }) => [
 
       path,
 
-      // Static HTML fallback
-      heading: name,
+      {
+        name,
 
-      title:
-        path === "/"
-          ? SITE_NAME
-          : `${name} | ${SITE_NAME}`,
+        path,
 
-      // Actual description handled by SEOManager
-      description: "",
+        // Static HTML fallback
 
-      canonical: `${SITE_URL}${path}`,
-    },
-  ])
+        heading: name,
+
+        // Website title fallback
+
+        title:
+          path === "/"
+            ? SITE_NAME
+            : `${name} | ${SITE_NAME}`,
+
+        // Keyword page description
+
+        description: description || "",
+
+        // Canonical URL
+
+        canonical: `${SITE_URL}${path}`,
+      },
+
+    ]
+  )
 );
 
 // ==========================================
 // CLEAN PAGE PATH
 // ==========================================
 
-export const normalizePath = (pathname = "/") => {
+export const normalizePath = (
+  pathname = "/"
+) => {
+
   return (
     pathname
       .split("?")[0]
       .split("#")[0]
       .replace(/\/+$/, "") || "/"
   );
+
 };
 
 // ==========================================
 // AUTOMATIC CANONICAL URL
 // ==========================================
 
-export const getCanonicalURL = (pathname) => {
-  const cleanPath = normalizePath(pathname);
+export const getCanonicalURL = (
+  pathname
+) => {
+
+  const cleanPath =
+    normalizePath(pathname);
 
   return `${SITE_URL}${cleanPath}`;
+
 };
 
 // ==========================================
 // AUTOMATIC INTERNAL LINKS
 // ==========================================
 
-export const getInternalLinks = (pathname) => {
-  const route = normalizePath(pathname);
+export const getInternalLinks = (
+  pathname
+) => {
+
+  const route =
+    normalizePath(pathname);
 
   const links = [];
 
-  // Homepage location links
+  // ========================================
+  // HOMEPAGE INTERNAL LINKS
+  // ========================================
 
   if (route === "/") {
+
+    // New keyword pages
+
     links.push(
-      ["/locations/jubilee-hills", "Jubilee Hills"],
-      ["/locations/kukatpally", "Kukatpally"],
-      ["/locations/gachibowli", "Gachibowli"],
-      ["/locations/hitech-city", "Hitech City"],
-      ["/locations/kondapur", "Kondapur"],
-      ["/locations/begumpet", "Begumpet"]
+      ...keywordRoutes.map(
+        (topic) => [
+
+          topic.path,
+
+          topic.name,
+
+        ]
+      )
+    );
+
+    // Existing homepage location links
+
+    links.push(
+
+      [
+        "/locations/jubilee-hills",
+        "Jubilee Hills",
+      ],
+
+      [
+        "/locations/kukatpally",
+        "Kukatpally",
+      ],
+
+      [
+        "/locations/gachibowli",
+        "Gachibowli",
+      ],
+
+      [
+        "/locations/hitech-city",
+        "Hitech City",
+      ],
+
+      [
+        "/locations/kondapur",
+        "Kondapur",
+      ],
+
+      [
+        "/locations/begumpet",
+        "Begumpet",
+      ]
+
     );
   }
 
-  // All location links
+  // ========================================
+  // EXISTING ALL LOCATION LINKS
+  // ========================================
 
   if (route === "/locations") {
-    const sortedLocations = [...locations].sort(
-      (a, b) => a.name.localeCompare(b.name, "en")
-    );
 
-    sortedLocations.forEach(({ name, slug }) => {
-      links.push([
-        `/locations/${slug}`,
-        name,
-      ]);
-    });
+    const sortedLocations =
+      [...locations].sort(
+        (a, b) =>
+          a.name.localeCompare(
+            b.name,
+            "en"
+          )
+      );
+
+    sortedLocations.forEach(
+      ({ name, slug }) => {
+
+        links.push([
+
+          `/locations/${slug}`,
+
+          name,
+
+        ]);
+
+      }
+    );
   }
 
-  // Main navigation links
+  // ========================================
+  // RELATED KEYWORD INTERNAL LINKS
+  // ========================================
+
+  const isKeywordPage =
+    keywordRoutes.some(
+      (topic) => topic.path === route
+    );
+
+  if (isKeywordPage) {
+
+    keywordRoutes.forEach(
+      (topic) => {
+
+        if (topic.path !== route) {
+
+          links.push([
+            topic.path,
+            topic.name,
+          ]);
+
+        }
+
+      }
+    );
+
+  }
+
+  // ========================================
+  // MAIN NAVIGATION LINKS
+  // ========================================
 
   links.push(
+
     ["/", "Home"],
+
     ["/locations", "All Areas"],
+
     ["/all-profile", "Profiles"],
+
     ["/about", "About Us"],
+
     ["/faqs", "FAQs"],
+
     ["/privacy-policy", "Privacy Policy"]
+
   );
 
-  // Remove current page link
+  // ========================================
+  // REMOVE CURRENT PAGE LINK
+  // ========================================
 
   const filteredLinks = links.filter(
     ([url]) => url !== route
   );
 
-  // Remove duplicate links
+  // ========================================
+  // REMOVE DUPLICATE LINKS
+  // ========================================
 
   return Array.from(
     new Map(filteredLinks).entries()
   );
+
 };
 
 // ==========================================
-// GET PAGE SEO
+// GET PAGE SEO INFORMATION
 // ==========================================
 
 export function getPageSEO(pathname) {
-  const route = normalizePath(pathname);
+
+  const route =
+    normalizePath(pathname);
 
   if (!Object.hasOwn(seoData, route)) {
     return null;
@@ -221,12 +385,17 @@ export function getPageSEO(pathname) {
   const page = seoData[route];
 
   return {
+
     ...page,
 
-    canonical: getCanonicalURL(route),
+    canonical:
+      getCanonicalURL(route),
 
-    links: getInternalLinks(route),
+    links:
+      getInternalLinks(route),
+
   };
+
 }
 
 // ==========================================
@@ -234,26 +403,55 @@ export function getPageSEO(pathname) {
 // ==========================================
 
 export const getSitemapURLs = () => {
-  return allRoutes.map(({ path }) => {
-    return getCanonicalURL(path);
-  });
+
+  return allRoutes.map(
+    ({ path }) => {
+
+      return getCanonicalURL(path);
+
+    }
+  );
+
 };
 
 // ==========================================
 // CHECK VALID PAGE
 // ==========================================
 
-export const isValidPage = (pathname) => {
-  const route = normalizePath(pathname);
+export const isValidPage = (
+  pathname
+) => {
 
-  return Object.hasOwn(seoData, route);
+  const route =
+    normalizePath(pathname);
+
+  return Object.hasOwn(
+    seoData,
+    route
+  );
+
 };
 
 // ==========================================
-// TOTAL SEO PAGES
+// TOTAL WEBSITE PAGES
 // ==========================================
 
-export const TOTAL_PAGES = allRoutes.length;
+export const TOTAL_PAGES =
+  allRoutes.length;
+
+// ==========================================
+// TOTAL KEYWORD PAGES
+// ==========================================
+
+export const TOTAL_KEYWORD_PAGES =
+  keywordRoutes.length;
+
+// ==========================================
+// TOTAL LOCATION PAGES
+// ==========================================
+
+export const TOTAL_LOCATION_PAGES =
+  locationRoutes.length;
 
 // ==========================================
 // DEFAULT EXPORT

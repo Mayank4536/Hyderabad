@@ -1,3 +1,5 @@
+import KeywordPage from "./pages/KeywordPage";
+import { topics } from "./seo/keywordData.js";
 import React from "react";
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
@@ -53,6 +55,13 @@ const App = () => {
 
       <Navbar />
       <Routes>
+        {topics.map((t) => (
+          <Route
+            key={t.path}
+            path={t.path}
+            element={<KeywordPage key={t.path} page={t} />}
+          />
+        ))}
         {/* Existing pages */}
         <Route path="/" element={<Home />} />
 

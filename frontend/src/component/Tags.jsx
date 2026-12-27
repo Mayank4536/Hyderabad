@@ -1,830 +1,372 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 
-const TagsSection = () => {
-  const tags = [
-    { text: "hyderabad escort service", href: "https://www.4uescort.in/" },
-    { text: "hyderabad escorts service", href: "https://www.4uescort.in/" },
-    { text: "hyderabad escorts", href: "https://www.4uescort.in/" },
-    { text: "hyderabad escort", href: "https://www.4uescort.in/" },
-    { text: "sex service hyd", href: "https://www.4uescort.in/" },
-    { text: "hyd escort", href: "https://www.4uescort.in/" },
-    { text: "escorts in hyderabad", href: "https://www.4uescort.in/" },
-    { text: "escorts service in hyderabad", href: "https://www.4uescort.in/" },
-    { text: "escort service hyderabad", href: "https://www.4uescort.in/" },
-    { text: "escort services in hyderabad", href: "https://www.4uescort.in/" },
-    { text: "hyderabad sex services", href: "https://www.4uescort.in/" },
-    { text: "escort girls in hyderabad", href: "https://www.4uescort.in/" },
-    { text: "hyd escorts", href: "https://www.4uescort.in/" },
-    { text: "female escorts in hyderabad", href: "https://www.4uescort.in/" },
-    { text: "hyderabad escorts agency", href: "https://www.4uescort.in/" },
-    { text: "hyderabad sex girl number", href: "https://www.4uescort.in/" },
-    {
-      text: "college girl escorts hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    {
-      text: "housewife Call Girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "paid sex in hyderabad", href: "https://www.4uescort.in/" },
-    {
-      text: "call girls and escorts services in hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "sex workers in hyd", href: "https://www.4uescort.in/" },
-    { text: "model Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Hyderabad call Girls services", href: "https://www.4uescort.in/" },
-    { text: "sex service hyderabad", href: "https://www.4uescort.in/" },
-    {
-      text: "Russian Call Girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "call girls near me", href: "https://www.4uescort.in/" },
-    { text: "Hyderabad Call Girls", href: "https://www.4uescort.in/" },
-    { text: "royal Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
-    {
-      text: "Hyderabadindependent Call Girls",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "cheap Hyderabad Call Girls", href: "https://www.4uescort.in/" },
-    {
-      text: "independent Hyderabad Call Girls",
-      href: "https://www.4uescort.in/",
-    },
-    {
-      text: "foreign Call Girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    {
-      text: "cheap female Call Girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "royal call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "hotel Call girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "female Call girl Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "sex Call girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Call Girl service near me", href: "https://www.4uescort.in/" },
-    { text: "call girls", href: "https://www.4uescort.in/" },
-    {
-      text: "russian call girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    {
-      text: "independednt Call girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "cheap Call Girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "model Call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    {
-      text: "Call Girls service in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "Call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "female Call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    {
-      text: "Call Girls services in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "hyderabadVIP Call Girls", href: "https://www.4uescort.in/" },
-    { text: "call girl near me", href: "https://www.4uescort.in/" },
-    { text: "Hyderabadsex", href: "https://www.4uescort.in/" },
-    { text: "Hyderabadcall girl number", href: "https://www.4uescort.in/" },
-    {
-      text: "independent Call Girls Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "cheap Call Girls Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "girls Call Girl Hyderabad", href: "https://www.4uescort.in/" },
-    {
-      text: "call girls Call Girls service in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    {
-      text: "Call Girls service in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "independent call girls", href: "https://www.4uescort.in/" },
-    {
-      text: "call girls service in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "VIP Call girls in Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Hyderabadmodel Call Girls", href: "https://www.4uescort.in/" },
-    {
-      text: "female Call Girls of Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "Hyderabad Call Girl agency", href: "https://www.4uescort.in/" },
-    { text: "Hyderabad Call Girl service", href: "https://www.4uescort.in/" },
-    {
-      text: "call girls Call Girl service in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "HyderabadRussian Call Girls", href: "https://www.4uescort.in/" },
-    { text: "Hyderabadi sex video", href: "https://www.4uescort.in/" },
-    { text: "call girl number", href: "https://www.4uescort.in/" },
-    { text: "call girls Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "Hyderabad Call Girls agency", href: "https://www.4uescort.in/" },
-    {
-      text: "call girls Call Girl service in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "Hyderabad sex", href: "https://www.4uescort.in/" },
-    { text: "call girl contact number", href: "https://www.4uescort.in/" },
-    {
-      text: "sexy Call girls call girls in Hyderabad",
-      href: "https://www.4uescort.in/",
-    },
-    { text: "hyderabad Call girls", href: "https://www.4uescort.in/" },
-    { text: "Call girl list Hyderabad", href: "https://www.4uescort.in/" },
-    { text: "best Call girls in Hyderabad", href: "https://www.4uescort.in/" },
-  ];
+import { Link, useLocation } from "react-router-dom";
 
-  // ==========================================
-  // ORIGINAL SLUG FUNCTION
-  // ==========================================
+import { topics, keywordGroups, normalizeKeyword } from "../seo/keywordData.js";
 
-  const createSlug = (text) => {
-    return text
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^\w-]/g, "");
-  };
+import { locations } from "../seo/seoData.js";
+
+// ==========================================
+// ALL KEYWORD AND LOCATION GROUPS
+// ==========================================
+
+const allGroups = [
+  {
+    name: "Hyderabad Directory",
+    path: "/",
+    type: "home",
+  },
+
+  ...topics.map((topic) => ({
+    name: topic.name,
+    path: topic.path,
+    type: "keyword",
+  })),
+
+  ...locations.map((location) => ({
+    name: location.name,
+    path: `/locations/${location.slug}`,
+    type: "location",
+  })),
+];
+
+// ==========================================
+// SEARCH DATABASE
+// ==========================================
+
+const searchDatabase = allGroups.map((group) => ({
+  ...group,
+
+  searchTerms: [group.name, ...(keywordGroups[group.path] || [])].map(
+    normalizeKeyword,
+  ),
+}));
+
+// ==========================================
+// MAIN COMPONENT
+// ==========================================
+
+const Tags = () => {
+  const { pathname } = useLocation();
+
+  const [search, setSearch] = useState("");
+
+  const [showAll, setShowAll] = useState(false);
+
+  // ========================================
+  // AUTOMATIC SEARCH
+  // ========================================
+
+  const filteredGroups = useMemo(() => {
+    const query = normalizeKeyword(search);
+
+    const words = query.split(" ").filter(Boolean);
+
+    return searchDatabase.filter((group) => {
+      if (group.path === pathname) {
+        return false;
+      }
+
+      if (!query) {
+        return true;
+      }
+
+      return group.searchTerms.some((term) =>
+        words.every((word) => term.includes(word)),
+      );
+    });
+  }, [search, pathname]);
+
+  // ========================================
+  // VISIBLE GROUPS
+  // ========================================
+
+  const visibleGroups =
+    showAll || search.trim() ? filteredGroups : filteredGroups.slice(0, 12);
 
   return (
-    <>
+    <section className="hyd-premium-tags">
       <style>{`
 
-        /* ======================================
-           MAIN TAGS SECTION
-        ====================================== */
-
-        .premium-tags-section {
-          position: relative;
-
-          display: block;
-
-          width: 100%;
-          max-width: 100%;
-
-          margin: 0;
-
-          padding: 55px 20px;
-
-          isolation: isolate;
-
-          box-sizing: border-box;
-
-          background:
-            radial-gradient(
-              ellipse at 50% 0%,
-              rgba(212,175,55,0.055),
-              transparent 65%
-            ),
-            linear-gradient(
-              180deg,
-              #050505,
-              #101010,
-              #050505
-            );
-
+        .hyd-premium-tags {
+          background: #080808;
           color: #ffffff;
+          padding: 65px 0;
+          font-family: Arial, sans-serif;
         }
 
-        .premium-tags-section *,
-        .premium-tags-section *::before,
-        .premium-tags-section *::after {
+        .hyd-premium-tags * {
           box-sizing: border-box;
         }
 
-        /* ======================================
-           MAIN CONTAINER
-        ====================================== */
-
-        .premium-tags-container {
-          position: relative;
-
-          width: 100%;
-          max-width: 1280px;
-
+        .hyd-premium-tags .ht-container {
+          width: 92%;
+          max-width: 1180px;
           margin: 0 auto;
-
-          padding: 32px;
-
-          border-radius: 22px;
-
-          border: 1px solid
-            rgba(212,175,55,0.18);
-
-          background:
-            radial-gradient(
-              ellipse at top left,
-              rgba(212,175,55,0.045),
-              transparent 55%
-            ),
-            linear-gradient(
-              145deg,
-              #171717,
-              #101010,
-              #0b0b0b
-            );
-
-          box-shadow:
-            0 12px 35px rgba(0,0,0,0.25),
-            inset 0 1px 0
-            rgba(255,255,255,0.035);
         }
 
-        /* ======================================
-           GOLDEN TOP BORDER
-        ====================================== */
-
-        .premium-tags-container::before {
-          content: "";
-
-          position: absolute;
-
-          top: 0;
-          left: 15%;
-          right: 15%;
-
-          height: 1px;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(245,215,121,0.7),
-            transparent
-          );
-
-          pointer-events: none;
+        .hyd-premium-tags .ht-label {
+          color: #c69e55;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 4px;
+          text-transform: uppercase;
+          margin-bottom: 15px;
         }
 
-        /* ======================================
-           ORIGINAL TAGS HEADER
-        ====================================== */
-
-        .premium-tags-header {
-          position: relative;
-
-          display: flex;
-
-          align-items: center;
-
-          width: 100%;
-
-          gap: 20px;
-
-          margin: 0 0 28px;
-
-          padding: 0;
-        }
-
-        .premium-tags-heading {
-          display: inline-flex;
-
-          align-items: center;
-
-          flex-shrink: 0;
-
-          gap: 12px;
-
-          margin: 0;
-          padding: 0;
-
-          color: #f5d779;
-
-          font-family:
-            Georgia,
-            "Times New Roman",
-            serif;
-
-          font-size: 32px;
-
+        .hyd-premium-tags h2 {
+          font-family: Georgia, serif;
+          font-size: clamp(28px, 4vw, 44px);
           font-weight: 500;
-
+          color: #f4d89c;
           line-height: 1.3;
-
-          letter-spacing: 0.2px;
+          margin: 0 0 20px;
         }
 
-        /* ======================================
-           ORIGINAL HEADING ICON
-        ====================================== */
-
-        .premium-tags-icon {
-          display: inline-flex;
-
-          align-items: center;
-          justify-content: center;
-
-          width: 45px;
-          height: 45px;
-
-          flex-shrink: 0;
-
-          border-radius: 13px;
-
-          border: 1px solid
-            rgba(212,175,55,0.25);
-
-          background: linear-gradient(
-            135deg,
-            rgba(212,175,55,0.15),
-            rgba(212,175,55,0.035)
-          );
-
-          color: #f5d779;
-
-          font-size: 25px;
-
-          line-height: 1;
-
-          pointer-events: none;
+        .hyd-premium-tags .ht-description {
+          color: #bdb9b2;
+          font-size: 15px;
+          line-height: 1.85;
+          margin-bottom: 25px;
         }
 
-        /* ======================================
-           GOLDEN HEADING TEXT
-        ====================================== */
-
-        .premium-tags-title {
-          background: linear-gradient(
-            120deg,
-            #fff1b8,
-            #f5d779,
-            #d4af37,
-            #f8df91
-          );
-
-          color: #e8c76a;
-
-          -webkit-background-clip: text;
-          background-clip: text;
-
-          -webkit-text-fill-color: transparent;
-        }
-
-        /* ======================================
-           HEADER GOLDEN LINE
-        ====================================== */
-
-        .premium-tags-heading-line {
-          position: relative;
-
-          flex: 1;
-
+        .hyd-premium-tags .ht-line {
+          width: 100%;
           height: 1px;
 
           background: linear-gradient(
             90deg,
-            rgba(212,175,55,0.55),
-            rgba(212,175,55,0.15),
+            #9b763b,
+            #42331e,
             transparent
           );
 
-          pointer-events: none;
+          margin: 30px 0;
         }
 
-        .premium-tags-heading-line::before {
-          content: "";
-
-          position: absolute;
-
-          top: 50%;
-          left: 0;
-
-          width: 7px;
-          height: 7px;
-
-          transform:
-            translateY(-50%)
-            rotate(45deg);
-
-          background: #e8c76a;
-
-          box-shadow:
-            0 0 10px rgba(212,175,55,0.3);
-        }
-
-        /* ======================================
-           RESPONSIVE TAGS LIST
-        ====================================== */
-
-        .premium-tags-list {
-          position: relative;
-
+        .hyd-premium-tags .ht-search {
           display: flex;
-
-          flex-wrap: wrap;
-
           align-items: center;
-          justify-content: flex-start;
-
+          gap: 12px;
           width: 100%;
+          max-width: 550px;
+          border-bottom: 1px solid #6b512a;
+          padding: 14px 0;
+          margin-bottom: 30px;
+        }
 
+        .hyd-premium-tags .ht-search svg {
+          color: #dfbc73;
+          flex-shrink: 0;
+        }
+
+        .hyd-premium-tags .ht-search input {
+          width: 100%;
           min-width: 0;
+          color: #ffffff;
+          background: transparent;
+          border: none;
+          outline: none;
+          font-size: 16px;
+          padding: 4px 0;
+        }
 
-          gap: 11px;
+        .hyd-premium-tags .ht-search input::placeholder {
+          color: #93908b;
+        }
 
+        .hyd-premium-tags .ht-search:focus-within {
+          border-color: #f5d58f;
+        }
+
+        .hyd-premium-tags .ht-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 13px;
           margin: 0;
           padding: 0;
-
           list-style: none;
         }
 
-        .premium-tag-wrapper {
-          display: flex;
-
-          min-width: 0;
-          max-width: 100%;
-
-          margin: 0;
-          padding: 0;
-        }
-
-        /* ======================================
-           INDIVIDUAL TAG
-        ====================================== */
-
-        .premium-tag-item {
-          position: relative;
-
+        .hyd-premium-tags .ht-link {
           display: inline-flex;
-
           align-items: center;
-
-          gap: 7px;
-
-          min-width: 0;
-          max-width: 100%;
-
-          min-height: 42px;
-
-          margin: 0;
-
-          padding: 10px 16px;
-
-          border-radius: 10px;
-
-          border: 1px solid
-            rgba(212,175,55,0.18);
-
-          background: linear-gradient(
-            135deg,
-            #1d1c18,
-            #151515
-          );
-
-          color: #d8d8d8;
-
-          font-family: inherit;
-
+          gap: 8px;
+          padding: 11px 18px;
           font-size: 14px;
-
-          font-weight: 400;
-
-          line-height: 1.6;
-
-          letter-spacing: 0.1px;
-
-          text-align: left;
-
-          text-decoration: none;
-
-          white-space: normal;
-
-          overflow-wrap: anywhere;
-
-          cursor: pointer;
-
-          touch-action: manipulation;
-
-          -webkit-tap-highlight-color:
-            transparent;
-
-          transition:
-            color 0.25s ease,
-            border-color 0.25s ease,
-            background-color 0.25s ease;
-        }
-
-        /* ======================================
-           GOLDEN HASHTAG
-        ====================================== */
-
-        .premium-tag-hash {
-          display: inline-block;
-
-          flex-shrink: 0;
-
-          color: #d4af37;
-
-          font-size: 15px;
-
-          font-weight: 600;
-
           line-height: 1.5;
-
-          pointer-events: none;
+          text-decoration: none;
+          border-radius: 30px;
+          border: 1px solid #4c3b21;
+          background: transparent;
+          color: #e5c586;
+          transition: all .25s ease;
         }
 
-        /* ======================================
-           ORIGINAL TAG TEXT
-        ====================================== */
-
-        .premium-tag-text {
-          display: block;
-
-          min-width: 0;
-
-          color: inherit;
-
-          line-height: 1.6;
-
-          overflow-wrap: anywhere;
+        .hyd-premium-tags .ht-link:hover {
+          background: #e5c586;
+          color: #080808;
+          border-color: #e5c586;
         }
 
-        /* ======================================
-           DESKTOP HOVER EFFECT
-        ====================================== */
-
-        @media (hover: hover) and (pointer: fine) {
-
-          .premium-tag-item:hover {
-            color: #f5d779;
-
-            border-color:
-              rgba(212,175,55,0.5);
-
-            background: linear-gradient(
-              135deg,
-              #292316,
-              #1b1810
-            );
-          }
-
-          .premium-tag-item:hover
-          .premium-tag-hash {
-            color: #fff0b0;
-          }
+        .hyd-premium-tags .ht-link svg {
+          flex-shrink: 0;
         }
 
-        /* ======================================
-           MOBILE TOUCH FEEDBACK
-        ====================================== */
-
-        .premium-tag-item:active {
-          background: #2a2314;
-
-          border-color:
-            rgba(245,215,121,0.6);
-
-          color: #f5d779;
+        .hyd-premium-tags .ht-more {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: transparent;
+          color: #e5c586;
+          border: none;
+          border-bottom: 1px solid #8c6935;
+          padding: 8px 0;
+          cursor: pointer;
+          font-size: 15px;
+          margin-top: 30px;
         }
 
-        /* ======================================
-           KEYBOARD ACCESSIBILITY
-        ====================================== */
-
-        .premium-tag-item:focus-visible {
-          outline: 2px solid #f5d779;
-
-          outline-offset: 3px;
+        .hyd-premium-tags .ht-more:hover {
+          color: #ffffff;
         }
 
-        /* ======================================
-           BOTTOM GOLDEN BORDER
-        ====================================== */
-
-        .premium-tags-bottom {
-          width: 100%;
-          height: 1px;
-
-          margin: 32px auto 0;
-
-          background: linear-gradient(
-            90deg,
-            transparent,
-            rgba(212,175,55,0.12),
-            rgba(212,175,55,0.6),
-            rgba(212,175,55,0.12),
-            transparent
-          );
-
-          pointer-events: none;
+        .hyd-premium-tags .ht-result {
+          color: #aaa;
+          font-size: 14px;
+          margin-bottom: 20px;
         }
 
-        /* ======================================
-           TABLET RESPONSIVE
-        ====================================== */
+        @media(max-width: 600px) {
 
-        @media (max-width: 1024px) {
-
-          .premium-tags-section {
-            padding: 45px 18px;
+          .hyd-premium-tags {
+            padding: 45px 0;
           }
 
-          .premium-tags-container {
-            padding: 26px;
-
-            border-radius: 19px;
+          .hyd-premium-tags .ht-container {
+            width: 91%;
           }
 
-          .premium-tags-heading {
-            font-size: 29px;
+          .hyd-premium-tags .ht-label {
+            letter-spacing: 2.5px;
           }
 
-          .premium-tags-header {
-            margin-bottom: 24px;
-          }
-
-          .premium-tags-list {
+          .hyd-premium-tags .ht-list {
             gap: 10px;
           }
 
-          .premium-tag-item {
-            padding: 9px 14px;
-
-            font-size: 14px;
-          }
-        }
-
-        /* ======================================
-           MOBILE RESPONSIVE
-        ====================================== */
-
-        @media (max-width: 767px) {
-
-          .premium-tags-section {
-            padding: 35px 12px;
-          }
-
-          .premium-tags-container {
-            padding: 21px 16px;
-
-            border-radius: 17px;
-          }
-
-          .premium-tags-header {
-            gap: 15px;
-
-            margin-bottom: 21px;
-          }
-
-          .premium-tags-heading {
-            font-size: 27px;
-
-            gap: 10px;
-          }
-
-          .premium-tags-icon {
-            width: 39px;
-            height: 39px;
-
-            border-radius: 11px;
-
-            font-size: 22px;
-          }
-
-          .premium-tags-list {
-            gap: 9px;
-          }
-
-          .premium-tag-item {
-            padding: 9px 12px;
-
-            min-height: 40px;
-
+          .hyd-premium-tags .ht-link {
             font-size: 13px;
-
-            border-radius: 9px;
-
-            gap: 6px;
+            padding: 9px 13px;
           }
 
-          .premium-tag-hash {
+          .hyd-premium-tags .ht-description {
             font-size: 14px;
           }
 
-          .premium-tags-bottom {
-            margin-top: 25px;
-          }
-        }
-
-        /* ======================================
-           SMALL MOBILE RESPONSIVE
-        ====================================== */
-
-        @media (max-width: 400px) {
-
-          .premium-tags-section {
-            padding: 30px 9px;
-          }
-
-          .premium-tags-container {
-            padding: 18px 12px;
-
-            border-radius: 15px;
-          }
-
-          .premium-tags-heading {
-            font-size: 25px;
-          }
-
-          .premium-tags-icon {
-            width: 36px;
-            height: 36px;
-
-            font-size: 20px;
-          }
-
-          .premium-tags-list {
-            gap: 8px;
-          }
-
-          .premium-tag-item {
-            padding: 8px 10px;
-
-            font-size: 12px;
-
-            gap: 5px;
-
-            border-radius: 8px;
-          }
-
-          .premium-tag-hash {
-            font-size: 13px;
-          }
-        }
-
-        /* ======================================
-           REDUCED MOTION SUPPORT
-        ====================================== */
-
-        @media (prefers-reduced-motion: reduce) {
-
-          .premium-tags-section *,
-          .premium-tags-section *::before,
-          .premium-tags-section *::after {
-            animation: none !important;
-            transition: none !important;
-          }
         }
 
       `}</style>
 
-      {/* ======================================
-          MAIN TAGS SECTION
-      ====================================== */}
+      <div className="ht-container">
+        {/* SECTION TITLE */}
 
-      <section
-        className="premium-tags-section"
-        aria-labelledby="premium-tags-heading"
-      >
-        <div className="premium-tags-container">
-          {/* Original Heading */}
+        <div className="ht-label">4UESCORT · HYDERABAD</div>
 
-          <div className="premium-tags-header">
-            <h3 id="premium-tags-heading" className="premium-tags-heading">
-              <span className="premium-tags-icon" aria-hidden="true">
-                ⇛
-              </span>
+        <h2>Popular Topics & Areas</h2>
 
-              <span className="premium-tags-title">Tags</span>
-            </h3>
+        <p className="ht-description">
+          Explore Hyderabad neighbourhoods, directory categories and useful
+          profile information.
+        </p>
 
-            <div className="premium-tags-heading-line" aria-hidden="true" />
-          </div>
+        <div className="ht-line" />
 
-          {/* Original Tags Mapping */}
+        {/* KEYWORD SEARCH */}
 
-          <ul className="premium-tags-list">
-            {tags.map((tag, index) => (
-              <li key={`${tag.text}-${index}`} className="premium-tag-wrapper">
-                <a
-                  href={tag.href || `/${createSlug(tag.text)}`}
-                  className="premium-tag-item"
-                  rel="nofollow"
-                >
-                  <span className="premium-tag-hash" aria-hidden="true">
-                    #
-                  </span>
+        <div className="ht-search">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
 
-                  <span className="premium-tag-text">
-                    {tag.text.charAt(0).toUpperCase() + tag.text.slice(1)}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+            <path d="m20 20-4-4" />
+          </svg>
 
-          {/* Bottom Golden Border */}
-
-          <div className="premium-tags-bottom" aria-hidden="true" />
+          <input
+            type="search"
+            placeholder="Search topics or Hyderabad areas..."
+            aria-label="Search directory topics"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
         </div>
-      </section>
-    </>
+
+        {/* SEARCH RESULTS */}
+
+        {search.trim() && (
+          <div className="ht-result" aria-live="polite">
+            {filteredGroups.length} matching pages
+          </div>
+        )}
+
+        {/* AUTOMATIC TAGS */}
+
+        <ul className="ht-list">
+          {visibleGroups.map((group) => (
+            <li key={group.path}>
+              <Link to={group.path} className="ht-link">
+                {group.type === "location" && (
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                )}
+
+                {group.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* EMPTY RESULT */}
+
+        {filteredGroups.length === 0 && (
+          <p className="ht-result">No matching topics found.</p>
+        )}
+
+        {/* SHOW MORE */}
+
+        {!search.trim() && filteredGroups.length > 12 && (
+          <button
+            type="button"
+            className="ht-more"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((previous) => !previous)}
+          >
+            {showAll
+              ? "Show Less −"
+              : `Explore All ${filteredGroups.length} Topics & Areas +`}
+          </button>
+        )}
+      </div>
+    </section>
   );
 };
 
-export default TagsSection;
+export default Tags;

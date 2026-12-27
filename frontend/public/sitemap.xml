@@ -2,6 +2,10 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- ========================================== -->
+  <!-- MAIN WEBSITE PAGES - 6 -->
+  <!-- ========================================== -->
+
   <url>
     <loc>https://www.4uescort.in/</loc>
   </url>
@@ -25,6 +29,11 @@
   <url>
     <loc>https://www.4uescort.in/privacy-policy</loc>
   </url>
+
+
+  <!-- ========================================== -->
+  <!-- HYDERABAD LOCATION PAGES - 24 -->
+  <!-- ========================================== -->
 
   <url>
     <loc>https://www.4uescort.in/locations/jubilee-hills</loc>
@@ -103,6 +112,18 @@
   </url>
 
   <url>
+    <loc>https://www.4uescort.in/locations/kollur</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/narsapur</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/locations/shahbaad</loc>
+  </url>
+
+  <url>
     <loc>https://www.4uescort.in/locations/dhoolpet</loc>
   </url>
 
@@ -110,16 +131,57 @@
     <loc>https://www.4uescort.in/locations/jam-bagh</loc>
   </url>
 
+
+  <!-- ========================================== -->
+  <!-- HYDERABAD KEYWORD PAGES - 12 -->
+  <!-- ========================================== -->
+
   <url>
-    <loc>https://www.4uescort.in/locations/kollur</loc>
+    <loc>https://www.4uescort.in/hyderabad-escorts</loc>
   </url>
 
   <url>
-    <loc>https://www.4uescort.in/locations/narsapur</loc>
+    <loc>https://www.4uescort.in/hyderabad-call-girls</loc>
   </url>
-  
+
   <url>
-    <loc>https://www.4uescort.in/locations/shahbaad</loc>
+    <loc>https://www.4uescort.in/vip-escorts-hyderabad</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/independent-escorts-hyderabad</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/elite-escorts-hyderabad</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/hyderabad-escorts-near-me</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/hyderabad-escort-agency</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/hyderabad-escort-rates</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/hyderabad-profiles</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/profile-categories</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/profile-verification</loc>
+  </url>
+
+  <url>
+    <loc>https://www.4uescort.in/online-safety</loc>
   </url>
 
 </urlset>

@@ -1313,6 +1313,22 @@ const Navbar = () => {
           }
         }
 
+        @media (prefers-reduced-motion: no-preference) {
+          .luxury-brand-container .luxury-brand-name {
+            background-image:
+              linear-gradient(110deg, transparent 42%, #fff 50%, transparent 58%),
+              linear-gradient(120deg, #fff3bc 0%, #f7da7c 25%, #d4af37 52%, #f5d779 75%, #fff1b8 100%);
+            background-size: 300% 100%, 100% 100%;
+            background-repeat: no-repeat;
+            animation: fourUShine 5s ease-in-out infinite;
+          }
+
+          @keyframes fourUShine {
+            0% { background-position: 100% 0, 0 0; }
+            35%, 100% { background-position: 0% 0, 0 0; }
+          }
+        }
+
       `}</style>
 
       {/* ======================================
