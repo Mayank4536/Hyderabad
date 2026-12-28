@@ -239,9 +239,15 @@ const SEOManager = () => {
         ? cleanText(headingElement.textContent)
         : "";
 
-      const description = getPageDescription(root, headingElement);
+      const isHomepage = cleanPath === "/";
 
-      const title = heading || SITE_NAME;
+      const title = isHomepage
+        ? `Hyderabad Escort Service | ${SITE_NAME}`
+        : heading || SITE_NAME;
+
+      const description = isHomepage
+        ? "Explore 4uescort Hyderabad profiles, browse local areas, view profile information, and read our privacy and safety guidelines."
+        : getPageDescription(root, headingElement);
 
       // ====================================
       // WEBSITE TITLE FROM H1

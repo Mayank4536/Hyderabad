@@ -29,7 +29,7 @@ const Home = () => {
   const reduceMotion = useReducedMotion();
   const headingAnimation = reduceMotion ? {} : revealHeading;
   return (
-    <div className="hy-home">
+    <main className="hy-home">
       <style>{`
         .hy-home {
           background: #070707;
@@ -907,7 +907,7 @@ const Home = () => {
       <OurPolicy />
       <FAQ />
       <MotionEffectsSection />
-    </div>
+    </main>
   );
 };
 
