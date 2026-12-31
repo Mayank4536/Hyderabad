@@ -242,7 +242,7 @@ const SEOManager = () => {
       const isHomepage = cleanPath === "/";
 
       const title = isHomepage
-        ? `Hyderabad Escort Service | ${SITE_NAME}`
+        ? `Hyderabad Call Girls & Escort Service | ${SITE_NAME}`
         : heading || SITE_NAME;
 
       const description = isHomepage
