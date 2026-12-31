@@ -15,8 +15,8 @@ import {
 
 const cities = [
   {
-    name: "Bangalore",
-    url: "https://bangalore.4uescort.in/",
+    name: "Hyderabad",
+    url: "https://Hyderabad.4uescort.in/",
   },
   {
     name: "Chennai",

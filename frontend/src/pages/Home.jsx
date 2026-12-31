@@ -313,7 +313,7 @@ const Home = () => {
           to enjoy the night with hot girls in this city. If you also want a lot
           of love and sexual pleasure from the most beautiful and sexy lady who
           can not only fulfill your sexual needs but also make your trip
-          memorable and enjoyable during your trip. Then hyd.miky.in call girls
+          memorable and enjoyable during your trip. Then 4uescort call girls
           Hyderabad site is the best option for you. Our agency will provide you
           with real and genuine escort girls.
         </p>
@@ -634,7 +634,7 @@ const Home = () => {
           Whatever you want an escort girl for, be it a bachelor party, a night
           out, a romantic date, a social gathering or anything else, you will
           find everything in Hyderabad escorts service. Our girls love to attend
-          such parties. Through our hyd.miky.in escort agency, you will enjoy
+          such parties. Through our 4uescort escort agency, you will enjoy
           the best sex services in Hyderabad and that too at classy rates at
           affordable prices.
         </p>
@@ -647,11 +647,11 @@ const Home = () => {
           {...headingAnimation}
           className="text-2xl font-bold container mx-auto px-2 text-white mb-4"
         >
-          Book Russian Call Girls in Hyderabad from hyd.miky.in Escort Agency
+          Book Russian Call Girls in Hyderabad from 4uescort Escort Agency
         </motion.h2>
         <p className="text-white mt-3 container mx-auto px-2 leading-relaxed">
           Are you finding some international stuff in Hyderabad? then
-          hyd.miky.in Hyderabad Escort agency is the right website where you can
+          4uescort Hyderabad Escort agency is the right website where you can
           find and book Foreign{" "}
           <a href="https://www.4uescort.in/" className=" text-yellow-400">
             Call Girls in Hyderabad

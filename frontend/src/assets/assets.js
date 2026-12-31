@@ -113,7 +113,7 @@ export const profiles = [
     {
         _Id: "aaaaa",
         name: "High Profile Top Model Call girls.",
-        description: "Here you get all the expert High-Class Escorts service in Bangalore, who give you the service for which you are here. We have all the enthusiastic young call girls who have additional stamina for long-lasting sex. These girls are caring and adorable females.",
+        description: "Here you get all the expert High-Class Escorts service in Hyderabad, who give you the service for which you are here. We have all the enthusiastic young call girls who have additional stamina for long-lasting sex. These girls are caring and adorable females.",
         price: 4000,
         image: [p_img1],
         category: "TopProfile",
@@ -122,7 +122,7 @@ export const profiles = [
     {
         _Id: "aaaab",
         name: "Only 100% Genuine Profile Available.",
-        description: "We have groups of astonishing young call girls who simply make your mind-set and turn on you. They will be your partner in the room, you can share your sexual dreams with her and she will assist you with completing it. Contact high profile Bangalore Escorts agency and complete your needs with our models.",
+        description: "We have groups of astonishing young call girls who simply make your mind-set and turn on you. They will be your partner in the room, you can share your sexual dreams with her and she will assist you with completing it. Contact high profile Hyderabad Escorts agency and complete your needs with our models.",
         price: 599,
         image: [p_img2_1],
         category: "BestProfile",
@@ -131,7 +131,7 @@ export const profiles = [
     {
         _Id: "aaaac",
         name: "Cash payment available in our call girls service.",
-        description: "These hot girls are here to set your sexual desires on fire. You will feel truly blissful once you get their companionship. Gurgaon escorts are very premium and top-class girls who know how to entertain men. Their expertise and adult entertainment industry make them a perfect choice for you. Get them in your arms to Have the best experience of your love life.Bangalore Escort Agency",
+        description: "These hot girls are here to set your sexual desires on fire. You will feel truly blissful once you get their companionship. Gurgaon escorts are very premium and top-class girls who know how to entertain men. Their expertise and adult entertainment industry make them a perfect choice for you. Get them in your arms to Have the best experience of your love life.Hyderabad Escort Agency",
         price: 699,
         image: [p_img3],
         category: "IndependentProfile",
@@ -149,7 +149,7 @@ export const profiles = [
     {
         _Id: "aaaae",
         name: "Only 100% Genuine Profile Available.",
-        description: "Bangalore is among the cities with the fastest growth rates in the world. Currently, we have more tall buildings being built than all other cities in Asia together. Bangalore is a huge city yet it is renowned for being simple but sophisticated. Our concierge service can help you with anything you require, particularly if you are of the status of an elite.",
+        description: "Hyderabad is among the cities with the fastest growth rates in the world. Currently, we have more tall buildings being built than all other cities in Asia together. Hyderabad is a huge city yet it is renowned for being simple but sophisticated. Our concierge service can help you with anything you require, particularly if you are of the status of an elite.",
         price: 599,
         image: [p_img5],
         category: "BestProfile",
@@ -158,7 +158,7 @@ export const profiles = [
     {
         _Id: "aaaaf",
         name: "High Profile Top Model Call girls.",
-        description: "Need to book young call girls in your room? At that point, call us we are the main escorts service in Bangalore, who gives real sexual services to the fun. The young call girls in Bangalore are extremely excellent, smart, outstanding, and reliable. They are constantly prepared to give you wild joy in your room. You can get any of our young girls in your locality whenever and from anyplace.",
+        description: "Need to book young call girls in your room? At that point, call us we are the main escorts service in Hyderabad, who gives real sexual services to the fun. The young call girls in Hyderabad are extremely excellent, smart, outstanding, and reliable. They are constantly prepared to give you wild joy in your room. You can get any of our young girls in your locality whenever and from anyplace.",
         price: 459,
         image: [p_img6],
         category: "IndependentProfile",
@@ -167,7 +167,7 @@ export const profiles = [
     {
         _Id: "aaaag",
         name: "Cash payment available in our call girls service.",
-        description: "Our Escorts service in Bangalore is constantly open 24/7 per week. Simply let us know or offer your region where we can drop our young girl and we will do it a couple of moments. A hot young girl is sitting tight for you, only a couple of moments away from you. One call can change your life's sexual experience.",
+        description: "Our Escorts service in Hyderabad is constantly open 24/7 per week. Simply let us know or offer your region where we can drop our young girl and we will do it a couple of moments. A hot young girl is sitting tight for you, only a couple of moments away from you. One call can change your life's sexual experience.",
         price: 899,
         image: [p_img7],
         category: "TopProfile",
@@ -176,7 +176,7 @@ export const profiles = [
     {
         _Id: "aaaah",
         name: "Only 100% Genuine Profile Available.",
-        description: "Well! we are here to reveal to you our organization has college girls whose service can give has joy. Our Escorts Service In Bangalore can give you so much enjoyment which no other escort can give you. Every one of you thinks about their brilliance, they are simply so lovely that their excellence is hard to depict in the words.",
+        description: "Well! we are here to reveal to you our organization has college girls whose service can give has joy. Our Escorts Service In Hyderabad can give you so much enjoyment which no other escort can give you. Every one of you thinks about their brilliance, they are simply so lovely that their excellence is hard to depict in the words.",
         price: 599,
         image: [p_img8],
         category: "BestProfile",
@@ -194,7 +194,7 @@ export const profiles = [
     {
         _Id: "aaaaj",
         name: "Cash payment available in our call girls service.",
-        description: "Hiring our Escorts Service In Bangalore and some other escort from our office is a good deal for all of you. Go on a great trip loaded up with sexual behavior, fulfillment, play, and sexuality with our energetic Bangalore Escorts, which is extremely one of a kind. Our Bangalore escort’s profile can be seen on our site. Either call us at or read at our site to pick the young girl of your fantasy and have elegant sexual moments with her.",
+        description: "Hiring our Escorts Service In Hyderabad and some other escort from our office is a good deal for all of you. Go on a great trip loaded up with sexual behavior, fulfillment, play, and sexuality with our energetic Hyderabad Escorts, which is extremely one of a kind. Our Hyderabad escort’s profile can be seen on our site. Either call us at or read at our site to pick the young girl of your fantasy and have elegant sexual moments with her.",
         price: 499,
         image: [p_img10],
         category: "TopProfile",
@@ -212,7 +212,7 @@ export const profiles = [
     {
         _Id: "aaaal",
         name: "High Profile Top Model Call girls.",
-        description: "Hiring our Escorts Service In Bangalore and some other escort from our office is a good deal for all of you. Go on a great trip loaded up with sexual behavior, fulfillment, play, and sexuality with our energetic Bangalore Escorts, which is extremely one of a kind. Our Bangalore escort’s profile can be seen on our site. Either call us at or read at our site to pick the young girl of your fantasy and have elegant sexual moments with her.",
+        description: "Hiring our Escorts Service In Hyderabad and some other escort from our office is a good deal for all of you. Go on a great trip loaded up with sexual behavior, fulfillment, play, and sexuality with our energetic Hyderabad Escorts, which is extremely one of a kind. Our Hyderabad escort’s profile can be seen on our site. Either call us at or read at our site to pick the young girl of your fantasy and have elegant sexual moments with her.",
         price: 500,
         image: [p_img12],
         category: "IndependentProfile",
@@ -257,7 +257,7 @@ export const profiles = [
     {
         _Id: "aaaaq",
         name: "Only 100% Genuine Profile Available.",
-        description: "All the handsome ones out there who want to hire our services, here is some good news for you. Our Bangalore Escort Services are now available for you 24 by 7. These services are not just available for one or two hours, but you can hire them anytime, anywhere, at your convenience. We have made our services available to clients around the clock to ensure that they do not have to make a sexual disaster.",
+        description: "All the handsome ones out there who want to hire our services, here is some good news for you. Our Hyderabad Escort Services are now available for you 24 by 7. These services are not just available for one or two hours, but you can hire them anytime, anywhere, at your convenience. We have made our services available to clients around the clock to ensure that they do not have to make a sexual disaster.",
         price: 650,
         image: [p_img17],
         category: "BestProfile",
@@ -275,7 +275,7 @@ export const profiles = [
     {
         _Id: "aaaas",
         name: "Cash payment available in our call girls service.",
-        description: "Dear gentleman, we offer you a selection of professional and experienced adult models in the town. Yes, we are talking about our independent escorts in Bangalore. Most men think that independent escorts are boring and have low-class goals. But that is not true! Independent Escorts are very proficient in offering all the services.",
+        description: "Dear gentleman, we offer you a selection of professional and experienced adult models in the town. Yes, we are talking about our independent escorts in Hyderabad. Most men think that independent escorts are boring and have low-class goals. But that is not true! Independent Escorts are very proficient in offering all the services.",
         price: 560,
         image: [p_img19],
         category: "TopProfile",
@@ -284,7 +284,7 @@ export const profiles = [
     {
         _Id: "aaaat",
         name: "Only 100% Genuine Profile Available.",
-        description: "Once you get our Bangalore Escorts in your love life, there is no moment when you will feel lonely, distressed, or bored. They will eliminate all the problems from your life and replace them with lots of love, joy, and happiness. Get these wonderful women in your arms. But before you hire them, hair is all that you need to know about them. Below mentioned some of the special reasons that make our girls exclusive and popular in the town.",
+        description: "Once you get our Hyderabad Escorts in your love life, there is no moment when you will feel lonely, distressed, or bored. They will eliminate all the problems from your life and replace them with lots of love, joy, and happiness. Get these wonderful women in your arms. But before you hire them, hair is all that you need to know about them. Below mentioned some of the special reasons that make our girls exclusive and popular in the town.",
         price: 790,
         image: [p_img20],
         category: "BestProfile",
@@ -320,7 +320,7 @@ export const profiles = [
     {
         _Id: "aaaax",
         name: "High Profile Top Model Call girls.",
-        description: "Make a romantic date unforgettable with our premier Bangalore Escorts agency, where elegance meets passion. Our Bangalore Escort Girl is the perfect companion for a sophisticated and intimate evening. Whether you’re planning a dinner at a top-tier restaurant or a cozy night in, our escorts are adept at creating a romantic atmosphere that enhances your experience",
+        description: "Make a romantic date unforgettable with our premier Hyderabad Escorts agency, where elegance meets passion. Our Hyderabad Escort Girl is the perfect companion for a sophisticated and intimate evening. Whether you’re planning a dinner at a top-tier restaurant or a cozy night in, our escorts are adept at creating a romantic atmosphere that enhances your experience",
         price: 599,
         image: [p_img24],
         category: "IndependentProfile",
@@ -329,7 +329,7 @@ export const profiles = [
     {
         _Id: "aaaay",
         name: "Cash payment available in our call girls service.",
-        description: "Our Bangalore Escorts agency is dedicated to providing personalized services that cater to your unique preferences, ensuring every detail of your romantic date is meticulously planned and executed. Indulge in an evening of romance and sophistication with our exquisite escort girls, and create memories that will last a lifetime.",
+        description: "Our Hyderabad Escorts agency is dedicated to providing personalized services that cater to your unique preferences, ensuring every detail of your romantic date is meticulously planned and executed. Indulge in an evening of romance and sophistication with our exquisite escort girls, and create memories that will last a lifetime.",
         price: 499,
         image: [p_img25],
         category: "TopProfile",

@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: "What is the cost of a call girl in Hydrabad?",
-    answer: "The cost of booking a Bangalore call girl varies based on terms of service. Low to high-priced sex worker call girls in Hydrabad charge anywhere from 7,000 (7k) to 25,000(25k) rupees for an hour, but some charge many times more.",
+    answer: "The cost of booking a Hyderabad call girl varies based on terms of service. Low to high-priced sex worker call girls in Hydrabad charge anywhere from 7,000 (7k) to 25,000(25k) rupees for an hour, but some charge many times more.",
   },
   {
     question: "What benefits of choosing Hydrabad Call girls at 4uescort?",
@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     question: "Is it possible to find women to date casually?",
-    answer: "Indeed, there are girls in Hydrabad who are prepared and availablefor that.",
+    answer: "Indeed, there are girls in Hydrabad who are prepared and available for that.",
   },
   {
     question: "Is it possible to have a girl all night?",
